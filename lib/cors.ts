@@ -9,10 +9,16 @@ const ALLOWED_ORIGINS = new Set([
   'http://localhost:3000',
 ]);
 
+// Vercel preview deployments of the student portal, scoped to our own Vercel
+// account (the "-techinfigos-projects" suffix is account-specific and can't be
+// spoofed by a third party). Lets the team log in and review a preview before it
+// goes live, instead of only on production.
+const PORTAL_PREVIEW_RE = /^https:\/\/game-student-portal-[a-z0-9-]+-techinfigos-projects\.vercel\.app$/;
+
 export function getCorsHeaders(origin?: string | null) {
   const envOrigin = process.env.PORTAL_ORIGIN;
   let allow = 'https://student.gameacademy.in';
-  if (origin && (ALLOWED_ORIGINS.has(origin) || origin === envOrigin)) {
+  if (origin && (ALLOWED_ORIGINS.has(origin) || origin === envOrigin || PORTAL_PREVIEW_RE.test(origin))) {
     allow = origin;
   } else if (envOrigin) {
     allow = envOrigin;
