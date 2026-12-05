@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { X, Megaphone } from 'lucide-react';
 import { useAnnouncements } from '@/hooks/useAnnouncements';
 
@@ -13,6 +14,7 @@ import { useAnnouncements } from '@/hooks/useAnnouncements';
 export default function AnnouncementPopup() {
   const { announcement } = useAnnouncements();
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!announcement) return;
@@ -36,6 +38,7 @@ export default function AnnouncementPopup() {
     }
   };
 
+  if (pathname?.startsWith('/webinar')) return null;
   if (!open || !announcement) return null;
 
   return (

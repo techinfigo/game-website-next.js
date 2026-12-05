@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Phone, Smartphone, MessageCircle, Apple, Play } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
@@ -22,6 +23,10 @@ interface FloatingAction {
 const FloatingActions: React.FC = () => {
   const settings = useSiteSettings();
   const [callOpen, setCallOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Standalone ad landing pages carry no site chrome.
+  if (pathname?.startsWith('/webinar')) return null;
 
   const actions: FloatingAction[] = [
     {
