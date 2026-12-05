@@ -27,17 +27,20 @@ export default function AdmitCard({ content, admit }: { content: WebinarContent;
   return (
     <div className="bg-[#faf6ea] min-h-screen">
       {/* Top bar */}
-      <div className="bg-[#0f2e29] px-5 py-4 flex items-center justify-between">
-        <Logo />
-        <span className="text-[10px] font-black uppercase tracking-widest text-[#e8b93a] border border-[#e8b93a]/40 rounded-full px-3 py-1">Free · Live</span>
+      <div className="bg-[#0f2e29]">
+        <div className="max-w-5xl mx-auto px-5 lg:px-8 py-4 flex items-center justify-between">
+          <Logo />
+          <span className="text-[10px] font-black uppercase tracking-widest text-[#e8b93a] border border-[#e8b93a]/40 rounded-full px-3 py-1">Free · Live</span>
+        </div>
       </div>
 
-      <div className="max-w-md mx-auto px-5 py-7 space-y-6">
-        <div>
-          <h1 className="text-3xl font-black text-slate-900 leading-tight">You&apos;re in, <span className="text-[#0f3a33]">{admit.name}</span>.</h1>
-          <p className="text-slate-500 mt-2">Here is your admit card. Screenshot it, keep it safe, and report 10 minutes early.</p>
+      <div className="max-w-5xl mx-auto px-5 lg:px-8 py-7 lg:py-12">
+        <div className="lg:text-center">
+          <h1 className="text-3xl lg:text-4xl font-black text-slate-900 leading-tight">You&apos;re in, <span className="text-[#0f3a33]">{admit.name}</span>.</h1>
+          <p className="text-slate-500 mt-2 lg:text-lg">Here is your admit card. Screenshot it, keep it safe, and report 10 minutes early.</p>
         </div>
 
+        <div className="mt-6 lg:grid lg:grid-cols-2 lg:gap-6 lg:items-start space-y-6 lg:space-y-0">
         {/* Admit card */}
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
           <div className="bg-[#0f2e29] px-5 py-3.5 flex items-center justify-between">
@@ -81,6 +84,8 @@ export default function AdmitCard({ content, admit }: { content: WebinarContent;
           </div>
         </div>
 
+        {/* Right column on desktop */}
+        <div className="space-y-6">
         {/* Joining link */}
         <div className="bg-[#0f2e29] rounded-2xl p-5">
           <p className="text-[10px] font-black uppercase tracking-widest text-[#e8b93a] mb-2">Your joining link</p>
@@ -108,8 +113,10 @@ export default function AdmitCard({ content, admit }: { content: WebinarContent;
             ))}
           </div>
         </div>
+        </div>{/* /right column */}
+        </div>{/* /grid */}
 
-        <p className="text-center text-xs text-slate-400 pt-2">Call 9027615394 or 6396293329 · www.gameacademy.in</p>
+        <p className="text-center text-xs text-slate-400 pt-8">Call 9027615394 or 6396293329 · www.gameacademy.in</p>
       </div>
     </div>
   );
