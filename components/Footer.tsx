@@ -16,11 +16,16 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { EXAM_PAGES_DISABLED, DISABLED_EXAMPAGES_IDS } from "./examconfig";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 const Footer: React.FC = () => {
   const settings = useSiteSettings();
+  const pathname = usePathname();
+
+  // Standalone ad landing pages carry no site chrome.
+  if (pathname?.startsWith("/webinar")) return null;
 
   return (
     <footer className="bg-black text-slate-400 py-16 font-sans border-t border-white/5">
