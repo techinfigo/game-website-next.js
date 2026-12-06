@@ -1,9 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  Check, Clock, Star, Play, Youtube, BookOpen, Smartphone, ChevronDown, ArrowRight, ShieldCheck,
-} from 'lucide-react';
+import { Check, Play, ArrowRight } from 'lucide-react';
 import type { WebinarContent } from '@/lib/webinarContent';
 import { CREDIBILITY, FREE_RESOURCES, FIXED_FAQS, UPCOMING } from '@/lib/webinarContent';
 import ExamFitFinder, { type AdmitData } from './ExamFitFinder';
@@ -105,7 +103,7 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
         {content.whoForBullets && (
           <div className="mt-4 space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3">
             {content.whoForBullets.map((b) => (
-              <div key={b} className="bg-white rounded-xl p-4 flex gap-3 items-start border border-slate-100">
+              <div key={b} className="bg-white rounded-xl p-4 flex gap-3 items-start shadow-sm">
                 <span className="w-6 h-6 rounded-full bg-[#0f2e29] text-[#e8b93a] flex items-center justify-center shrink-0 mt-0.5"><Check size={14} strokeWidth={3} /></span>
                 <p className="font-bold text-slate-800 leading-snug">{b}</p>
               </div>
@@ -129,40 +127,47 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
 
       {/* Video */}
       {content.video && (
-        <Section kicker="60-second reason" dark>
-          <H dark>Why this session is worth your evening</H>
-          <div className="mt-4 rounded-2xl overflow-hidden relative bg-black aspect-video flex items-center justify-center lg:max-w-3xl">
+        <Section kicker="60 seconds with Sir">
+          <H>Why this session is worth your evening</H>
+          <div className="mt-4 rounded-2xl overflow-hidden relative bg-black aspect-video lg:max-w-3xl">
             {content.video.poster
-              ? <img src={content.video.poster} alt="" className="absolute inset-0 w-full h-full object-cover opacity-70" />
+              ? <img src={content.video.poster} alt="" className="absolute inset-0 w-full h-full object-cover" />
               : <div className="absolute inset-0 bg-gradient-to-br from-[#14433b] to-[#0a211d]" />}
-            <span className="relative z-10 w-14 h-14 rounded-full bg-[#e8b93a] text-[#0f2e29] flex items-center justify-center"><Play size={24} fill="currentColor" /></span>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="w-14 h-14 rounded-full bg-[#e8b93a] text-[#0f2e29] flex items-center justify-center"><Play size={24} fill="currentColor" /></span>
+            </div>
+            {content.video.note && (
+              <div className="absolute left-3 bottom-3 max-w-[88%] bg-[#0f2e29]/90 text-white text-sm font-bold rounded-lg px-3 py-2 leading-snug">{content.video.note}</div>
+            )}
           </div>
-          <p className="text-white/60 text-sm mt-3">{content.video.note}</p>
         </Section>
       )}
 
       {/* What you walk away with */}
-      <Section kicker="Answer key" dark>
-        <H dark>What you walk away with</H>
+      <Section kicker="Answer key">
+        <H>What you will walk away with</H>
         <div className="mt-4 space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3">
           {content.walkAway.map((it, i) => (
-            <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-4 lg:p-5">
-              <p className="font-black text-white">{it.title}</p>
-              <p className="text-sm text-white/55 mt-0.5">{it.line}</p>
+            <div key={i} className="bg-white rounded-xl p-4 lg:p-5 shadow-sm flex gap-3.5 items-start">
+              <span className="w-9 h-9 rounded-lg bg-[#0f2e29] text-[#e8b93a] font-black flex items-center justify-center shrink-0">{i + 1}</span>
+              <div><p className="font-black text-slate-900">{it.title}</p><p className="text-sm text-slate-500 mt-0.5">{it.line}</p></div>
             </div>
           ))}
         </div>
       </Section>
 
       {/* Agenda */}
-      <Section kicker="Your question paper for 60 minutes">
-        <H>Inside the 60 minutes</H>
+      <Section kicker="The session, set like a paper" dark>
+        <H dark>Your question paper for {content.agenda.reduce((s, a) => s + (parseInt(a.minutes) || 0), 0)} minutes</H>
         <div className="mt-4 space-y-2.5 lg:max-w-2xl">
           {content.agenda.map((a, i) => (
-            <div key={i} className="bg-white rounded-xl p-4 border border-slate-100 flex gap-3">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#e8b93a] bg-[#0f2e29] rounded px-1.5 py-0.5 h-fit">{`S${i + 1}`}</span>
-              <div className="flex-1"><p className="font-black text-slate-900">{a.name}</p><p className="text-sm text-slate-500 mt-0.5">{a.line}</p></div>
-              <span className="text-[11px] font-black text-slate-400 flex items-center gap-1 h-fit"><Clock size={12} /> {a.minutes}</span>
+            <div key={i} className="bg-white rounded-xl p-4 lg:p-5 flex gap-4 items-start">
+              <span className="w-10 h-10 rounded-full bg-[#e8b93a] text-[#0f2e29] font-black flex items-center justify-center shrink-0">{String.fromCharCode(65 + i)}</span>
+              <div className="flex-1">
+                <p className="text-[11px] font-black uppercase tracking-widest text-[#0f3a33]">Section {String.fromCharCode(65 + i)} · {a.minutes}</p>
+                <p className="font-black text-slate-900 mt-1">{a.name}</p>
+                <p className="text-sm text-slate-500 mt-0.5">{a.line}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -192,10 +197,11 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
         <p className="text-xs text-slate-400 mt-1">Add verified selections only — real photo, name, exam and rank. Leave empty to hide.</p>
         <div className="mt-4 space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-3">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="bg-white rounded-xl p-4 border border-dashed border-slate-200 flex gap-3 items-center">
-              <div className="w-12 h-12 rounded-lg bg-slate-100 shrink-0" />
-              <div className="flex-1"><p className="font-black text-slate-400">[Student name]</p><p className="text-sm text-slate-300">[Exam · year] · [Rank or selection]</p></div>
-              <ShieldCheck size={16} className="text-slate-300" />
+            <div key={i} className="rounded-2xl p-5 border-2 border-dashed border-[#0f3a33]/25">
+              <div className="w-14 h-14 rounded-full bg-[#0f2e29]/10 flex items-center justify-center text-[10px] font-black text-[#0f3a33]/50">[PHOTO]</div>
+              <p className="font-black text-slate-400 mt-4">[Student name]</p>
+              <p className="text-sm font-bold text-[#0f3a33]/60 mt-1">[Exam, year]</p>
+              <p className="font-black text-slate-400 mt-1">[Result: rank or selection]</p>
             </div>
           ))}
         </div>
@@ -203,29 +209,37 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
 
       {/* Reviews (placeholder template) */}
       <Section kicker="What students say">
-        <H>Reviews from past webinars</H>
+        <H>Reviews from past webinars and courses</H>
         <p className="text-xs text-slate-400 mt-1">Add real student reviews with a star rating. Leave empty to hide.</p>
         <div className="mt-4 space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3">
           {[0, 1].map((i) => (
-            <div key={i} className="bg-white rounded-xl p-4 border border-dashed border-slate-200">
-              <div className="flex gap-0.5 text-slate-300 mb-2">{Array.from({ length: 5 }).map((_, s) => <Star key={s} size={13} fill="currentColor" />)}</div>
-              <p className="text-sm text-slate-400">&ldquo;[Student review in one or two lines]&rdquo;</p>
-              <p className="text-xs font-bold text-slate-300 mt-2">[Student name] · [Webinar attended]</p>
+            <div key={i} className="rounded-2xl p-5 border-2 border-dashed border-[#0f3a33]/25">
+              <p className="text-sm font-black text-[#0f3a33]">[★ rating]</p>
+              <p className="text-sm text-slate-400 mt-3 leading-relaxed">&ldquo;[One or two lines, in the student&apos;s own words]&rdquo;</p>
+              <p className="font-black text-slate-400 mt-4">[Student name]</p>
+              <p className="text-xs font-bold text-[#0f3a33]/60 mt-1">Attended: [webinar or course]</p>
             </div>
           ))}
         </div>
       </Section>
 
       {/* Upcoming */}
-      <Section kicker="Coming up next" dark>
-        <H dark>Next on the schedule</H>
+      <Section kicker="Coming up">
+        <H>Next on the schedule</H>
         <div className="mt-4 space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-3">
           {UPCOMING.map((u) => (
-            <button key={u.title} onClick={scrollToFinder} className="w-full text-left bg-white/5 border border-white/10 rounded-xl p-4 flex items-center gap-3 hover:bg-white/10 transition-all">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#e8b93a] bg-[#0f2e29] border border-[#e8b93a]/30 rounded px-1.5 py-1 h-fit">Live</span>
-              <div className="flex-1"><p className="font-black text-white leading-tight">{u.title}</p><p className="text-xs text-white/45 mt-0.5">{u.audience}</p></div>
-              <ArrowRight size={16} className="text-white/40" />
-            </button>
+            <div key={u.title} className="bg-white rounded-xl p-5 shadow-sm">
+              <div className="flex items-center gap-3">
+                <span className="bg-[#0f2e29] rounded-lg px-2.5 py-1.5 text-center leading-none shrink-0">
+                  <span className="block text-sm font-black text-[#e8b93a]">[DD]</span>
+                  <span className="block text-[9px] font-black text-[#e8b93a]/80 mt-0.5 tracking-wide">[MON]</span>
+                </span>
+                <span className="text-[11px] font-black uppercase tracking-widest text-[#0f3a33]">[Time] IST</span>
+              </div>
+              <p className="font-black text-slate-900 mt-3 leading-tight">{u.title}</p>
+              <p className="text-sm text-slate-500 mt-0.5">{u.audience}</p>
+              <button onClick={scrollToFinder} className="mt-4 text-sm font-black text-[#0f2e29] border border-slate-300 rounded-lg px-4 py-2 hover:bg-slate-50 transition-all">Remind me</button>
+            </div>
           ))}
         </div>
       </Section>
@@ -234,27 +248,24 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
       <Section kicker="While you wait">
         <H>Start learning free today</H>
         <div className="mt-4 space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-3">
-          {FREE_RESOURCES.map((r, i) => (
-            <a key={r.label} href={r.href} target="_blank" rel="noopener noreferrer" className="bg-white rounded-xl p-4 border border-slate-100 flex items-center gap-3 hover:border-slate-300 transition-all">
-              <span className="w-10 h-10 rounded-lg bg-[#0f2e29] text-[#e8b93a] flex items-center justify-center shrink-0">{i === 0 ? <Youtube size={18} /> : i === 1 ? <BookOpen size={18} /> : <Smartphone size={18} />}</span>
-              <div className="flex-1"><p className="font-black text-slate-900 leading-tight">{r.label}</p><p className="text-xs text-slate-400">{r.sub}</p></div>
-              <span className="text-xs font-black text-[#0f3a33]">{r.cta}</span>
+          {FREE_RESOURCES.map((r) => (
+            <a key={r.label} href={r.href} target="_blank" rel="noopener noreferrer" className="bg-[#0f2e29] rounded-xl p-4 lg:p-5 flex items-center gap-3 hover:brightness-110 transition-all">
+              <div className="flex-1"><p className="font-black text-white leading-tight">{r.label}</p><p className="text-xs text-white/50 mt-0.5">{r.sub}</p></div>
+              <ArrowRight size={18} className="text-[#e8b93a] shrink-0" />
             </a>
           ))}
         </div>
       </Section>
 
       {/* FAQ */}
-      <Section kicker="Quick answers">
-        <H>Questions, answered</H>
-        <div className="mt-4 space-y-2 lg:max-w-2xl">
+      <Section>
+        <H>Quick answers</H>
+        <div className="mt-4 space-y-2.5 lg:max-w-2xl">
           {[...FIXED_FAQS, ...(content.faqCustom ? [content.faqCustom] : [])].map((f) => (
-            <details key={f.q} className="bg-white rounded-xl border border-slate-100 group">
-              <summary className="flex items-center justify-between gap-3 p-4 cursor-pointer font-bold text-slate-800 list-none">
-                {f.q} <ChevronDown size={18} className="text-slate-400 group-open:rotate-180 transition-transform shrink-0" />
-              </summary>
-              <p className="px-4 pb-4 text-sm text-slate-500 leading-relaxed -mt-1">{f.a}</p>
-            </details>
+            <div key={f.q} className="bg-white rounded-xl p-4 lg:p-5 shadow-sm">
+              <p className="font-black text-slate-900">{f.q}</p>
+              <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">{f.a}</p>
+            </div>
           ))}
         </div>
       </Section>
@@ -291,10 +302,10 @@ const Pill = ({ children, gold }: { children: React.ReactNode; gold?: boolean })
   <span className={`text-xs font-bold px-3 py-1.5 rounded-lg ${gold ? 'bg-[#e8b93a] text-[#0f2e29]' : 'bg-white/8 text-white/80 border border-white/10'}`}>{children}</span>
 );
 
-const Section = ({ children, kicker, dark }: { children: React.ReactNode; kicker: string; dark?: boolean }) => (
+const Section = ({ children, kicker, dark }: { children: React.ReactNode; kicker?: string; dark?: boolean }) => (
   <section className={dark ? 'bg-[#0f2e29]' : ''}>
     <div className="max-w-4xl mx-auto px-5 lg:px-8 py-8 lg:py-12">
-      <p className={`text-[10px] font-black uppercase tracking-widest ${dark ? 'text-[#e8b93a]' : 'text-[#0f3a33]'}`}>{kicker}</p>
+      {kicker && <p className={`text-[10px] font-black uppercase tracking-widest ${dark ? 'text-[#e8b93a]' : 'text-[#0f3a33]'}`}>{kicker}</p>}
       {children}
     </div>
   </section>
