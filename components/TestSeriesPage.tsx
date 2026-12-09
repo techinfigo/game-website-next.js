@@ -11,7 +11,7 @@ import {
 // Every CTA on this gateway page opens the GAME Test Portal (Classplus).
 const PORTAL_URL = 'https://courses.gameacademy.in';
 
-function PortalButton({ label = 'Explore Test Series Portal', solid = true, className = '' }: { label?: string; solid?: boolean; className?: string }) {
+function PortalButton({ label = 'Explore Test Series', solid = true, className = '' }: { label?: string; solid?: boolean; className?: string }) {
   return (
     <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer"
       className={`inline-flex items-center gap-2 font-black px-6 py-3.5 rounded-full transition-all ${solid ? 'bg-[#f2c537] text-[#0f2a2b] hover:brightness-105' : 'border border-white/25 text-white hover:bg-white/10'} ${className}`}>
@@ -178,7 +178,7 @@ export default function TestSeriesPage() {
           </div>
           <div className="bg-[#fff8e1] border border-[#f2c537]/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <span className="flex items-center gap-2 text-sm font-bold text-[#7a5b00]"><Lock size={15} /> Bought a course? Your test series may already be unlocked. Sign in with your registered mobile number.</span>
-            <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-1.5 text-sm font-black text-[#075d63] hover:underline">Explore Test Series Portal <ArrowUpRight size={15} /></a>
+            <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-1.5 text-sm font-black text-[#075d63] hover:underline">Explore Test Series <ArrowUpRight size={15} /></a>
           </div>
         </div>
       </section>
