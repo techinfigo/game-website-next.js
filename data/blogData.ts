@@ -5,6 +5,7 @@ export interface BlogPost {
   category: string;
   author: string;
   authorRole: string;
+  authorImage?: string;
   date: string;
   readTime: string;
   image: string;
