@@ -174,12 +174,9 @@ const BlogPage: React.FC = () => {
                      <h4 className="font-bold text-slate-900 text-2xl">{selectedPost.author}</h4>
                      <span className="text-[#075d63] font-bold text-xs uppercase tracking-wider bg-[#075d63]/10 px-3 py-1.5 rounded-lg mt-2 md:mt-0 inline-block">{selectedPost.authorRole}</span>
                   </div>
-                  <p className="text-slate-600 text-base mb-6 leading-relaxed">
+                  <p className="text-slate-600 text-base leading-relaxed">
                      Passionate about simplifying complex engineering concepts and mentoring students to achieve their dream careers in PSUs and IITs.
                   </p>
-                  <button className="text-[#075d63] font-bold text-base hover:underline flex items-center justify-center md:justify-start gap-2 group">
-                     View Author Profile <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                  </button>
                </div>
             </div>
 
