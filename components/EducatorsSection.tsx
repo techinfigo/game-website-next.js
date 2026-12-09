@@ -82,7 +82,7 @@ export default function EducatorsSection() {
                         <h3 className="text-2xl font-black text-white mb-1 leading-none tracking-tighter group-hover:text-gameGold transition-colors">
                            {liveChiefMentor.name}
                         </h3>
-                        <p className="text-gameTeal font-black text-[10px] uppercase tracking-widest">{liveChiefMentor.role}</p>
+                        <p className="text-teal-300 font-black text-[10px] uppercase tracking-widest">{liveChiefMentor.role}</p>
                      </div>
                   </div>
 
@@ -160,7 +160,7 @@ export default function EducatorsSection() {
                                     <h4 className="text-lg font-black text-white mb-0.5 leading-tight group-hover:text-gameGold transition-colors">
                                        {fac.name}
                                     </h4>
-                                    <p className="text-slate-400 font-black text-[9px] uppercase tracking-widest mb-4">{fac.role}</p>
+                                    <p className="text-slate-300 font-black text-[9px] uppercase tracking-widest mb-4">{fac.role}</p>
                                     
                                     <div className="mt-auto flex items-center gap-3">
                                        <div className="bg-white/5 text-white px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border border-white/10 group-hover:bg-gameGold group-hover:border-gameGold group-hover:text-black transition-all">
