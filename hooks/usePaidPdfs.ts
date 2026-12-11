@@ -14,6 +14,7 @@ export interface PaidPdf {
   branch: string;
   subject: string;
   resourceType: string;
+  contentCategories?: string[]; // admin can place one PDF in several categories
   pages?: number;
   sampleUrl?: string;
 }
@@ -47,6 +48,7 @@ export function usePaidPdfs(): { pdfs: PaidPdf[]; loading: boolean } {
             branch: (p.branch as string) ?? "",
             subject: (p.subject as string) ?? "",
             resourceType: (p.resourceType as string) ?? "",
+            contentCategories: Array.isArray(p.contentCategories) ? (p.contentCategories as string[]) : [],
             pages: Number(p.pages) || undefined,
             sampleUrl: (p.sampleUrl as string) ?? "",
           }));
