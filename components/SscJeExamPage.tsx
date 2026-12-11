@@ -1553,26 +1553,25 @@ const SscJeExamPage: React.FC<SscJeExamPageProps> = ({ onNavigate, content }) =>
                         The study modules allow for easy navigation, enabling students to focus on specific areas of study and expand their knowledge systematically.
                      </p>
                   </div>
+                  <button
+                     onClick={() => scrollToSection('courses')}
+                     className="mt-8 inline-flex items-center gap-2 bg-gameTeal text-white px-8 py-4 rounded-xl font-black uppercase tracking-wider hover:bg-gameTealDark transition-all shadow-xl active:scale-95"
+                  >
+                     Explore More <ArrowRight size={18} />
+                  </button>
                </motion.div>
 
                <motion.div 
                  className="lg:w-1/2 relative"
                  initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
                >
-                  <div className="bg-slate-100 rounded-[3rem] p-12 flex items-center justify-center border-2 border-dashed border-slate-300">
-                     <div className="relative group">
-                        <div className="w-56 h-72 bg-white rounded-xl shadow-2xl border-l-[12px] border-gameTeal p-6 transform -rotate-6 transition-transform group-hover:rotate-0 group-hover:scale-105 duration-500">
-                           <div className="h-4 w-12 bg-slate-100 rounded mb-4"></div>
-                           <div className="h-2 w-full bg-slate-50 rounded mb-2"></div>
-                           <div className="h-2 w-full bg-slate-50 rounded mb-2"></div>
-                           <div className="h-2 w-3/4 bg-slate-50 rounded mb-8"></div>
-                           <div className="mt-auto flex justify-end"><FileText className="text-gameTeal opacity-20" size={48} /></div>
-                        </div>
-                        <div className="absolute -bottom-6 -right-6 bg-[#f2c537] p-5 rounded-3xl shadow-xl font-black text-slate-900 text-center uppercase tracking-widest leading-none">
-                           Meticulously <br/> Curated
-                        </div>
-                     </div>
-                  </div>
+                  <Image
+                     src="/ssc/assignment-sample.webp"
+                     alt="Sample SSC-JE Engineering Mechanics assignment from GAME study materials"
+                     width={820}
+                     height={1061}
+                     className="w-full h-auto rounded-2xl shadow-2xl border border-slate-200"
+                  />
                </motion.div>
             </div>
          </div>
