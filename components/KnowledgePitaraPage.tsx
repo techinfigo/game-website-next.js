@@ -91,7 +91,8 @@ interface Item {
   examTags: string[];     // all tags for chips
   branch: string;
   subject: string;
-  rtype: string;
+  rtype: string;          // primary category, used for the card's icon/label
+  categories: string[];   // every content category this item belongs to (for filtering)
   openLink: string;       // free: the file/link; paid: buy link (portal for now)
   previewLink: string;    // paid: preview/buy link
 }
@@ -110,8 +111,9 @@ const KnowledgePitaraPage: React.FC = () => {
   // ---- Filter state (persisted in the URL) ----
   const [q, setQ] = useState('');
   const [access, setAccess] = useState<'all' | 'free' | 'paid'>('all');
-  // Content categories support multiple selections at once; [] means "All PDFs".
-  const [rtypes, setRtypes] = useState<string[]>([]);
+  // One content category at a time on the site ('all' = All PDFs). A resource
+  // can belong to several categories (set in admin); it shows under any of them.
+  const [rtype, setRtype] = useState('all');
   const [exam, setExam] = useState('all');
   const [branch, setBranch] = useState('all');
   const [subject, setSubject] = useState('all');
@@ -126,7 +128,7 @@ const KnowledgePitaraPage: React.FC = () => {
       const p = new URLSearchParams(window.location.search);
       if (p.get('q')) setQ(p.get('q') as string);
       if (p.get('access')) setAccess(p.get('access') as any);
-      if (p.get('type')) setRtypes((p.get('type') as string).split(',').map((s) => s.trim()).filter((s) => s && s !== 'all'));
+      if (p.get('type')) setRtype((p.get('type') as string).split(',')[0].trim() || 'all');
       if (p.get('exam')) setExam(p.get('exam') as string);
       if (p.get('branch')) setBranch(p.get('branch') as string);
       if (p.get('subject')) setSubject(p.get('subject') as string);
@@ -139,14 +141,14 @@ const KnowledgePitaraPage: React.FC = () => {
       const p = new URLSearchParams();
       if (q) p.set('q', q);
       if (access !== 'all') p.set('access', access);
-      if (rtypes.length) p.set('type', rtypes.join(','));
+      if (rtype !== 'all') p.set('type', rtype);
       if (exam !== 'all') p.set('exam', exam);
       if (branch !== 'all') p.set('branch', branch);
       if (subject !== 'all') p.set('subject', subject);
       const qs = p.toString();
       window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
     } catch { /* ignore */ }
-  }, [q, access, rtypes, exam, branch, subject]);
+  }, [q, access, rtype, exam, branch, subject]);
 
   // ---- Build the unified item list ----
   const items: Item[] = useMemo(() => {
@@ -167,7 +169,8 @@ const KnowledgePitaraPage: React.FC = () => {
           examTags,
           branch: r.branch || '',
           subject: r.subject || '',
-          rtype: rtypeOf(r.type, r.category),
+          rtype: (r.contentCategories && r.contentCategories.length ? r.contentCategories[0] : rtypeOf(r.type, r.category)),
+          categories: (r.contentCategories && r.contentCategories.length ? r.contentCategories : [rtypeOf(r.type, r.category)]),
           openLink: r.fileOrLink || '',
           previewLink: r.fileOrLink || '',
         };
@@ -188,7 +191,8 @@ const KnowledgePitaraPage: React.FC = () => {
         examTags,
         branch: p.branch || '',
         subject: p.subject || '',
-        rtype: rtypeOf(p.resourceType, p.category, p.resourceType),
+        rtype: (p.contentCategories && p.contentCategories.length ? p.contentCategories[0] : rtypeOf(p.resourceType, p.category, p.resourceType)),
+        categories: (p.contentCategories && p.contentCategories.length ? p.contentCategories : [rtypeOf(p.resourceType, p.category, p.resourceType)]),
         // Paid items open the on-site product/preview page (Phase 2).
         openLink: `/resources/${p.id}`,
         previewLink: `/resources/${p.id}`,
@@ -230,7 +234,7 @@ const KnowledgePitaraPage: React.FC = () => {
     const needle = q.trim().toLowerCase();
     let list = items.filter((i) => {
       if (access !== 'all' && i.kind !== access) return false;
-      if (rtypes.length && !rtypes.includes(i.rtype)) return false;
+      if (rtype !== 'all' && !i.categories.includes(rtype)) return false;
       if (exam !== 'all' && !i.examTags.some((t) => t.toLowerCase() === exam.toLowerCase())) return false;
       if (branch !== 'all' && i.branch.toLowerCase() !== branch.toLowerCase()) return false;
       if (subject !== 'all' && i.subject.toLowerCase() !== subject.toLowerCase()) return false;
@@ -243,7 +247,7 @@ const KnowledgePitaraPage: React.FC = () => {
     if (sort === 'priceLow') list = [...list].sort((a, b) => a.priceNum - b.priceNum);
     if (sort === 'priceHigh') list = [...list].sort((a, b) => b.priceNum - a.priceNum);
     return list;
-  }, [items, q, access, rtypes, exam, branch, subject, sort]);
+  }, [items, q, access, rtype, exam, branch, subject, sort]);
 
   const shown = filtered.slice(0, visible);
 
@@ -251,13 +255,13 @@ const KnowledgePitaraPage: React.FC = () => {
     exam !== 'all' && { key: 'exam', label: exam, clear: () => setExam('all') },
     branch !== 'all' && { key: 'branch', label: branch, clear: () => setBranch('all') },
     subject !== 'all' && { key: 'subject', label: subject, clear: () => setSubject('all') },
-    ...rtypes.map((rt) => ({ key: `type-${rt}`, label: rt, clear: () => setRtypes((prev) => prev.filter((x) => x !== rt)) })),
+    rtype !== 'all' && { key: 'type', label: rtype, clear: () => setRtype('all') },
     access !== 'all' && { key: 'access', label: access === 'free' ? 'Free' : 'Paid', clear: () => setAccess('all') },
     q.trim() && { key: 'q', label: `“${q.trim()}”`, clear: () => setQ('') },
   ].filter(Boolean) as { key: string; label: string; clear: () => void }[];
 
   const resetAll = () => {
-    setQ(''); setAccess('all'); setRtypes([]); setExam('all'); setBranch('all'); setSubject('all');
+    setQ(''); setAccess('all'); setRtype('all'); setExam('all'); setBranch('all'); setSubject('all');
   };
 
   // A reusable <select> dropdown.
@@ -374,22 +378,15 @@ const KnowledgePitaraPage: React.FC = () => {
         <div className="max-w-[1280px] mx-auto">
           {/* Resource-type tabs */}
           <div className="mb-6">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3">
-              <h2 className="text-lg md:text-xl font-black text-slate-900">Find your study material</h2>
-              <span className="text-xs font-bold text-slate-400">Pick one or more categories</span>
-            </div>
+            <h2 className="text-lg md:text-xl font-black text-slate-900 mb-3">Find your study material</h2>
             <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-none">
               {typeTabs.map((t) => {
-                const isAll = t === 'All PDFs';
-                const active = isAll ? rtypes.length === 0 : rtypes.includes(t);
+                const val = t === 'All PDFs' ? 'all' : t;
+                const active = rtype === val;
                 return (
                   <button
                     key={t}
-                    onClick={() => {
-                      setVisible(9);
-                      if (isAll) { setRtypes([]); return; }
-                      setRtypes((prev) => prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]);
-                    }}
+                    onClick={() => { setRtype(val); setVisible(9); }}
                     className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border transition-all ${
                       active ? 'bg-[#075d63] text-white border-[#075d63] shadow' : 'bg-white text-slate-600 border-slate-200 hover:border-[#075d63]/40'
                     }`}

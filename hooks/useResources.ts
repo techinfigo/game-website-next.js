@@ -18,6 +18,7 @@ export interface Resource {
   examTag?: string;
   branch?: string;
   subject?: string;
+  contentCategories?: string[]; // admin can place one resource in several categories
 }
 
 /**
@@ -52,6 +53,7 @@ export function useResources(): { resources: Resource[]; loading: boolean } {
             examTag: (data.examTag as string) ?? "",
             branch: (data.branch as string) ?? "",
             subject: (data.subject as string) ?? "",
+            contentCategories: Array.isArray(data.contentCategories) ? (data.contentCategories as string[]) : [],
           } as Resource;
         });
         if (fetched.length > 0) setResources(fetched);
