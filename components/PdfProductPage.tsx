@@ -386,7 +386,7 @@ export default function PdfProductPage({ id }: { id: string }) {
 
           {/* Mentor */}
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-            <img src="/gaurav-sir.webp" alt="Gaurav Babu Sir" referrerPolicy="no-referrer" className="w-16 h-16 rounded-2xl object-cover border border-slate-100 mb-3" />
+            <img src="/gaurav-sir.webp" alt="Gaurav Babu Sir" referrerPolicy="no-referrer" className="w-16 h-16 rounded-2xl object-cover object-top border border-slate-100 mb-3" />
             <div className="text-[11px] font-black uppercase tracking-widest text-[#075d63] mb-1">Meet your mentor</div>
             <h3 className="font-black text-slate-900">Gaurav Babu Sir</h3>
             <p className="text-sm text-slate-500 mt-1">Founder, GAME Academy — engineering exam preparation with a focus on clear concepts and structured learning.</p>

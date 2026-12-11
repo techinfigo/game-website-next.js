@@ -13,6 +13,10 @@ import {
 
 // Canonical resource-type labels (approved design).
 const CANON_TYPES = ['Revision Notes', 'Lecture Notes', 'Formula Sheets', 'Question Banks', 'PYQ Booklets', 'Videos'] as const;
+// Standard engineering branches, shown in the branch filter even before any
+// resource is tagged, so the filter is always available. Admin-tagged branches
+// are merged in on top of these.
+const CANON_BRANCHES = ['Mechanical', 'Civil', 'Electrical', 'Electronics', 'Computer Science'] as const;
 
 // Classify any resource into a canonical type label.
 function rtypeOf(typeStr?: string, category?: string, explicit?: string): string {
@@ -191,7 +195,7 @@ const KnowledgePitaraPage: React.FC = () => {
     [items]
   );
   const branchOptions = useMemo(
-    () => Array.from(new Set(items.map((i) => i.branch).filter(Boolean))).sort(),
+    () => Array.from(new Set([...CANON_BRANCHES, ...items.map((i) => i.branch).filter(Boolean)])),
     [items]
   );
   const subjectOptions = useMemo(
@@ -271,10 +275,8 @@ const KnowledgePitaraPage: React.FC = () => {
   const FiltersBody = (
     <div className="space-y-4">
       <Dropdown label="Examination" value={exam} onChange={setExam} options={examOptions} allLabel="All examinations" />
-      {branchOptions.length > 0 && (
-        <Dropdown label="Engineering branch" value={branch} onChange={setBranch} options={branchOptions} allLabel="All branches" />
-      )}
-      {subjectOptions.length > 0 && (
+      <Dropdown label="Engineering branch" value={branch} onChange={setBranch} options={branchOptions} allLabel="All branches" />
+      {(subjectOptions.length > 0 || subject !== 'all') && (
         <Dropdown label="Subject" value={subject} onChange={setSubject} options={subjectOptions} allLabel="All subjects" />
       )}
       <div>
@@ -319,6 +321,21 @@ const KnowledgePitaraPage: React.FC = () => {
               <p className="text-slate-300 text-base md:text-lg mb-7 leading-relaxed max-w-xl">
                 Notes, formula sheets and question banks for GATE, ESE and JE exams. Find your subject, preview the PDF, then download or buy — all on this website.
               </p>
+
+              {/* Mentor trust intro */}
+              <div className="flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl p-4 max-w-md backdrop-blur-md">
+                <img
+                  src="/gaurav-sir.webp"
+                  alt="Gaurav Babu Sir"
+                  referrerPolicy="no-referrer"
+                  className="w-14 h-14 rounded-xl object-cover object-top border border-white/20 shrink-0"
+                />
+                <div>
+                  <div className="text-[10px] font-black uppercase tracking-widest text-[#f2c537] mb-0.5">Curated by your mentor</div>
+                  <div className="font-black text-white leading-tight">Gaurav Babu Sir</div>
+                  <div className="text-xs text-slate-300">Founder &amp; Mentor, GAME Academy · 14+ yrs</div>
+                </div>
+              </div>
             </motion.div>
 
             {/* Study your way */}
