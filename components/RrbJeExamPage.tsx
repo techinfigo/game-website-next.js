@@ -1425,7 +1425,14 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
                >
                   Enroll in Excellence Course
                </a>
-               <button className="bg-transparent border-2 border-white/20 text-white px-12 py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-white/10 transition-all">Watch Free Demo</button>
+               <a
+                  href="https://www.youtube.com/@gblionsaeje"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-transparent border-2 border-white/20 text-white px-12 py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-white/10 transition-all"
+               >
+                  Watch Free Demo
+               </a>
             </div>
          </div>
       </section>
