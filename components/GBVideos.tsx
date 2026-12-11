@@ -3,6 +3,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Play, Clock, Eye, Zap, X, ChevronRight, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useVideos } from '@/hooks/useVideos';
@@ -39,9 +40,9 @@ const GBVideos: React.FC = () => {
                   Elevate Your Engineering Journey: Master the Topper’s Blueprint with Expert Strategies, Mindset Mastery, and Precision Roadmaps by Gaurav Babu Sir.
                 </p>
              </div>
-             <button className="text-[#075d63] hover:text-[#043f42] font-black text-xs uppercase tracking-wider flex items-center gap-2 group transition-colors bg-slate-50 px-5 py-3 rounded-xl shadow-sm border border-slate-200 hover:border-[#075d63]/30 hover:shadow-md">
+             <Link href="/resources?type=Videos" className="text-[#075d63] hover:text-[#043f42] font-black text-xs uppercase tracking-wider flex items-center gap-2 group transition-colors bg-slate-50 px-5 py-3 rounded-xl shadow-sm border border-slate-200 hover:border-[#075d63]/30 hover:shadow-md">
                 View All Videos <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-             </button>
+             </Link>
           </div>
 
           {/* Cards Grid */}
