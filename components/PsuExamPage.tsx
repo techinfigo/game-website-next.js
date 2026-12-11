@@ -151,7 +151,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                   className="relative h-full flex flex-col"
                >
                   {/* Main Display Area */}
-                  <div className="relative flex-grow bg-[#001c1e] rounded-[1.5rem] border border-white/10 overflow-hidden shadow-2xl min-h-[350px]">
+                  <div className="relative flex-grow bg-[#001c1e] rounded-xl border border-white/10 overflow-hidden shadow-2xl min-h-[350px]">
                      <AnimatePresence mode="wait">
                         <motion.div
                            key={activeSlide}
