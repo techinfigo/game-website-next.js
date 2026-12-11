@@ -67,10 +67,13 @@ const BlogPage: React.FC = () => {
   // tag, then the most recent others — so there are always 3 relevant reads.
   const relatedPosts = useMemo(() => {
     if (!selectedPost) return [];
+    const norm = (s: string) => (s || '').trim().toLowerCase();
+    const selCat = norm(selectedPost.category);
+    const selTags = new Set((selectedPost.tags || []).map(norm));
     const others = posts.filter(p => p.id !== selectedPost.id && p.title !== selectedPost.title);
-    const sameCategory = others.filter(p => p.category && p.category === selectedPost.category);
+    const sameCategory = others.filter(p => selCat && norm(p.category) === selCat);
     const sharedTag = others.filter(
-      p => !sameCategory.includes(p) && (p.tags || []).some(t => (selectedPost.tags || []).includes(t))
+      p => !sameCategory.includes(p) && (p.tags || []).some(t => selTags.has(norm(t)))
     );
     const rest = others.filter(p => !sameCategory.includes(p) && !sharedTag.includes(p));
     return [...sameCategory, ...sharedTag, ...rest].slice(0, 3);
