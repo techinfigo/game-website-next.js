@@ -17,6 +17,15 @@ const CANON_TYPES = ['Revision Notes', 'Lecture Notes', 'Formula Sheets', 'Quest
 // resource is tagged, so the filter is always available. Admin-tagged branches
 // are merged in on top of these.
 const CANON_BRANCHES = ['Mechanical', 'Civil', 'Electrical', 'Electronics', 'Computer Science'] as const;
+// Common subjects, shown in the subject filter even before any resource is
+// tagged, so the filter is always available. Admin-tagged subjects merge in.
+const CANON_SUBJECTS = [
+  'Engineering Mathematics', 'Engineering Mechanics', 'Strength of Materials',
+  'Fluid Mechanics', 'Thermodynamics', 'Theory of Machines', 'Machine Design',
+  'Heat Transfer', 'Manufacturing Engineering', 'Structural Analysis',
+  'RCC & Steel Structures', 'Geotechnical Engineering', 'Environmental Engineering',
+  'Transportation Engineering', 'Surveying', 'General Aptitude',
+] as const;
 
 // Classify any resource into a canonical type label.
 function rtypeOf(typeStr?: string, category?: string, explicit?: string): string {
@@ -199,7 +208,7 @@ const KnowledgePitaraPage: React.FC = () => {
     [items]
   );
   const subjectOptions = useMemo(
-    () => Array.from(new Set(items.map((i) => i.subject).filter(Boolean))).sort(),
+    () => Array.from(new Set([...CANON_SUBJECTS, ...items.map((i) => i.subject).filter(Boolean)])),
     [items]
   );
   // Popular exams (quick picks) — a preferred order, kept to the ones we
@@ -276,9 +285,7 @@ const KnowledgePitaraPage: React.FC = () => {
     <div className="space-y-4">
       <Dropdown label="Examination" value={exam} onChange={setExam} options={examOptions} allLabel="All examinations" />
       <Dropdown label="Engineering branch" value={branch} onChange={setBranch} options={branchOptions} allLabel="All branches" />
-      {(subjectOptions.length > 0 || subject !== 'all') && (
-        <Dropdown label="Subject" value={subject} onChange={setSubject} options={subjectOptions} allLabel="All subjects" />
-      )}
+      <Dropdown label="Subject" value={subject} onChange={setSubject} options={subjectOptions} allLabel="All subjects" />
       <div>
         <label className="block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5">Access</label>
         <div className="grid grid-cols-1 gap-1.5 bg-slate-100 p-1 rounded-xl">
