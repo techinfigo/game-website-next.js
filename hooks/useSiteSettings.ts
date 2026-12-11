@@ -19,6 +19,10 @@ export interface SiteSettings {
   faviconUrl: string;
   logoUrl: string;
   pitaraImage: string;
+  referralCode: string;
+  referralReward: string;
+  referralRewardNote: string;
+  referralDescription: string;
 }
 
 const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -37,6 +41,10 @@ const DEFAULT_SITE_SETTINGS: SiteSettings = {
   faviconUrl: "",
   logoUrl: "",
   pitaraImage: "",
+  referralCode: "GAME2025",
+  referralReward: "Rs. 500 OFF",
+  referralRewardNote: "On next course purchase",
+  referralDescription: "Knowledge grows when shared. Invite your friends to GAME Academy. When they enroll, you both get Rs. 500 OFF and premium study kits.",
 };
 
 export function useSiteSettings(): SiteSettings {

@@ -2,16 +2,27 @@
 
 import React, { useState } from 'react';
 import { Gift, Copy, Share2, Check, Users, Sparkles, ArrowRight, Wallet } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 
 const ReferEarn: React.FC = () => {
   const [copied, setCopied] = useState(false);
-  const referralCode = "GAME2025";
+  const settings = useSiteSettings();
+  const referralCode = settings.referralCode || 'GAME2025';
+  const reward = settings.referralReward || 'Rs. 500 OFF';
+  const rewardNote = settings.referralRewardNote || 'On next course purchase';
+  const description = settings.referralDescription ||
+    'Knowledge grows when shared. Invite your friends to GAME Academy. When they enroll, you both get Rs. 500 OFF and premium study kits.';
 
   const handleCopy = () => {
     navigator.clipboard.writeText(referralCode);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleShare = () => {
+    const text = `Join GAME Academy with my referral code ${referralCode} and we both get ${reward}! Enroll here: https://www.gameacademy.in/courses`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -44,7 +55,7 @@ const ReferEarn: React.FC = () => {
                    </h2>
                    
                    <p className="text-slate-600 mb-6 text-sm md:text-base leading-relaxed max-w-lg font-bold">
-                      Knowledge grows when shared. Invite your friends to GAME Academy. When they enroll, you both get <span className="font-black text-slate-900 bg-yellow-100 px-1 rounded">Rs. 500 OFF</span> and premium study kits.
+                      {description}
                    </p>
                    
                    {/* 3-Step Process */}
@@ -73,7 +84,7 @@ const ReferEarn: React.FC = () => {
                       <div className="flex-1 bg-slate-50 p-2 rounded-xl border border-slate-200 border-dashed flex items-center justify-between group hover:border-gameTeal hover:bg-teal-50/30 transition-colors">
                          <div className="px-3">
                             <span className="text-[9px] uppercase font-black text-slate-400 block tracking-wider mb-0.5">Your Code</span>
-                            <span className="font-mono font-black text-lg text-slate-900 tracking-wider">GAME2025</span>
+                            <span className="font-mono font-black text-lg text-slate-900 tracking-wider">{referralCode}</span>
                          </div>
                          <button 
                             onClick={handleCopy}
@@ -85,7 +96,7 @@ const ReferEarn: React.FC = () => {
                       </div>
                       
                       {/* WhatsApp Button */}
-                      <button className="bg-[#25D366] text-white px-6 py-3 rounded-xl font-black text-sm shadow-lg shadow-green-500/10 hover:bg-[#20bd5a] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 flex-1">
+                      <button onClick={handleShare} className="bg-[#25D366] text-white px-6 py-3 rounded-xl font-black text-sm shadow-lg shadow-green-500/10 hover:bg-[#20bd5a] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 flex-1">
                          <Share2 size={18} /> Share via WhatsApp
                       </button>
                    </div>
@@ -115,8 +126,8 @@ const ReferEarn: React.FC = () => {
                       
                       <div className="space-y-0.5 mb-4">
                          <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Reward Unlocked</p>
-                         <h3 className="text-2xl font-black text-slate-900">Rs. 500 OFF</h3>
-                         <p className="text-xs font-bold text-slate-500">On next course purchase</p>
+                         <h3 className="text-2xl font-black text-slate-900">{reward}</h3>
+                         <p className="text-xs font-bold text-slate-500">{rewardNote}</p>
                       </div>
 
                       <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
