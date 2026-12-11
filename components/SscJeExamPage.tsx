@@ -1565,22 +1565,13 @@ const SscJeExamPage: React.FC<SscJeExamPageProps> = ({ onNavigate, content }) =>
                  className="lg:w-1/2 relative"
                  initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
                >
-                  <div className="bg-slate-100 rounded-[3rem] p-12 flex items-center justify-center border-2 border-dashed border-slate-300">
-                     <div className="relative group">
-                        <div className="w-60 sm:w-64 bg-white rounded-xl shadow-2xl border-l-[12px] border-gameTeal p-2 transform -rotate-6 transition-transform group-hover:rotate-0 group-hover:scale-105 duration-500 overflow-hidden">
-                           <Image
-                              src="/ssc/assignment-sample.webp"
-                              alt="Sample SSC-JE Engineering Mechanics assignment from GAME study materials"
-                              width={820}
-                              height={1061}
-                              className="w-full h-auto rounded-md"
-                           />
-                        </div>
-                        <div className="absolute -bottom-6 -right-6 bg-[#f2c537] p-5 rounded-3xl shadow-xl font-black text-slate-900 text-center uppercase tracking-widest leading-none">
-                           Meticulously <br/> Curated
-                        </div>
-                     </div>
-                  </div>
+                  <Image
+                     src="/ssc/assignment-sample.webp"
+                     alt="Sample SSC-JE Engineering Mechanics assignment from GAME study materials"
+                     width={820}
+                     height={1061}
+                     className="w-full h-auto rounded-2xl shadow-2xl border border-slate-200"
+                  />
                </motion.div>
             </div>
          </div>
