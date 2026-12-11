@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -151,16 +152,11 @@ export default function NonTechHubPage() {
         if (Array.isArray(c.hero) && c.hero.length) {
           const imgs = c.hero.filter((s: any) => s && s.imageUrl);
           if (imgs.length) {
-            // Preload the admin banners before swapping them in, so the hero
-            // does not visibly reload/flash when it switches from placeholders.
-            Promise.all(
-              imgs.map((s: HeroSlide) => new Promise<void>((resolve) => {
-                const im = new window.Image();
-                im.onload = () => resolve();
-                im.onerror = () => resolve();
-                im.src = s.imageUrl;
-              }))
-            ).then(() => { if (!cancelled) { setSlides(imgs); setActiveSlide(0); } });
+            // Swap the admin banners in right away. They render through next/image
+            // (optimised + resized + cached), and the gradient base sits behind
+            // each one, so there is no blank flash while a banner loads.
+            setSlides(imgs);
+            setActiveSlide(0);
           }
         }
       })
@@ -223,21 +219,25 @@ export default function NonTechHubPage() {
               {activeSrc && (
                 <>
                   <div className="relative rounded-2xl border border-white/10 overflow-hidden shadow-2xl bg-white/5 aspect-[16/11]">
-                    {activeSrc.imageUrl ? (
-                      <img
+                    {/* Gradient base is always present underneath, so the hero shows
+                        instantly and never flashes blank while the banner loads. */}
+                    <div onClick={() => openSlide(activeSrc.link)}
+                      className={`absolute inset-0 bg-gradient-to-br from-[#075d63] via-[#06403f] to-[#0f2a2b] flex items-center justify-center p-8 text-center ${activeSrc.link ? 'cursor-pointer' : ''}`}>
+                      {!activeSrc.imageUrl && (
+                        <span className="text-white/85 font-black text-2xl leading-tight">{activeSrc.title}</span>
+                      )}
+                    </div>
+                    {activeSrc.imageUrl && (
+                      <Image
+                        key={activeSrc.imageUrl}
                         src={activeSrc.imageUrl}
                         alt={activeSrc.title || 'Non-tech banner'}
-                        referrerPolicy="no-referrer"
-                        loading="eager"
-                        fetchPriority="high"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 420px"
+                        priority
                         onClick={() => openSlide(activeSrc.link)}
-                        className={`w-full h-full object-cover ${activeSrc.link ? 'cursor-pointer' : ''}`}
+                        className={`object-cover ${activeSrc.link ? 'cursor-pointer' : ''}`}
                       />
-                    ) : (
-                      <div onClick={() => openSlide(activeSrc.link)}
-                        className={`w-full h-full bg-gradient-to-br from-[#075d63] via-[#06403f] to-[#0f2a2b] flex items-center justify-center p-8 text-center ${activeSrc.link ? 'cursor-pointer' : ''}`}>
-                        <span className="text-white/85 font-black text-2xl leading-tight">{activeSrc.title}</span>
-                      </div>
                     )}
                     <div className="absolute bottom-3 right-4 flex gap-1.5 z-10">
                       {slides.map((_, i) => (
@@ -252,7 +252,7 @@ export default function NonTechHubPage() {
                         <button key={i} onClick={() => setActiveSlide(i)} aria-label={s.title || `Slide ${i + 1}`}
                           className={`relative aspect-[16/10] rounded-lg overflow-hidden border transition-all duration-300 ${i === activeSlide ? 'border-[#f2c537] scale-105' : 'border-white/10 opacity-70 hover:opacity-100'}`}>
                           {s.imageUrl ? (
-                            <img src={s.imageUrl} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                            <Image src={s.imageUrl} alt="" fill sizes="120px" className="object-cover" />
                           ) : (
                             <div className="w-full h-full bg-gradient-to-br from-[#075d63] to-[#0f2a2b] flex items-center justify-center p-1.5 text-center">
                               <span className="text-white/70 font-black text-[9px] leading-tight line-clamp-2">{s.title}</span>
@@ -396,8 +396,8 @@ export default function NonTechHubPage() {
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#f2c537]/10 rounded-full blur-3xl" />
           <div className="relative z-10 grid lg:grid-cols-[1fr_1.15fr] gap-8 items-stretch lg:pl-8">
             <a href={COURSE_URL} target="_blank" rel="noopener noreferrer" className="relative block rounded-2xl overflow-hidden border border-white/10 shadow-lg hover:brightness-105 transition-all self-stretch min-h-[260px] bg-[#0b211f]">
-              <img src="/beyond-boundaries.jpg" alt="" aria-hidden="true" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-50" />
-              <img src="/beyond-boundaries.jpg" alt="Beyond Boundaries: General Studies Mastery Course" referrerPolicy="no-referrer" className="relative w-full h-full object-contain" />
+              <img src="/beyond-boundaries.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-50" />
+              <img src="/beyond-boundaries.webp" alt="Beyond Boundaries: General Studies Mastery Course" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="relative w-full h-full object-contain" />
             </a>
             <div>
               <div className="text-[10px] font-black uppercase tracking-widest text-[#f2c537] mb-1">GAME Academy Course · Non-Tech</div>
