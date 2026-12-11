@@ -110,7 +110,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                         Start Preparation
                         <Rocket size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                      </Link>
-                     <a href="#psu-courses" className="px-7 py-3.5 border border-white/20 text-white font-black rounded-full hover:bg-white hover:text-gameBlack transition-all active:scale-95 text-sm inline-flex items-center">
+                     <a href="#govt-rd-sector" className="px-7 py-3.5 border border-white/20 text-white font-black rounded-full hover:bg-white hover:text-gameBlack transition-all active:scale-95 text-sm inline-flex items-center">
                         View Syllabus
                      </a>
                   </div>
@@ -331,7 +331,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
       </section>
 
       {/* 2. Govt. R&D Organisations: ISRO, BARC, DRDO */}
-      <section className="py-24 bg-slate-200 border-t border-slate-300 scroll-mt-32">
+      <section id="govt-rd-sector" className="py-24 bg-slate-200 border-t border-slate-300 scroll-mt-32">
          <div className="max-w-[1280px] mx-auto px-8 md:px-10 lg:px-12">
             <div className="text-center mb-16">
                <motion.div 
@@ -862,7 +862,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                   <Link href="/courses" className="inline-flex items-center justify-center px-12 py-5 bg-gameTeal text-white font-black rounded-2xl hover:bg-[#007a7e] hover:shadow-2xl hover:shadow-gameTeal/30 transition-all active:scale-95 shadow-xl shadow-gameTeal/10 text-xl uppercase tracking-[0.2em]">
                      Explore Course
                   </Link>
-                  <a href="#psu-courses" className="inline-flex items-center justify-center px-12 py-5 border-2 border-white/20 text-white font-black rounded-2xl hover:bg-white hover:text-gameBlack transition-all active:scale-95 text-xl uppercase tracking-[0.2em]">
+                  <a href="#govt-rd-sector" className="inline-flex items-center justify-center px-12 py-5 border-2 border-white/20 text-white font-black rounded-2xl hover:bg-white hover:text-gameBlack transition-all active:scale-95 text-xl uppercase tracking-[0.2em]">
                      View Syllabus
                   </a>
                </div>
