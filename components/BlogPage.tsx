@@ -10,7 +10,7 @@ import {
   ArrowLeft, Facebook, Twitter, Linkedin, Link as LinkIcon, MessageCircle
 } from 'lucide-react';
 import { useBlog } from '@/hooks/useBlog';
-import type { BlogPost } from '@/data/blogData';
+import { blogSlug, type BlogPost } from '@/data/blogData';
 
 const BlogPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -23,12 +23,31 @@ const BlogPage: React.FC = () => {
     window.scrollTo(0, 0);
   }, [selectedPost]);
 
+  // Open a specific post when the URL carries ?post=<slug> (e.g. a click from
+  // the "You Must Read" section on another page), and keep state in step with
+  // the browser's back/forward buttons.
+  useEffect(() => {
+    const syncFromUrl = () => {
+      try {
+        const slug = new URLSearchParams(window.location.search).get('post');
+        if (!slug) { setSelectedPost(null); return; }
+        const match = posts.find((p) => blogSlug(p.title) === slug);
+        if (match) setSelectedPost(match);
+      } catch { /* ignore */ }
+    };
+    syncFromUrl();
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, [posts]);
+
   const handlePostClick = (post: BlogPost) => {
     setSelectedPost(post);
+    try { window.history.pushState({}, '', `/blog?post=${blogSlug(post.title)}`); } catch { /* ignore */ }
   };
 
   const handleBack = () => {
     setSelectedPost(null);
+    try { window.history.pushState({}, '', '/blog'); } catch { /* ignore */ }
   };
 
   const categories = ['All', 'Strategy', 'Technical', 'Career', 'News', 'Motivation'];
@@ -194,7 +213,7 @@ const BlogPage: React.FC = () => {
                  {posts.filter(p => p.id !== selectedPost.id).slice(0, 3).map(post => (
                     <div 
                        key={post.id} 
-                       onClick={() => { setSelectedPost(post); window.scrollTo(0,0); }}
+                       onClick={() => { handlePostClick(post); window.scrollTo(0,0); }}
                        className="group cursor-pointer bg-white rounded-[2rem] p-5 shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 hover:border-[#075d63]/20 hover:-translate-y-2 flex flex-col h-full"
                     >
                        <div className="h-56 rounded-3xl overflow-hidden mb-6 relative shrink-0">

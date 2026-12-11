@@ -89,3 +89,16 @@ export const DEFAULT_POSTS: BlogPost[] = [
     tags: ["Mental Health", "Focus", "Success"]
   }
 ];
+
+// Stable, URL-safe slug derived from a post title. Used to deep-link a
+// specific post (e.g. /blog?post=<slug>) so a click from elsewhere on the
+// site opens that article rather than the full list. Both the blog page and
+// the "You Must Read" section slug the same way, so they always agree.
+export function blogSlug(title: string): string {
+  return (title || "")
+    .toLowerCase()
+    .replace(/['’"]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}

@@ -7,6 +7,7 @@ import { ArrowRight, ChevronRight, ChevronLeft, BookOpen } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useLatestBlogPosts } from '@/hooks/useLatestBlogPosts';
+import { blogSlug } from '@/data/blogData';
 
 const YouMustRead: React.FC = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -113,15 +114,17 @@ const YouMustRead: React.FC = () => {
                              <BookOpen size={20} className="text-black" />
                           </div>
 
-                          <h3 className="font-extrabold text-xl mb-3 leading-tight group-hover:text-[#075d63] transition-colors line-clamp-2">
-                             {blog.title}
-                          </h3>
+                          <Link href={`/blog?post=${blogSlug(blog.title)}`} className="block">
+                             <h3 className="font-extrabold text-xl mb-3 leading-tight group-hover:text-[#075d63] transition-colors line-clamp-2">
+                                {blog.title}
+                             </h3>
+                          </Link>
                           <p className="text-slate-600 text-sm mb-6 line-clamp-2 font-medium">
                              {blog.excerpt}
                           </p>
-                          
-                          <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-black text-slate-400 hover:text-[#075d63] uppercase tracking-wide group/link transition-colors">
-                             Read more 
+
+                          <Link href={`/blog?post=${blogSlug(blog.title)}`} className="inline-flex items-center gap-2 text-sm font-black text-slate-400 hover:text-[#075d63] uppercase tracking-wide group/link transition-colors">
+                             Read more
                              <ArrowRight size={14} className="group-hover/link:translate-x-1 transition-transform" />
                           </Link>
                        </div>
