@@ -8,15 +8,20 @@ import {
   Timer, Search, Brain, MonitorPlay, FileText, BarChart3, Flag, Target, Smartphone, Lock
 } from 'lucide-react';
 
-// Every CTA on this gateway page opens the GAME Test Portal (Classplus).
+// "Sign in on the portal" opens the GAME Test Portal (Classplus) for enrolled students.
 const PORTAL_URL = 'https://courses.gameacademy.in';
+// The test series are sold on the Vijeta Test Series store (Classplus), split by exam.
+const VIJETA_GATE = 'https://wpsvp.courses.store/courses/700848';
+const VIJETA_SSCJE = 'https://wpsvp.courses.store/courses/706159?filterId=1&sortId=7';
 
-function PortalButton({ label = 'Explore Test Series', solid = true, className = '' }: { label?: string; solid?: boolean; className?: string }) {
+// "Explore Test Series" → two exam-specific buttons to the Vijeta store.
+function PortalButton({ solid = true, className = '' }: { solid?: boolean; className?: string }) {
+  const cls = `inline-flex items-center gap-2 font-black px-6 py-3.5 rounded-full transition-all ${solid ? 'bg-[#f2c537] text-[#0f2a2b] hover:brightness-105' : 'border border-white/25 text-white hover:bg-white/10'} ${className}`;
   return (
-    <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2 font-black px-6 py-3.5 rounded-full transition-all ${solid ? 'bg-[#f2c537] text-[#0f2a2b] hover:brightness-105' : 'border border-white/25 text-white hover:bg-white/10'} ${className}`}>
-      {label} <ArrowUpRight size={16} />
-    </a>
+    <div className="flex flex-wrap gap-3">
+      <a href={VIJETA_GATE} target="_blank" rel="noopener noreferrer" className={cls}>GATE Test Series <ArrowUpRight size={16} /></a>
+      <a href={VIJETA_SSCJE} target="_blank" rel="noopener noreferrer" className={cls}>SSC-JE Test Series <ArrowUpRight size={16} /></a>
+    </div>
   );
 }
 
