@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -14,7 +15,7 @@ const CHIP: Record<string, string> = {
   awaited: 'bg-red-100 text-red-700',
   notconfirmed: 'bg-purple-100 text-purple-700',
 };
-const WHATSAPP_CHANNEL = 'https://wa.me/919027615394';
+const WHATSAPP_CHANNEL = 'https://whatsapp.com/channel/0029VaWNuqVJpe8gdAkinR1T';
 
 interface UpdateRow { exam: string; update: string; status: string; tone: string; }
 interface Faq { q: string; a: string; }
@@ -141,16 +142,11 @@ export default function IitJeeNeetPage() {
       if (Array.isArray(c.hero) && c.hero.length) {
         const imgs = c.hero.filter((s: any) => s && s.imageUrl);
         if (imgs.length) {
-          // Preload the admin banners before swapping them in, so the hero does
-          // not visibly reload/flash when it switches from the placeholders.
-          Promise.all(
-            imgs.map((s: HeroSlide) => new Promise<void>((resolve) => {
-              const im = new window.Image();
-              im.onload = () => resolve();
-              im.onerror = () => resolve();
-              im.src = s.imageUrl;
-            }))
-          ).then(() => { if (!cancelled) { setSlides(imgs); setSlide(0); } });
+          // Swap the admin banners in right away. They render through next/image
+          // (optimised + resized + cached), and the gradient base sits behind
+          // each one, so there is no blank flash while a banner loads.
+          setSlides(imgs);
+          setSlide(0);
         }
       }
       if (Array.isArray(c.updates) && c.updates.length) setUpdates(c.updates);
@@ -207,13 +203,13 @@ export default function IitJeeNeetPage() {
                   role={s.link ? 'link' : undefined}
                   aria-label={s.title}
                   className={`absolute inset-0 transition-opacity duration-700 ${i === slide ? 'opacity-100' : 'opacity-0 pointer-events-none'} ${s.link ? 'cursor-pointer' : ''}`}>
-                  {s.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={s.imageUrl} alt={s.title || 'IIT JEE / NEET banner'} referrerPolicy="no-referrer" loading="eager" fetchPriority={i === 0 ? 'high' : 'auto'} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-[#075d63] via-[#06403f] to-[#0f2a2b] flex items-center justify-center p-8 text-center">
-                      <span className="text-white/85 font-black text-2xl leading-tight">{s.title}</span>
-                    </div>
+                  {/* Gradient base is always present underneath, so the hero shows
+                      instantly and never flashes blank while a banner loads. */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#075d63] via-[#06403f] to-[#0f2a2b] flex items-center justify-center p-8 text-center">
+                    {!s.imageUrl && <span className="text-white/85 font-black text-2xl leading-tight">{s.title}</span>}
+                  </div>
+                  {s.imageUrl && (
+                    <Image src={s.imageUrl} alt={s.title || 'IIT JEE / NEET banner'} fill sizes="(max-width: 1024px) 100vw, 560px" priority={i === 0} className="object-cover" />
                   )}
                 </div>
               ))}
