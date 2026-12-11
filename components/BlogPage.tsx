@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -62,6 +62,19 @@ const BlogPage: React.FC = () => {
 
   const featuredPost = posts.find(p => p.featured);
   const showFeatured = activeCategory === 'All' && !searchQuery;
+
+  // "Read Next": same-topic posts first — same category, then posts sharing a
+  // tag, then the most recent others — so there are always 3 relevant reads.
+  const relatedPosts = useMemo(() => {
+    if (!selectedPost) return [];
+    const others = posts.filter(p => p.id !== selectedPost.id && p.title !== selectedPost.title);
+    const sameCategory = others.filter(p => p.category && p.category === selectedPost.category);
+    const sharedTag = others.filter(
+      p => !sameCategory.includes(p) && (p.tags || []).some(t => (selectedPost.tags || []).includes(t))
+    );
+    const rest = others.filter(p => !sameCategory.includes(p) && !sharedTag.includes(p));
+    return [...sameCategory, ...sharedTag, ...rest].slice(0, 3);
+  }, [posts, selectedPost]);
 
   // --- SINGLE POST VIEW (REDESIGNED) ---
   if (selectedPost) {
@@ -210,7 +223,7 @@ const BlogPage: React.FC = () => {
               </h3>
               
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-                 {posts.filter(p => p.id !== selectedPost.id).slice(0, 3).map(post => (
+                 {relatedPosts.map(post => (
                     <div 
                        key={post.id} 
                        onClick={() => { handlePostClick(post); window.scrollTo(0,0); }}
