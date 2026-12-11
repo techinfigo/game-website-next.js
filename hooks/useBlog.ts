@@ -29,6 +29,7 @@ export function useBlog(): { posts: BlogPost[]; loading: boolean } {
             category: (data.category as string) ?? "",
             author: (data.author as string) ?? "",
             authorRole: (data.authorRole as string) ?? "",
+            authorImage: (data.authorImage as string) ?? "",
             date: (data.publishedDate as string) ?? "",
             readTime: (data.readTime as string) ?? "",
             image: (data.coverImageUrl as string) ?? "",

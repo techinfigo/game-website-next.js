@@ -93,8 +93,8 @@ const BlogPage: React.FC = () => {
 
               <div className="flex flex-wrap items-center justify-center gap-8 text-base text-slate-500 font-medium">
                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#075d63] text-white flex items-center justify-center font-bold text-sm shadow-md">
-                       {selectedPost.author.charAt(0)}
+                    <div className="w-10 h-10 rounded-full overflow-hidden bg-[#075d63] text-white flex items-center justify-center font-bold text-sm shadow-md">
+                       {selectedPost.authorImage ? <img src={selectedPost.authorImage} alt={selectedPost.author} className="w-full h-full object-cover" /> : selectedPost.author.charAt(0)}
                     </div>
                     <span className="text-slate-900 font-bold">{selectedPost.author}</span>
                  </div>
@@ -166,8 +166,8 @@ const BlogPage: React.FC = () => {
 
             {/* Author Bio Card */}
             <div className="mt-20 bg-gradient-to-br from-slate-50 to-white p-10 rounded-[2.5rem] border border-slate-100 shadow-xl flex flex-col md:flex-row items-center md:items-start gap-8 text-center md:text-left">
-               <div className="w-24 h-24 rounded-full bg-white border-4 border-[#f2c537] flex items-center justify-center text-4xl font-black text-[#075d63] shrink-0 shadow-lg">
-                  {selectedPost.author.charAt(0)}
+               <div className="w-24 h-24 rounded-full overflow-hidden bg-white border-4 border-[#f2c537] flex items-center justify-center text-4xl font-black text-[#075d63] shrink-0 shadow-lg">
+                  {selectedPost.authorImage ? <img src={selectedPost.authorImage} alt={selectedPost.author} className="w-full h-full object-cover" /> : selectedPost.author.charAt(0)}
                </div>
                <div className="flex-1">
                   <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-2">
@@ -357,8 +357,8 @@ const BlogPage: React.FC = () => {
                            
                            <div className="flex items-center justify-between mt-auto">
                               <div className="flex items-center gap-3">
-                                 <div className="w-12 h-12 rounded-full bg-[#075d63] flex items-center justify-center text-white border-2 border-white text-lg font-bold shadow-md">
-                                    {featuredPost.author.charAt(0)}
+                                 <div className="w-12 h-12 rounded-full overflow-hidden bg-[#075d63] flex items-center justify-center text-white border-2 border-white text-lg font-bold shadow-md">
+                                    {featuredPost.authorImage ? <img src={featuredPost.authorImage} alt={featuredPost.author} className="w-full h-full object-cover" /> : featuredPost.author.charAt(0)}
                                  </div>
                                  <div>
                                     <div className="text-sm font-bold text-slate-900">{featuredPost.author}</div>
@@ -426,8 +426,8 @@ const BlogPage: React.FC = () => {
 
                               <div className="mt-auto pt-5 border-t border-slate-100 flex items-center justify-between">
                                  <div className="flex items-center gap-2.5">
-                                    <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 text-xs font-bold border border-slate-200 group-hover:bg-[#075d63] group-hover:text-white transition-colors">
-                                       {post.author.charAt(0)}
+                                    <div className="w-8 h-8 rounded-full overflow-hidden bg-slate-100 flex items-center justify-center text-slate-500 text-xs font-bold border border-slate-200 group-hover:bg-[#075d63] group-hover:text-white transition-colors">
+                                       {post.authorImage ? <img src={post.authorImage} alt={post.author} className="w-full h-full object-cover" /> : post.author.charAt(0)}
                                     </div>
                                     <div className="flex flex-col">
                                        <span className="text-xs font-bold text-slate-900">{post.author}</span>
