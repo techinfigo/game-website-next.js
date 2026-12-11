@@ -57,9 +57,9 @@ export interface WebinarContent {
 
 // Shared across every webinar.
 export const CREDIBILITY = [
-  { big: '14+', small: 'years of mentoring' },
+  { big: '14+', small: 'Years of mentoring' },
   { big: 'ME + CE', small: 'Mechanical and Civil' },
-  { big: 'Tech + Non-Tech', small: 'exam coverage' },
+  { big: 'Tech + Non-Tech', small: 'Exams coverage' },
 ];
 
 export const FREE_RESOURCES = [
@@ -118,6 +118,7 @@ const GATE_2028: WebinarContent = {
     name: 'Gaurav Babu Sir',
     title: 'Founder and mentor · GAME Academy',
     bio: '14+ years of mentoring engineering students for GATE, ESE and all JE exams. Teaches Mechanical and Civil, and the non-tech portion for every technical exam.',
+    photo: '/gaurav-sir.webp',
   },
   offer: 'Attend live and get Sir’s GATE 2028 early-start checklist, free.',
   // results / reviews intentionally omitted for v1 — they only show with real,

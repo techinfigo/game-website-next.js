@@ -260,6 +260,12 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
       {/* FAQ */}
       <Section>
         <H>Quick answers</H>
+        {content.host.photo && (
+          <div className="mt-3 flex items-center gap-3">
+            <img src={content.host.photo} alt={content.host.name} className="w-11 h-11 rounded-full object-cover shrink-0" />
+            <p className="text-sm text-slate-500">Still unsure? <span className="font-bold text-slate-700">{content.host.name}</span> answers your questions live in the session.</p>
+          </div>
+        )}
         <div className="mt-4 space-y-2.5 lg:max-w-2xl">
           {[...FIXED_FAQS, ...(content.faqCustom ? [content.faqCustom] : [])].map((f) => (
             <div key={f.q} className="bg-white rounded-xl p-4 lg:p-5 shadow-sm">
