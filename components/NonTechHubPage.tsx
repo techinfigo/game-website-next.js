@@ -16,11 +16,14 @@ interface HeroSlide { imageUrl: string; link: string; title: string; }
 
 // Default hero banners — placeholders until the client uploads real creatives
 // in the admin panel (Exam Page Content → Non-Tech → Hero slider).
+// Empty imageUrl → an instant branded gradient placeholder (no external image
+// to load), so the hero shows immediately with no reload delay. The admin's
+// real banners replace these once uploaded.
 const SEED_SLIDES: HeroSlide[] = [
-  { imageUrl: 'https://picsum.photos/seed/nontech-hero-1/1200/820', link: '#exams', title: 'Non-tech in engineering exams' },
-  { imageUrl: 'https://picsum.photos/seed/nontech-hero-2/1200/820', link: '#exams', title: 'General studies that decides ranks' },
-  { imageUrl: 'https://picsum.photos/seed/nontech-hero-3/1200/820', link: COURSE_URL, title: 'Beyond Boundaries GS course' },
-  { imageUrl: 'https://picsum.photos/seed/nontech-hero-4/1200/820', link: '#exams', title: 'Start preparing now' },
+  { imageUrl: '', link: '#exams', title: 'Non-tech in engineering exams' },
+  { imageUrl: '', link: '#exams', title: 'General studies that decides ranks' },
+  { imageUrl: '', link: COURSE_URL, title: 'Beyond Boundaries GS course' },
+  { imageUrl: '', link: '#exams', title: 'Start preparing now' },
 ];
 
 type Route = 'all' | 'recruitment' | 'engineering';
@@ -146,8 +149,19 @@ export default function NonTechHubPage() {
         if (Array.isArray(c.examCards) && c.examCards.length) setExamCards(c.examCards);
         if (Array.isArray(c.faqs) && c.faqs.length) setFaqs(c.faqs);
         if (Array.isArray(c.hero) && c.hero.length) {
-          setSlides(c.hero.filter((s: any) => s && s.imageUrl));
-          setActiveSlide(0);
+          const imgs = c.hero.filter((s: any) => s && s.imageUrl);
+          if (imgs.length) {
+            // Preload the admin banners before swapping them in, so the hero
+            // does not visibly reload/flash when it switches from placeholders.
+            Promise.all(
+              imgs.map((s: HeroSlide) => new Promise<void>((resolve) => {
+                const im = new window.Image();
+                im.onload = () => resolve();
+                im.onerror = () => resolve();
+                im.src = s.imageUrl;
+              }))
+            ).then(() => { if (!cancelled) { setSlides(imgs); setActiveSlide(0); } });
+          }
         }
       })
       .catch(() => { /* keep defaults */ });
@@ -209,13 +223,22 @@ export default function NonTechHubPage() {
               {activeSrc && (
                 <>
                   <div className="relative rounded-2xl border border-white/10 overflow-hidden shadow-2xl bg-white/5 aspect-[16/11]">
-                    <img
-                      src={activeSrc.imageUrl}
-                      alt={activeSrc.title || 'Non-tech banner'}
-                      referrerPolicy="no-referrer"
-                      onClick={() => openSlide(activeSrc.link)}
-                      className={`w-full h-full object-cover ${activeSrc.link ? 'cursor-pointer' : ''}`}
-                    />
+                    {activeSrc.imageUrl ? (
+                      <img
+                        src={activeSrc.imageUrl}
+                        alt={activeSrc.title || 'Non-tech banner'}
+                        referrerPolicy="no-referrer"
+                        loading="eager"
+                        fetchPriority="high"
+                        onClick={() => openSlide(activeSrc.link)}
+                        className={`w-full h-full object-cover ${activeSrc.link ? 'cursor-pointer' : ''}`}
+                      />
+                    ) : (
+                      <div onClick={() => openSlide(activeSrc.link)}
+                        className={`w-full h-full bg-gradient-to-br from-[#075d63] via-[#06403f] to-[#0f2a2b] flex items-center justify-center p-8 text-center ${activeSrc.link ? 'cursor-pointer' : ''}`}>
+                        <span className="text-white/85 font-black text-2xl leading-tight">{activeSrc.title}</span>
+                      </div>
+                    )}
                     <div className="absolute bottom-3 right-4 flex gap-1.5 z-10">
                       {slides.map((_, i) => (
                         <button key={i} onClick={() => setActiveSlide(i)} aria-label={`Slide ${i + 1}`}
@@ -228,7 +251,13 @@ export default function NonTechHubPage() {
                       {slides.map((s, i) => (
                         <button key={i} onClick={() => setActiveSlide(i)} aria-label={s.title || `Slide ${i + 1}`}
                           className={`relative aspect-[16/10] rounded-lg overflow-hidden border transition-all duration-300 ${i === activeSlide ? 'border-[#f2c537] scale-105' : 'border-white/10 opacity-70 hover:opacity-100'}`}>
-                          <img src={s.imageUrl} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                          {s.imageUrl ? (
+                            <img src={s.imageUrl} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                          ) : (
+                            <div className="w-full h-full bg-gradient-to-br from-[#075d63] to-[#0f2a2b] flex items-center justify-center p-1.5 text-center">
+                              <span className="text-white/70 font-black text-[9px] leading-tight line-clamp-2">{s.title}</span>
+                            </div>
+                          )}
                         </button>
                       ))}
                     </div>

@@ -45,11 +45,14 @@ const DEFAULT_FAQS: Faq[] = [
 // Hero banner slides — full designed images set by the admin panel
 // (pageContent/iit.hero). Placeholders until the client uploads creatives.
 interface HeroSlide { imageUrl: string; link?: string; title?: string; }
+// Empty imageUrl → an instant branded gradient placeholder (no external image
+// to load), so the hero shows immediately with no reload delay. The admin's
+// real banners replace these once uploaded.
 const SEED_SLIDES: HeroSlide[] = [
-  { imageUrl: 'https://picsum.photos/seed/iit-hero-1/1200/820', link: '#updates', title: 'JEE Main 2027 updates' },
-  { imageUrl: 'https://picsum.photos/seed/iit-hero-2/1200/820', link: '#updates', title: 'JEE Advanced 2027' },
-  { imageUrl: 'https://picsum.photos/seed/iit-hero-3/1200/820', link: '#updates', title: 'NEET UG 2027' },
-  { imageUrl: 'https://picsum.photos/seed/iit-hero-4/1200/820', link: '#compare', title: 'Compare the exams' },
+  { imageUrl: '', link: '#updates', title: 'JEE Main 2027 updates' },
+  { imageUrl: '', link: '#updates', title: 'JEE Advanced 2027' },
+  { imageUrl: '', link: '#updates', title: 'NEET UG 2027' },
+  { imageUrl: '', link: '#compare', title: 'Compare the exams' },
 ];
 
 const FACTS = [
@@ -137,7 +140,18 @@ export default function IitJeeNeetPage() {
       const c = d.content;
       if (Array.isArray(c.hero) && c.hero.length) {
         const imgs = c.hero.filter((s: any) => s && s.imageUrl);
-        if (imgs.length) { setSlides(imgs); setSlide(0); }
+        if (imgs.length) {
+          // Preload the admin banners before swapping them in, so the hero does
+          // not visibly reload/flash when it switches from the placeholders.
+          Promise.all(
+            imgs.map((s: HeroSlide) => new Promise<void>((resolve) => {
+              const im = new window.Image();
+              im.onload = () => resolve();
+              im.onerror = () => resolve();
+              im.src = s.imageUrl;
+            }))
+          ).then(() => { if (!cancelled) { setSlides(imgs); setSlide(0); } });
+        }
       }
       if (Array.isArray(c.updates) && c.updates.length) setUpdates(c.updates);
       if (Array.isArray(c.faqs) && c.faqs.length) setFaqs(c.faqs);
@@ -193,8 +207,14 @@ export default function IitJeeNeetPage() {
                   role={s.link ? 'link' : undefined}
                   aria-label={s.title}
                   className={`absolute inset-0 transition-opacity duration-700 ${i === slide ? 'opacity-100' : 'opacity-0 pointer-events-none'} ${s.link ? 'cursor-pointer' : ''}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.imageUrl} alt={s.title || 'IIT JEE / NEET banner'} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                  {s.imageUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={s.imageUrl} alt={s.title || 'IIT JEE / NEET banner'} referrerPolicy="no-referrer" loading="eager" fetchPriority={i === 0 ? 'high' : 'auto'} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-[#075d63] via-[#06403f] to-[#0f2a2b] flex items-center justify-center p-8 text-center">
+                      <span className="text-white/85 font-black text-2xl leading-tight">{s.title}</span>
+                    </div>
+                  )}
                 </div>
               ))}
               {slides.length > 1 && (
