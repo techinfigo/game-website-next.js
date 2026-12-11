@@ -74,7 +74,7 @@ const CourseGrid: React.FC<CourseGridProps> = ({ selectedExam, setSelectedExam, 
     { id: 'Excellence Courses', label: 'Excellence Courses', icon: Award },
   ];
 
-  const { courses } = useCourses(DEFAULT_COURSES);
+  const { courses, loading } = useCourses(DEFAULT_COURSES);
 
   const filteredCourses = courses.filter(c => {
     const matchesCategory = selectedExam === 'All' || courseInCategory(c, selectedExam);
@@ -217,7 +217,26 @@ const CourseGrid: React.FC<CourseGridProps> = ({ selectedExam, setSelectedExam, 
           
           {/* Courses Slidable Row */}
           <div className="space-y-6">
-             {filteredCourses.length > 0 ? (
+             {loading ? (
+                /* Skeleton while the real (admin-uploaded) courses load, so the
+                   built-in default images never flash in first. */
+                <div className="flex items-stretch gap-6 pb-4 px-2 -mx-2">
+                  {[0, 1].map((i) => (
+                    <div key={i} className="shrink-0 w-[calc(100%-1rem)] md:w-[calc(50%-12px)]">
+                      <div className="bg-white rounded-[2.5rem] border-2 border-slate-200/60 overflow-hidden w-full flex flex-col md:flex-row min-h-[380px] animate-pulse">
+                        <div className="w-full md:w-1/2 bg-slate-200 min-h-[200px] md:min-h-[380px]" />
+                        <div className="w-full md:w-1/2 p-6 space-y-3">
+                          <div className="h-4 w-24 bg-slate-200 rounded-full" />
+                          <div className="h-6 w-3/4 bg-slate-200 rounded" />
+                          <div className="h-4 w-full bg-slate-100 rounded" />
+                          <div className="h-4 w-5/6 bg-slate-100 rounded" />
+                          <div className="h-10 w-full bg-slate-200 rounded-xl mt-6" />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+             ) : filteredCourses.length > 0 ? (
                  <motion.div
                    key={selectedExam + searchTerm}
                    initial={{ opacity: 0 }}
