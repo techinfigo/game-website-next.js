@@ -63,6 +63,17 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // Baseline security headers on every route.
+        source: '/:path*',
+        headers: [
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+      {
         // Files in public/ keep the same name when replaced, so cache for a day
         // and revalidate in the background rather than marking them immutable.
         // (/_next/static is already hashed and served immutable by Next.)
