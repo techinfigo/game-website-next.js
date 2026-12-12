@@ -39,7 +39,8 @@ const CourseHero: React.FC<CourseHeroProps> = ({ isSection = false }) => {
   const settings = useSiteSettings();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [callbackModal, setCallbackModal] = useState(false);
-  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [formError, setFormError] = useState('');
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
   const [youtubeMenuOpen, setYoutubeMenuOpen] = useState(false);
   
@@ -135,22 +136,34 @@ const CourseHero: React.FC<CourseHeroProps> = ({ isSection = false }) => {
     const fd = new FormData(formEl);
     const name = String(fd.get('name') || '').trim();
     const phone = String(fd.get('phone') || '').trim();
+    const exam = String(fd.get('exam') || '').trim();
+    const company = String(fd.get('company') || ''); // honeypot (hidden; bots fill it)
+    setFormError('');
+    if (!name || !phone) { setFormError('Please enter your name and phone number.'); return; }
     setFormStatus('submitting');
     try {
-      await fetch('/api/callback', {
+      const res = await fetch('/api/callback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, source: 'coursehero-callback' }),
+        body: JSON.stringify({ name, phone, exam, company, source: 'coursehero-callback' }),
       });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        setFormError((data && data.error) || 'Could not submit right now. Please try again or reach us on WhatsApp.');
+        setFormStatus('error');
+        return;
+      }
+      // Only show success once the server confirms the lead was saved.
+      setFormStatus('success');
+      setTimeout(() => {
+        setCallbackModal(false);
+        setFormStatus('idle');
+        formEl.reset();
+      }, 2000);
     } catch {
-      /* best-effort; still show success so the user isn't blocked */
+      setFormError('Network error. Please try again or reach us on WhatsApp.');
+      setFormStatus('error');
     }
-    setFormStatus('success');
-    setTimeout(() => {
-      setCallbackModal(false);
-      setFormStatus('idle');
-      formEl.reset();
-    }, 2000);
   };
 
   return (
@@ -537,8 +550,39 @@ const CourseHero: React.FC<CourseHeroProps> = ({ isSection = false }) => {
                              />
                           </div>
                        </div>
-                       <button 
-                          type="submit" 
+                       <div className="space-y-1.5">
+                          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Exam (optional)</label>
+                          <select
+                             name="exam"
+                             className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-[#075d63] focus:ring-1 focus:ring-[#075d63] transition-all font-medium"
+                             defaultValue=""
+                          >
+                             <option value="">Select exam</option>
+                             {['GATE', 'ESE', 'PSU', 'SSC JE', 'RRB JE', 'State AE/JE', 'Non-tech'].map((ex) => (
+                                <option key={ex} value={ex}>{ex}</option>
+                             ))}
+                          </select>
+                       </div>
+
+                       {/* Honeypot: hidden from users, bots tend to fill it */}
+                       <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+                       {formStatus === 'error' && (
+                          <div className="rounded-xl bg-red-50 border border-red-200 p-3 text-sm">
+                             <p className="text-red-700 font-bold">{formError}</p>
+                             <a
+                                href={`https://wa.me/919027615394?text=${encodeURIComponent('Hi, I would like a call back about GAME Academy courses.')}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 mt-1 font-black text-[#075d63] hover:underline"
+                             >
+                                Message us on WhatsApp instead →
+                             </a>
+                          </div>
+                       )}
+
+                       <button
+                          type="submit"
                           disabled={formStatus === 'submitting'}
                           className={`w-full py-4 rounded-xl font-bold text-white shadow-lg flex items-center justify-center gap-2 mt-4 transition-all ${
                              formStatus === 'submitting' ? 'bg-slate-400 cursor-not-allowed' : 'bg-[#075d63] hover:bg-[#054a4f] hover:-translate-y-1'
