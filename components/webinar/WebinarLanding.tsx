@@ -8,10 +8,8 @@ import ExamFitFinder, { type AdmitData } from './ExamFitFinder';
 import AdmitCard from './AdmitCard';
 
 const Logo = () => (
-  <div className="flex items-center gap-2">
-    <span className="w-8 h-8 rounded-lg bg-black flex items-center justify-center text-[#e8b93a] font-black">G</span>
-    <span className="leading-none"><span className="block text-base font-black text-white">G<span className="text-[#e8b93a]">A</span>ME</span><span className="block text-[6px] font-black tracking-[0.25em] text-white/50 mt-0.5">THE WINNER&apos;S CHOICE</span></span>
-  </div>
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src="/game-logo.webp" alt="GAME Academy" className="h-9 w-auto" />
 );
 
 function Countdown({ iso }: { iso: string }) {
@@ -178,7 +176,7 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
         <div className="lg:grid lg:grid-cols-2 lg:gap-4 lg:items-stretch space-y-3 lg:space-y-0 mt-1">
           <div className="bg-white rounded-2xl p-5 border border-slate-100 flex gap-4">
             {content.host.photo
-              ? <img src={content.host.photo} alt="" className="w-20 h-20 rounded-xl object-cover shrink-0" />
+              ? <img src={content.host.photo} alt="" className="w-20 h-20 rounded-xl object-cover object-top shrink-0" />
               : <div className="w-20 h-20 rounded-xl bg-[#0f2e29] flex items-center justify-center text-[#e8b93a] font-black text-3xl shrink-0">G</div>}
             <div><h3 className="font-black text-slate-900">{content.host.name}</h3><p className="text-xs font-bold text-[#0f3a33]">{content.host.title}</p><p className="text-sm text-slate-500 mt-1.5 leading-snug">{content.host.bio}</p></div>
           </div>
@@ -223,7 +221,8 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
         </div>
       </Section>
 
-      {/* Upcoming */}
+      {/* Upcoming — only shown when a webinar is actually scheduled */}
+      {UPCOMING.length > 0 && (
       <Section kicker="Coming up">
         <H>Next on the schedule</H>
         <div className="mt-4 space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-3">
@@ -243,6 +242,7 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
           ))}
         </div>
       </Section>
+      )}
 
       {/* Free resources */}
       <Section kicker="While you wait">
@@ -262,7 +262,7 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
         <H>Quick answers</H>
         {content.host.photo && (
           <div className="mt-3 flex items-center gap-3">
-            <img src={content.host.photo} alt={content.host.name} className="w-11 h-11 rounded-full object-cover shrink-0" />
+            <img src={content.host.photo} alt={content.host.name} className="w-11 h-11 rounded-full object-cover object-top shrink-0" />
             <p className="text-sm text-slate-500">Still unsure? <span className="font-bold text-slate-700">{content.host.name}</span> answers your questions live in the session.</p>
           </div>
         )}
