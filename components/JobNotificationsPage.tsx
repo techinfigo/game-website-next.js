@@ -12,6 +12,7 @@ import {
   ChevronDown, Wallet, ListChecks
 } from 'lucide-react';
 import FeaturedExams from './FeaturedExams';
+import TestimonialsText from './TestimonialsText';
 
 import { useRouter } from 'next/navigation';
 import { useJobs } from '@/hooks/useJobs';
@@ -1235,6 +1236,8 @@ const JobNotificationsPage: React.FC<JobNotificationsPageProps> = ({ isLoggedIn,
       </section>
 
 
+
+      <TestimonialsText />
 
       {/* FINAL CTA Section - COMPACT */}
       <section className="py-12 lg:py-16 bg-gameTeal text-white relative overflow-hidden">

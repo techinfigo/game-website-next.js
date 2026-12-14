@@ -9,6 +9,7 @@ import {
   ArrowRight, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import { useAchievers } from '@/hooks/useAchievers';
+import TestimonialsText from './TestimonialsText';
 
 // Single source of truth interface based on the Rankers sheet
 interface Ranker {
@@ -850,6 +851,8 @@ const RankersPage: React.FC = () => {
             )}
          </div>
       </section>
+
+      <TestimonialsText />
 
       <RankersCTA />
 
