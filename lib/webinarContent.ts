@@ -63,9 +63,10 @@ export const CREDIBILITY = [
 ];
 
 export const FREE_RESOURCES = [
-  { label: 'Watch free videos', sub: 'GAME YouTube channel', href: 'https://www.youtube.com/@gameacademy', cta: 'YouTube Live' },
+  { label: 'Watch free videos — Tech', sub: 'GATE / ESE YouTube channel', href: 'https://www.youtube.com/@gblions', cta: 'YouTube' },
+  { label: 'Watch free videos — AE / JE', sub: 'SSC / RRB JE YouTube channel', href: 'https://www.youtube.com/@gblionsaeje', cta: 'YouTube' },
   { label: 'Free study material', sub: 'Notes, PDFs and videos', href: 'https://student.gameacademy.in/free', cta: 'Free Library' },
-  { label: 'Get the GAME Live App', sub: 'Courses and test series', href: 'https://web.classplusapp.com/login', cta: 'Live App' },
+  { label: 'Get the GAME Live App', sub: 'Courses and test series', href: 'https://play.google.com/store/apps/details?id=co.penny.wpsvp', cta: 'Live App' },
 ];
 
 export const FIXED_FAQS: FaqItem[] = [
@@ -76,11 +77,9 @@ export const FIXED_FAQS: FaqItem[] = [
 ];
 
 // Other live webinars shown under "Next on the schedule".
-export const UPCOMING = [
-  { tag: 'Diploma to JE', title: 'Diploma to JE: which exam first?', audience: 'For diploma engineers' },
-  { tag: 'Decision session', title: 'GATE, ESE or PSU: which one first?', audience: 'For final-year students' },
-  { tag: 'Engineering Maths', title: 'Engineering Maths: Score Higher', audience: 'For GATE and ESE aspirants' },
-];
+// Upcoming webinars. Empty by default so the "Next on the schedule" section
+// stays hidden until a real webinar is scheduled.
+export const UPCOMING: { tag: string; title: string; audience: string }[] = [];
 
 // ----- GATE 2028 Early Start Plan (the v1 webinar) -----
 const GATE_2028: WebinarContent = {
