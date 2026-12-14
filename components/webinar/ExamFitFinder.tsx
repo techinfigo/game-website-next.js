@@ -100,18 +100,18 @@ export default function ExamFitFinder({
   const progress = useMemo(() => [0, 1, 2].map((i) => i <= step), [step]);
   const chip = (active: boolean) =>
     `w-full text-center font-bold text-sm rounded-xl py-3 px-2 border transition-all ${
-      active ? 'bg-[#e8b93a] border-[#e8b93a] text-[#0f2e29]' : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-slate-400'
+      active ? 'bg-[#f2c537] border-[#f2c537] text-[#054a4f]' : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-slate-400'
     }`;
 
   return (
     <div className="bg-white rounded-2xl p-5 shadow-xl shadow-black/20">
       {/* Header + progress */}
       <div className="flex items-center justify-between mb-3">
-        <span className="text-[10px] font-black uppercase tracking-widest bg-[#e8b93a] text-[#0f2e29] px-2.5 py-1 rounded">Exam Fit Finder</span>
+        <span className="text-[10px] font-black uppercase tracking-widest bg-[#f2c537] text-[#054a4f] px-2.5 py-1 rounded">Exam Fit Finder</span>
         <span className="text-xs font-bold text-slate-400">{step < 3 ? `Question ${step + 1} of 3` : 'Last step'}</span>
       </div>
       <div className="flex gap-1.5 mb-5">
-        {progress.map((on, i) => <div key={i} className={`h-1.5 flex-1 rounded-full ${on ? 'bg-[#0f2e29]' : 'bg-slate-200'}`} />)}
+        {progress.map((on, i) => <div key={i} className={`h-1.5 flex-1 rounded-full ${on ? 'bg-[#054a4f]' : 'bg-slate-200'}`} />)}
       </div>
 
       {step === 0 && (
@@ -129,7 +129,7 @@ export default function ExamFitFinder({
           <div className="grid grid-cols-2 gap-2.5">
             {content.branchChips.map((b) => <button key={b} className={chip(false)} onClick={() => pick('branch', b, 2, 'branch')}>{b}</button>)}
           </div>
-          <button onClick={() => setStep(0)} className="mt-3 text-sm font-bold text-[#0f3a33] underline">Back</button>
+          <button onClick={() => setStep(0)} className="mt-3 text-sm font-bold text-[#075d63] underline">Back</button>
         </>
       )}
 
@@ -139,7 +139,7 @@ export default function ExamFitFinder({
           <div className="grid grid-cols-2 gap-2.5">
             {content.q3Chips.map((e) => <button key={e} className={chip(false)} onClick={() => pick('targetExam', e, 3, 'exam')}>{e}</button>)}
           </div>
-          <button onClick={() => setStep(1)} className="mt-3 text-sm font-bold text-[#0f3a33] underline">Back</button>
+          <button onClick={() => setStep(1)} className="mt-3 text-sm font-bold text-[#075d63] underline">Back</button>
         </>
       )}
 
@@ -150,25 +150,25 @@ export default function ExamFitFinder({
             <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Your profile</p>
             <p className="font-black text-slate-900 mt-1">{[ans.year, ans.branch, ans.targetExam].filter(Boolean).join(' · ')}</p>
             <p className="text-sm text-slate-500 mt-1">{content.profileLine}</p>
-            <button onClick={() => setStep(0)} className="text-sm font-bold text-[#0f3a33] underline mt-1">Change answers</button>
+            <button onClick={() => setStep(0)} className="text-sm font-bold text-[#075d63] underline mt-1">Change answers</button>
           </div>
 
           <h3 className="text-xl font-black text-slate-900 mb-4">Where should we send your seat?</h3>
           <label className="block text-xs font-black uppercase tracking-widest text-slate-500 mb-1.5">Full name</label>
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name"
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-3.5 text-sm font-bold text-slate-900 outline-none focus:border-[#0f3a33]" />
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-3.5 text-sm font-bold text-slate-900 outline-none focus:border-[#075d63]" />
 
           <label className="block text-xs font-black uppercase tracking-widest text-slate-500 mt-4 mb-1.5">WhatsApp number</label>
           <div className="flex gap-2">
             <span className="bg-slate-100 border border-slate-200 rounded-xl py-3 px-3.5 text-sm font-black text-slate-500">+91</span>
             <input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value.replace(/\D/g, '').slice(0, 10))} inputMode="numeric" placeholder="10-digit number"
-              className="flex-1 bg-slate-50 border border-slate-200 rounded-xl py-3 px-3.5 text-sm font-bold text-slate-900 outline-none focus:border-[#0f3a33]" />
+              className="flex-1 bg-slate-50 border border-slate-200 rounded-xl py-3 px-3.5 text-sm font-bold text-slate-900 outline-none focus:border-[#075d63]" />
           </div>
 
           {error && <p className="text-sm font-bold text-red-500 mt-3">{error}</p>}
 
           <button onClick={submit} disabled={submitting}
-            className="w-full mt-5 bg-[#e8b93a] text-[#0f2e29] font-black py-3.5 rounded-xl hover:brightness-105 transition-all disabled:opacity-60 flex items-center justify-center gap-2">
+            className="w-full mt-5 bg-[#f2c537] text-[#054a4f] font-black py-3.5 rounded-xl hover:brightness-105 transition-all disabled:opacity-60 flex items-center justify-center gap-2">
             {submitting ? <><Loader2 size={17} className="animate-spin" /> Saving…</> : <>Save My Free Seat <ChevronRight size={17} /></>}
           </button>
           <p className="text-xs text-slate-400 text-center mt-3">Your admit card and joining link come on WhatsApp. No payment.</p>
