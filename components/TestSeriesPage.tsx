@@ -7,6 +7,7 @@ import {
   ArrowUpRight, ChevronRight, ChevronDown, PlayCircle, ShieldCheck,
   Timer, Search, Brain, MonitorPlay, FileText, BarChart3, Flag, Target, Smartphone, Lock
 } from 'lucide-react';
+import AchieversSection from './AchieversSection';
 
 // "Sign in on the portal" opens the GAME Test Portal (Classplus) for enrolled students.
 const PORTAL_URL = 'https://courses.gameacademy.in';
@@ -69,7 +70,6 @@ const FOUNDER_STATS = [
 ];
 
 // Placeholder student stories — replaced with real, permission-based selections.
-const STUDENTS = [1, 2, 3, 4];
 
 const FAQS = [
   { q: 'Why don’t I see the test series list on this page?', a: 'The list lives in the Test Portal, so you choose your exam, branch and series once, in one place, instead of choosing here and again there.' },
@@ -238,7 +238,7 @@ export default function TestSeriesPage() {
       <section className="px-5 md:px-10 lg:px-12 pb-14">
         <div className="max-w-[1280px] mx-auto rounded-3xl bg-gradient-to-br from-[#06403f] to-[#0f2a2b] text-white p-7 md:p-10 grid lg:grid-cols-[260px_1fr] gap-8 items-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#f2c537]/10 rounded-full blur-3xl" />
-          <img src="/gaurav-sir.webp" alt="Gaurav Babu Sir" referrerPolicy="no-referrer" className="relative z-10 w-full h-64 object-cover rounded-2xl border border-white/10" />
+          <img src="/gaurav-sir.webp" alt="Gaurav Babu Sir" referrerPolicy="no-referrer" className="relative z-10 w-full h-64 object-cover object-top rounded-2xl border border-white/10" />
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-[#f2c537] mb-2">The mind behind the tests</div>
             <h2 className="text-2xl md:text-3xl font-black mb-3">Tests designed by <span className="text-[#f2c537]">Gaurav Babu Sir</span></h2>
@@ -256,26 +256,10 @@ export default function TestSeriesPage() {
         </div>
       </section>
 
-      {/* ===== Students ===== */}
+      {/* ===== Spotlight on our Results (shared AchieversSection, as on the home page) ===== */}
+      <AchieversSection />
       <section className="px-5 md:px-10 lg:px-12 pb-14">
-        <div className="max-w-[1280px] mx-auto">
-          <h2 className="text-2xl md:text-4xl font-black mb-1">Students who played to win</h2>
-          <p className="text-sm text-slate-500 mb-6">Real selections, in their own words. Each story follows the same journey: first mock, last mock, result.</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            {STUDENTS.map((n) => (
-              <div key={n} className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-                <div className="aspect-[4/3] bg-slate-100 flex items-center justify-center text-slate-300 text-xs font-bold">Student photo</div>
-                <div className="p-5">
-                  <span className="inline-block text-[9px] font-black uppercase tracking-widest bg-[#f2c537] text-[#0f2a2b] px-2 py-0.5 rounded mb-2">Selected</span>
-                  <div className="font-black text-slate-400">Student story coming soon</div>
-                  <div className="text-xs text-slate-400 mb-3">Post · department · exam year</div>
-                  <div className="text-xs font-bold text-slate-500 bg-slate-50 rounded-lg px-3 py-2">First mock — → Last mock —</div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="flex justify-center"><PortalButton /></div>
-        </div>
+        <div className="max-w-[1280px] mx-auto flex justify-center"><PortalButton /></div>
       </section>
 
       {/* ===== FAQ ===== */}
