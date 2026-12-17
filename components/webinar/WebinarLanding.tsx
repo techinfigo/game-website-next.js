@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, Play, ArrowRight } from 'lucide-react';
 import type { WebinarContent } from '@/lib/webinarContent';
-import { CREDIBILITY, FREE_RESOURCES, FIXED_FAQS, UPCOMING } from '@/lib/webinarContent';
+import { CREDIBILITY, FREE_RESOURCES, FIXED_FAQS } from '@/lib/webinarContent';
 import ExamFitFinder, { type AdmitData } from './ExamFitFinder';
 import AdmitCard from './AdmitCard';
 import AchieversSection from '../AchieversSection';
@@ -246,22 +246,18 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
       {/* Reviews — real student reviews (same section used across the site) */}
       <TestimonialsText />
 
-      {/* Upcoming — only shown when a webinar is actually scheduled */}
-      {UPCOMING.length > 0 && (
+      {/* Upcoming — only shown when a webinar is actually scheduled in admin */}
+      {(content.upcoming?.length ?? 0) > 0 && (
       <Section kicker="Coming up">
         <H>Next on the schedule</H>
         <div className="mt-4 space-y-2.5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-3">
-          {UPCOMING.map((u) => (
-            <div key={u.title} className="bg-white rounded-xl p-5 shadow-sm">
-              <div className="flex items-center gap-3">
-                <span className="bg-[#054a4f] rounded-lg px-2.5 py-1.5 text-center leading-none shrink-0">
-                  <span className="block text-sm font-black text-[#f2c537]">[DD]</span>
-                  <span className="block text-[9px] font-black text-[#f2c537]/80 mt-0.5 tracking-wide">[MON]</span>
-                </span>
-                <span className="text-[11px] font-black uppercase tracking-widest text-[#075d63]">[Time] IST</span>
-              </div>
+          {content.upcoming!.map((u, i) => (
+            <div key={i} className="bg-white rounded-xl p-5 shadow-sm">
+              {u.tag && (
+                <span className="inline-block text-[11px] font-black uppercase tracking-widest text-[#075d63] bg-[#075d63]/10 rounded-md px-2.5 py-1.5">{u.tag}</span>
+              )}
               <p className="font-black text-slate-900 mt-3 leading-tight">{u.title}</p>
-              <p className="text-sm text-slate-500 mt-0.5">{u.audience}</p>
+              {u.audience && <p className="text-sm text-slate-500 mt-0.5">{u.audience}</p>}
               <button onClick={scrollToFinder} className="mt-4 text-sm font-black text-[#054a4f] border border-slate-300 rounded-lg px-4 py-2 hover:bg-slate-50 transition-all">Remind me</button>
             </div>
           ))}

@@ -43,6 +43,8 @@ export interface WebinarContent {
   // Optional proof (empty = hidden)
   results?: ResultItem[];
   reviews?: ReviewItem[];
+  // Optional "Next on the schedule" cards — hidden until at least one is added
+  upcoming?: { tag: string; title: string; audience: string }[];
   // FAQ — 4 fixed + 1 custom
   faqCustom?: FaqItem;
   // Sign-up chips
