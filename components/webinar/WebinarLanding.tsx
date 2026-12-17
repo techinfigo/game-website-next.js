@@ -225,16 +225,21 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
       {/* Host + offer */}
       <Section kicker="Your mentor">
         <div className="lg:grid lg:grid-cols-2 lg:gap-4 lg:items-stretch space-y-3 lg:space-y-0 mt-1">
-          <div className="bg-white rounded-2xl p-5 border border-slate-100 flex gap-4">
+          <div className="bg-white rounded-2xl p-5 border border-slate-100 flex gap-5 items-center">
             {content.host.photo
-              ? <img src={content.host.photo} alt="" className="w-20 h-20 rounded-xl object-cover object-top shrink-0" />
-              : <div className="w-20 h-20 rounded-xl bg-[#054a4f] flex items-center justify-center text-[#f2c537] font-black text-3xl shrink-0">G</div>}
-            <div><h3 className="font-black text-slate-900">{content.host.name}</h3><p className="text-xs font-bold text-[#075d63]">{content.host.title}</p><p className="text-sm text-slate-500 mt-1.5 leading-snug">{content.host.bio}</p></div>
+              ? <img src={content.host.photo} alt={content.host.name} className="w-28 h-28 md:w-32 md:h-32 rounded-2xl object-cover object-top shrink-0" />
+              : <div className="w-28 h-28 md:w-32 md:h-32 rounded-2xl bg-[#054a4f] flex items-center justify-center text-[#f2c537] font-black text-5xl shrink-0">G</div>}
+            <div><h3 className="font-black text-slate-900 text-lg">{content.host.name}</h3><p className="text-xs font-bold text-[#075d63]">{content.host.title}</p><p className="text-sm text-slate-500 mt-1.5 leading-snug">{content.host.bio}</p></div>
           </div>
           {content.offer && (
-            <div className="bg-[#f2c537] rounded-2xl p-5 flex flex-col justify-center">
+            <div className="relative bg-[#f2c537] rounded-2xl p-6 lg:p-7 flex flex-col justify-center overflow-hidden">
+              {/* ticket notches */}
+              <span className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#faf6ea]" />
+              <span className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#faf6ea]" />
               <p className="text-[10px] font-black uppercase tracking-widest text-[#054a4f]/70">For people who attend live</p>
-              <p className="font-black text-[#054a4f] mt-1.5 text-lg">{content.offer}</p>
+              <p className="font-black text-[#054a4f] mt-2 text-xl lg:text-2xl leading-tight">{content.offer}</p>
+              <div className="border-t-2 border-dashed border-[#054a4f]/30 my-4" />
+              <p className="text-xs font-black uppercase tracking-wide text-[#054a4f]/70">Live · {content.dateLabel} · {content.timeLabel}</p>
             </div>
           )}
         </div>
