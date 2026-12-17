@@ -469,7 +469,7 @@ const AboutPage: React.FC = () => {
           onMouseEnter={() => { logoPaused.current = true; }}
           onMouseLeave={() => { logoPaused.current = false; }}
         >
-          <div className="flex items-center gap-5 md:gap-8 whitespace-nowrap px-8">
+          <div className="flex items-center gap-2 md:gap-3 whitespace-nowrap px-8">
             {[...Array(2)].map((_, i) => (
               <React.Fragment key={i}>
                 {[
