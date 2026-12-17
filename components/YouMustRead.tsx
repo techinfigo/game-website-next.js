@@ -22,7 +22,7 @@ const YouMustRead: React.FC = () => {
     }
   };
 
-  const { posts: blogs } = useLatestBlogPosts(6);
+  const { posts: blogs, loading } = useLatestBlogPosts(6);
 
   return (
     <section className="py-16 lg:py-20 bg-[#202020] text-white relative overflow-hidden">
@@ -82,6 +82,16 @@ const YouMustRead: React.FC = () => {
                 className="flex gap-6 overflow-x-auto pb-12 pt-4 px-4 -mx-4 md:mx-0 md:px-0 scroll-smooth snap-x custom-scrollbar"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
+                 {loading && blogs.length === 0 && [0, 1, 2].map((i) => (
+                    <div key={`sk-${i}`} className="min-w-[300px] md:min-w-[340px] bg-[#e0f2f1] rounded-[2rem] overflow-hidden animate-pulse">
+                       <div className="h-52 bg-black/5" />
+                       <div className="p-8 space-y-4">
+                          <div className="h-5 bg-black/10 rounded w-5/6" />
+                          <div className="h-4 bg-black/5 rounded w-full" />
+                          <div className="h-4 bg-black/5 rounded w-1/2" />
+                       </div>
+                    </div>
+                 ))}
                  {blogs.map((blog, idx) => (
                     <motion.div 
                        key={`${blog.id}-${blog.title}`}

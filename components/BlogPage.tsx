@@ -17,7 +17,7 @@ const BlogPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [hoveredPost, setHoveredPost] = useState<number | null>(null);
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
-  const { posts } = useBlog();
+  const { posts, loading } = useBlog();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -181,7 +181,10 @@ const BlogPage: React.FC = () => {
                <div className="w-32 h-1.5 bg-[#f2c537] mb-12 rounded-full"></div>
 
                {selectedPost.content ? (
-                  <div dangerouslySetInnerHTML={{ __html: selectedPost.content }} />
+                  <div
+                    className="[&_a]:text-[#075d63] [&_a]:font-bold [&_a]:underline [&_a]:decoration-2 [&_a]:underline-offset-2 [&_a]:break-words [&_a]:transition-colors hover:[&_a]:text-[#043f42] [&_a_*]:!text-[#075d63]"
+                    dangerouslySetInnerHTML={{ __html: selectedPost.content }}
+                  />
                ) : (
                   <p>{selectedPost.excerpt}</p>
                )}
@@ -260,6 +263,37 @@ const BlogPage: React.FC = () => {
            </div>
         </div>
 
+      </div>
+    );
+  }
+
+  // --- LOADING STATE: show a skeleton, never the built-in sample posts ---
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#FAFAFA] font-sans text-slate-900">
+        <section className="relative pt-32 pb-20 bg-gradient-to-br from-[#075d63] to-[#043f42] text-white overflow-hidden rounded-b-[3rem] shadow-2xl">
+          <div className="max-w-[1200px] mx-auto px-8 md:px-10 lg:px-12 relative z-10 text-center">
+            <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight tracking-tight">
+              Insights for the <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f2c537] to-amber-200">Future Engineers</span>
+            </h1>
+            <p className="text-teal-100 text-lg">Loading the latest articles…</p>
+          </div>
+        </section>
+        <section className="py-16 px-8 md:px-10 lg:px-12">
+          <div className="max-w-[1280px] mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="bg-white rounded-[2rem] border border-slate-100 shadow-lg overflow-hidden animate-pulse">
+                <div className="aspect-[16/10] bg-slate-200" />
+                <div className="p-6 space-y-4">
+                  <div className="h-4 bg-slate-200 rounded w-1/3" />
+                  <div className="h-5 bg-slate-200 rounded w-5/6" />
+                  <div className="h-4 bg-slate-100 rounded w-full" />
+                  <div className="h-4 bg-slate-100 rounded w-2/3" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     );
   }
@@ -502,43 +536,6 @@ const BlogPage: React.FC = () => {
                </div>
             )}
 
-            {filteredPosts.length > 0 && (
-               <div className="mt-20 text-center">
-                  <button className="bg-white border-2 border-slate-200 text-slate-700 px-8 py-3 rounded-xl font-bold hover:border-[#075d63] hover:text-[#075d63] transition-all shadow-sm hover:shadow-md inline-flex items-center gap-2">
-                     Load More Articles <ChevronRight size={16} />
-                  </button>
-               </div>
-            )}
-
-         </div>
-      </section>
-
-      {/* Newsletter CTA */}
-      <section className="py-20 bg-white border-t border-slate-100 relative overflow-hidden">
-         <div className="max-w-[1000px] mx-auto px-8 md:px-10 lg:px-12 relative z-10 text-center">
-            <div className="inline-block bg-[#f2c537]/10 text-[#d8b32f] px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-6 border border-[#f2c537]/20">
-               Weekly Digest
-            </div>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6">
-               Stay Ahead of the <span className="text-[#075d63]">Curve</span>
-            </h2>
-            <p className="text-slate-500 text-lg mb-10 max-w-xl mx-auto font-medium">
-               Get the latest exam updates, study hacks, and success stories delivered straight to your inbox. No spam, just value.
-            </p>
-            
-            <form className="max-w-md mx-auto relative group" onSubmit={(e) => e.preventDefault()}>
-               <div className="relative flex items-center bg-slate-50 border border-slate-200 rounded-full p-2 pl-6 focus-within:border-[#075d63] focus-within:ring-4 focus-within:ring-[#075d63]/10 transition-all shadow-sm">
-                  <input 
-                     type="email" 
-                     placeholder="Enter your email address" 
-                     className="w-full bg-transparent border-none outline-none text-slate-900 placeholder-slate-400 font-medium"
-                  />
-                  <button className="bg-[#075d63] hover:bg-[#043f42] text-white px-6 py-3 rounded-full font-bold text-sm transition-all shadow-lg hover:shadow-[#075d63]/30 flex items-center gap-2 hover:-translate-x-1">
-                     Subscribe <ArrowRight size={16} />
-                  </button>
-               </div>
-               <p className="text-xs text-slate-400 mt-4 font-medium">Join 25,000+ engineers receiving our weekly insights.</p>
-            </form>
          </div>
       </section>
 
