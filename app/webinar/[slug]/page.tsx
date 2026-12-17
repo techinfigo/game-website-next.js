@@ -5,9 +5,9 @@ import { getAllWebinarSlugs } from '@/lib/webinarContent';
 import { getWebinarContent } from '@/lib/webinarServerContent';
 
 // Content lives in Firestore (edited from the admin "Webinars" screen) and is
-// merged over the built-in default. Re-check every 5 minutes, and allow slugs
+// merged over the built-in default. Re-check every minute, and allow slugs
 // the admin created that have no built-in default to render on demand.
-export const revalidate = 300;
+export const revalidate = 60;
 export const dynamicParams = true;
 
 export function generateStaticParams() {
