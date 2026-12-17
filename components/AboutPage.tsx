@@ -451,7 +451,7 @@ const AboutPage: React.FC = () => {
         <div className="max-w-[1280px] mx-auto px-8 md:px-10 lg:px-12 mb-8">
            <div className="flex items-center gap-4">
               <div className="h-px bg-white/10 flex-grow"></div>
-              <span className="text-[10px] font-black text-gameGold uppercase tracking-[0.6em] whitespace-nowrap drop-shadow-[0_0_10px_rgba(242,197,55,0.3)]">Our Achievers Are Placed In</span>
+              <span className="text-sm md:text-xl font-black text-gameGold uppercase tracking-[0.25em] md:tracking-[0.3em] whitespace-nowrap drop-shadow-[0_0_10px_rgba(242,197,55,0.3)]">Our Achievers Are Placed In</span>
               <div className="flex items-center gap-2 shrink-0">
                  <button type="button" aria-label="Scroll logos left" onClick={() => scrollLogos('left')} className="w-8 h-8 rounded-full border border-white/20 bg-white/5 text-white flex items-center justify-center hover:bg-gameGold hover:text-black hover:border-gameGold transition-all cursor-pointer">
                     <ChevronLeft size={16} />
@@ -469,34 +469,43 @@ const AboutPage: React.FC = () => {
           onMouseEnter={() => { logoPaused.current = true; }}
           onMouseLeave={() => { logoPaused.current = false; }}
         >
-          <div className="flex items-center gap-12 md:gap-20 whitespace-nowrap px-8">
+          <div className="flex items-center gap-6 md:gap-8 whitespace-nowrap px-8">
             {[...Array(2)].map((_, i) => (
               <React.Fragment key={i}>
                 {[
-                  { name: "ONGC", logo: "/logo-ongc.png" },
-                  { name: "ISRO", logo: "/logo-isro.png" },
-                  { name: "NTPC", logo: "/logo-ntpc.webp" },
-                  { name: "BARC", logo: "/logo-barc.webp" },
-                  { name: "DRDO", logo: "/logo-drdo.webp" },
-                  { name: "L&T", logo: "/logo-lt.png" },
-                  { name: "BHEL", logo: "/logo-bhel.webp" },
-                  { name: "SAIL", logo: "/logo-sail.png" },
-                  { name: "GAIL", logo: "/logo-gail.png" },
-                  { name: "IOCL", logo: "/logo-iocl.webp" },
-                  { name: "BPCL", logo: "/logo-bpcl.png" },
-                  { name: "CIL", logo: "/logo-cil.png" },
-                  { name: "BEL", logo: "/logo-bel.webp" },
-                  { name: "NHAI", logo: "/logo-nhai.png" },
-                  { name: "RVNL", logo: "/logo-rvnl.webp" }
+                  { name: "ONGC", logo: "/placements/ongc.png" },
+                  { name: "ISRO", logo: "/placements/isro.png" },
+                  { name: "NTPC", logo: "/placements/ntpc.png" },
+                  { name: "BARC", logo: "/placements/barc.png" },
+                  { name: "DRDO", logo: "/placements/drdo.png" },
+                  { name: "L&T", logo: "/placements/lt.png" },
+                  { name: "BHEL", logo: "/placements/bhel.png" },
+                  { name: "SAIL", logo: "/placements/sail.png" },
+                  { name: "GAIL", logo: "/placements/gail.png" },
+                  { name: "IOCL", logo: "/placements/iocl.png" },
+                  { name: "HPCL", logo: "/placements/hpcl.png" },
+                  { name: "BPCL", logo: "/placements/bpcl.png" },
+                  { name: "Coal India", logo: "/placements/cil.png" },
+                  { name: "BEL", logo: "/placements/bel.png" },
+                  { name: "BDL", logo: "/placements/bdl.png" },
+                  { name: "NHPC", logo: "/placements/nhpc.png" },
+                  { name: "NPCIL", logo: "/placements/npcil.png" },
+                  { name: "Oil India", logo: "/placements/oil.png" },
+                  { name: "RITES", logo: "/placements/rites.png" },
+                  { name: "AAI", logo: "/placements/aai.png" },
+                  { name: "NHAI", logo: "/placements/nhai.png" },
+                  { name: "Indian Railways", logo: "/placements/railways.png" }
                 ].map((company, idx) => (
-                  <div key={`${company.name}-${idx}`} className="relative w-16 md:w-24 h-16 md:h-24 flex items-center justify-center transition-all duration-500 cursor-default px-2">
-                    <Image
-                      src={company.logo}
-                      alt={company.name}
-                      fill
-                      className="object-contain"
-                      referrerPolicy="no-referrer"
-                    />
+                  <div key={`${company.name}-${idx}`} className="w-24 md:w-28 h-20 md:h-24 bg-white rounded-2xl shadow-sm flex items-center justify-center shrink-0 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div className="relative w-full h-full">
+                      <Image
+                        src={company.logo}
+                        alt={company.name}
+                        fill
+                        className="object-contain"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
                   </div>
                 ))}
               </React.Fragment>
