@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { CalendarPlus, MessageCircle } from 'lucide-react';
+import { CalendarPlus, MessageCircle, ArrowLeft } from 'lucide-react';
 import type { WebinarContent } from '@/lib/webinarContent';
 import type { AdmitData } from './ExamFitFinder';
 
@@ -15,13 +15,11 @@ function gcalLink(c: WebinarContent) {
 }
 
 const Logo = () => (
-  <div className="flex items-center gap-2">
-    <span className="w-8 h-8 rounded-lg bg-black flex items-center justify-center text-[#f2c537] font-black">G</span>
-    <span className="leading-none"><span className="block text-base font-black text-white">G<span className="text-[#f2c537]">A</span>ME</span><span className="block text-[6px] font-black tracking-[0.25em] text-white/50 mt-0.5">THE WINNER&apos;S CHOICE</span></span>
-  </div>
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src="/game-logo.webp" alt="GAME Academy" className="h-9 w-auto" />
 );
 
-export default function AdmitCard({ content, admit }: { content: WebinarContent; admit: AdmitData }) {
+export default function AdmitCard({ content, admit, onBack }: { content: WebinarContent; admit: AdmitData; onBack?: () => void }) {
   const shareHref = `https://wa.me/?text=${encodeURIComponent(`I just booked my free seat for "${content.headline1} ${content.headline2}" with GAME Academy. Book yours: ${typeof window !== 'undefined' ? window.location.href : ''}`)}`;
 
   return (
@@ -29,7 +27,14 @@ export default function AdmitCard({ content, admit }: { content: WebinarContent;
       {/* Top bar */}
       <div className="bg-[#054a4f]">
         <div className="max-w-5xl mx-auto px-5 lg:px-8 py-4 flex items-center justify-between">
-          <Logo />
+          <div className="flex items-center gap-3">
+            {onBack && (
+              <button onClick={onBack} className="inline-flex items-center gap-1.5 text-white/80 hover:text-white text-sm font-bold bg-white/10 hover:bg-white/20 rounded-lg px-3 py-1.5 transition-all">
+                <ArrowLeft size={16} /> Back
+              </button>
+            )}
+            <Logo />
+          </div>
           <span className="text-[10px] font-black uppercase tracking-widest text-[#f2c537] border border-[#f2c537]/40 rounded-full px-3 py-1">Free · Live</span>
         </div>
       </div>
