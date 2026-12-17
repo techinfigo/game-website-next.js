@@ -9,6 +9,13 @@ import AdmitCard from './AdmitCard';
 import AchieversSection from '../AchieversSection';
 import TestimonialsText from '../TestimonialsText';
 
+// Pull the YouTube id out of any common YouTube link form so an admin-pasted
+// link actually plays instead of showing a dead placeholder.
+function youtubeId(url: string): string | null {
+  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : null;
+}
+
 const Logo = () => (
   // eslint-disable-next-line @next/next/no-img-element
   <img src="/game-logo.webp" alt="GAME Academy" className="h-9 w-auto" />
@@ -126,20 +133,55 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
       </Section>
 
       {/* Video */}
-      {content.video && (
+      {content.video && (content.video.url || content.video.note || content.video.poster) && (
         <Section kicker="60 seconds with Sir">
           <H>Why this session is worth your evening</H>
-          <div className="mt-4 rounded-2xl overflow-hidden relative bg-black aspect-video lg:max-w-3xl">
-            {content.video.poster
-              ? <img src={content.video.poster} alt="" className="absolute inset-0 w-full h-full object-cover" />
-              : <div className="absolute inset-0 bg-gradient-to-br from-[#075d63] to-[#04363a]" />}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="w-14 h-14 rounded-full bg-[#f2c537] text-[#054a4f] flex items-center justify-center"><Play size={24} fill="currentColor" /></span>
-            </div>
-            {content.video.note && (
-              <div className="absolute left-3 bottom-3 max-w-[88%] bg-[#054a4f]/90 text-white text-sm font-bold rounded-lg px-3 py-2 leading-snug">{content.video.note}</div>
-            )}
-          </div>
+          {(() => {
+            const url = content.video.url?.trim();
+            const yt = url ? youtubeId(url) : null;
+            const isFile = !!url && /\.(mp4|webm|ogg)(\?|$)/i.test(url);
+
+            // A real, playable link → embed it so the video actually plays.
+            if (yt || isFile) {
+              return (
+                <div className="mt-4 lg:max-w-3xl">
+                  <div className="rounded-2xl overflow-hidden relative bg-black aspect-video">
+                    {yt ? (
+                      <iframe
+                        className="absolute inset-0 w-full h-full"
+                        src={`https://www.youtube.com/embed/${yt}`}
+                        title="Webinar video"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    ) : (
+                      // eslint-disable-next-line jsx-a11y/media-has-caption
+                      <video className="absolute inset-0 w-full h-full" src={url!} poster={content.video.poster} controls playsInline />
+                    )}
+                  </div>
+                  {content.video.note && <p className="mt-3 text-sm text-slate-500 font-medium">{content.video.note}</p>}
+                </div>
+              );
+            }
+
+            // No playable link → placeholder (click through if a non-video URL was given).
+            const placeholder = (
+              <div className="mt-4 rounded-2xl overflow-hidden relative bg-black aspect-video lg:max-w-3xl">
+                {content.video.poster
+                  ? <img src={content.video.poster} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                  : <div className="absolute inset-0 bg-gradient-to-br from-[#075d63] to-[#04363a]" />}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="w-14 h-14 rounded-full bg-[#f2c537] text-[#054a4f] flex items-center justify-center"><Play size={24} fill="currentColor" /></span>
+                </div>
+                {content.video.note && (
+                  <div className="absolute left-3 bottom-3 max-w-[88%] bg-[#054a4f]/90 text-white text-sm font-bold rounded-lg px-3 py-2 leading-snug">{content.video.note}</div>
+                )}
+              </div>
+            );
+            return url
+              ? <a href={url} target="_blank" rel="noopener noreferrer" className="block">{placeholder}</a>
+              : placeholder;
+          })()}
         </Section>
       )}
 
