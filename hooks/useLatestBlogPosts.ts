@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { loadFirebase } from "@/lib/loadFirebase";
-import { DEFAULT_POSTS, type BlogPost } from "@/data/blogData";
+import { type BlogPost } from "@/data/blogData";
 
 // Live subscription to the admin-managed "blog" collection: newly published
 // posts show up without a rebuild or page refresh. Newest first by createdAt,
 // falling back to publishedDate for docs without a timestamp.
 export function useLatestBlogPosts(limit = 6): { posts: BlogPost[]; loading: boolean } {
-  const [posts, setPosts] = useState<BlogPost[]>(DEFAULT_POSTS.slice(0, limit));
+  // Start empty (not with sample posts) so only real published blogs appear.
+  const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

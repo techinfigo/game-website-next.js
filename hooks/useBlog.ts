@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { loadFirebase } from "@/lib/loadFirebase";
-import { DEFAULT_POSTS, type BlogPost } from "@/data/blogData";
+import { type BlogPost } from "@/data/blogData";
 
 export type { BlogPost };
 
 export function useBlog(): { posts: BlogPost[]; loading: boolean } {
-  const [posts, setPosts] = useState<BlogPost[]>(DEFAULT_POSTS);
+  // Start empty (not with the built-in sample posts) so the real, published
+  // blogs are the only thing a visitor ever sees — no dummy flash.
+  const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -51,5 +53,5 @@ export function useBlog(): { posts: BlogPost[]; loading: boolean } {
     };
   }, []);
 
-  return { posts: loading ? DEFAULT_POSTS : posts, loading };
+  return { posts, loading };
 }
