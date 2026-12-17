@@ -31,6 +31,7 @@ async function handlePOST(req: NextRequest) {
   const name = String(body?.name || '').trim();
   const email = String(body?.email || '').trim();
   const phone = String(body?.phone || '').trim();
+  const exam = String(body?.exam || '').trim();
   const branch = String(body?.branch || '').trim();
   const message = String(body?.message || '').trim();
 
@@ -56,7 +57,7 @@ async function handlePOST(req: NextRequest) {
 
   const nowIso = new Date().toISOString();
   const leadRef = await db.collection('mentorshipLeads').add({
-    name, email, phone, branch, message,
+    name, email, phone, exam, branch, message,
     amount: fee,
     status: 'pending',
     paymentId: '',

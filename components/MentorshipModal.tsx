@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Loader2, CheckCircle2, User, Mail, Phone, GraduationCap, MessageSquare } from 'lucide-react';
+import { X, Loader2, CheckCircle2, User, Mail, Phone, GraduationCap, Wrench, MessageSquare } from 'lucide-react';
 
 declare global {
   interface Window { Razorpay?: any }
@@ -22,9 +22,10 @@ function loadRazorpay(): Promise<boolean> {
 type Props = { isOpen: boolean; onClose: () => void };
 
 const EXAMS = ['GATE', 'ESE', 'PSUs / R&D', 'SSC-JE', 'RRB-JE', 'State AE/JE', 'Other'];
+const BRANCHES = ['Mechanical', 'Civil', 'Electrical', 'Electronics', 'Instrumentation', 'Computer Science', 'Other'];
 
 const MentorshipModal: React.FC<Props> = ({ isOpen, onClose }) => {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', branch: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', exam: '', branch: '', message: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState<null | 'paid' | 'enquiry'>(null);
@@ -139,9 +140,16 @@ const MentorshipModal: React.FC<Props> = ({ isOpen, onClose }) => {
             <Field icon={<Phone size={16} />} placeholder="Phone Number *" type="tel" value={form.phone} onChange={(v) => update('phone', v)} />
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><GraduationCap size={16} /></span>
-              <select value={form.branch} onChange={(e) => update('branch', e.target.value)} className="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 focus:border-[#075d63] outline-none bg-white">
-                <option value="">Select Exam / Branch</option>
+              <select value={form.exam} onChange={(e) => update('exam', e.target.value)} className="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 focus:border-[#075d63] outline-none bg-white">
+                <option value="">Select Exam</option>
                 {EXAMS.map((x) => <option key={x} value={x}>{x}</option>)}
+              </select>
+            </div>
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><Wrench size={16} /></span>
+              <select value={form.branch} onChange={(e) => update('branch', e.target.value)} className="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 focus:border-[#075d63] outline-none bg-white">
+                <option value="">Select Branch</option>
+                {BRANCHES.map((x) => <option key={x} value={x}>{x}</option>)}
               </select>
             </div>
             <div className="relative">
