@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Loader2, CheckCircle2, User, Mail, Phone, GraduationCap, Wrench, MessageSquare } from 'lucide-react';
+import { X, Loader2, CheckCircle2, User, Mail, Phone, GraduationCap, Wrench, MessageSquare, ChevronDown, Check } from 'lucide-react';
 
 declare global {
   interface Window { Razorpay?: any }
@@ -29,9 +29,10 @@ const MentorshipModal: React.FC<Props> = ({ isOpen, onClose }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState<null | 'paid' | 'enquiry'>(null);
+  const [openDd, setOpenDd] = useState<string | null>(null);
 
   useEffect(() => {
-    if (isOpen) { setError(''); setDone(null); }
+    if (isOpen) { setError(''); setDone(null); setOpenDd(null); }
   }, [isOpen]);
 
   if (!isOpen) return null;
@@ -138,20 +139,16 @@ const MentorshipModal: React.FC<Props> = ({ isOpen, onClose }) => {
             <Field icon={<User size={16} />} placeholder="Full Name *" value={form.name} onChange={(v) => update('name', v)} />
             <Field icon={<Mail size={16} />} placeholder="Email Address *" type="email" value={form.email} onChange={(v) => update('email', v)} />
             <Field icon={<Phone size={16} />} placeholder="Phone Number *" type="tel" value={form.phone} onChange={(v) => update('phone', v)} />
-            <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><GraduationCap size={16} /></span>
-              <select value={form.exam} onChange={(e) => update('exam', e.target.value)} className="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 focus:border-[#075d63] outline-none bg-white">
-                <option value="">Select Exam</option>
-                {EXAMS.map((x) => <option key={x} value={x}>{x}</option>)}
-              </select>
-            </div>
-            <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><Wrench size={16} /></span>
-              <select value={form.branch} onChange={(e) => update('branch', e.target.value)} className="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 focus:border-[#075d63] outline-none bg-white">
-                <option value="">Select Branch</option>
-                {BRANCHES.map((x) => <option key={x} value={x}>{x}</option>)}
-              </select>
-            </div>
+            <FancySelect
+              id="exam" icon={<GraduationCap size={16} />} placeholder="Select Exam"
+              value={form.exam} options={EXAMS} onChange={(v) => update('exam', v)}
+              open={openDd === 'exam'} onToggle={() => setOpenDd((p) => (p === 'exam' ? null : 'exam'))}
+            />
+            <FancySelect
+              id="branch" icon={<Wrench size={16} />} placeholder="Select Branch"
+              value={form.branch} options={BRANCHES} onChange={(v) => update('branch', v)}
+              open={openDd === 'branch'} onToggle={() => setOpenDd((p) => (p === 'branch' ? null : 'branch'))}
+            />
             <div className="relative">
               <span className="absolute left-3 top-4 text-slate-400"><MessageSquare size={16} /></span>
               <textarea value={form.message} onChange={(e) => update('message', e.target.value)} rows={2} placeholder="Anything you'd like to tell us? (optional)" className="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 focus:border-[#075d63] outline-none resize-none" />
@@ -169,6 +166,43 @@ const MentorshipModal: React.FC<Props> = ({ isOpen, onClose }) => {
     </div>
   );
 };
+
+function FancySelect({ icon, placeholder, value, options, onChange, open, onToggle }: {
+  id: string; icon: React.ReactNode; placeholder: string; value: string; options: string[];
+  onChange: (v: string) => void; open: boolean; onToggle: () => void;
+}) {
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={onToggle}
+        className={`w-full flex items-center pl-10 pr-10 py-3 rounded-xl border text-sm font-bold text-left outline-none transition-all relative ${open ? 'border-[#075d63] ring-4 ring-[#075d63]/10' : 'border-slate-200 hover:border-slate-300'} ${value ? 'text-slate-800' : 'text-slate-400'}`}
+      >
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">{icon}</span>
+        <span className="truncate">{value || placeholder}</span>
+        <ChevronDown size={16} className={`absolute right-3 top-1/2 -translate-y-1/2 transition-transform duration-200 ${open ? 'rotate-180 text-[#075d63]' : 'text-slate-400'}`} />
+      </button>
+      <div className={`overflow-hidden transition-all duration-200 ease-out ${open ? 'max-h-[400px] mt-2 opacity-100' : 'max-h-0 opacity-0'}`}>
+        <div className="bg-white rounded-xl border border-slate-200 shadow-lg shadow-slate-900/5 p-1.5">
+          {options.map((opt) => {
+            const active = opt === value;
+            return (
+              <button
+                type="button"
+                key={opt}
+                onClick={() => { onChange(opt); onToggle(); }}
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-left transition-colors ${active ? 'bg-[#075d63]/10 text-[#075d63]' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
+              >
+                <span>{opt}</span>
+                {active && <Check size={15} className="text-[#075d63] shrink-0" />}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function Field({ icon, placeholder, value, onChange, type = 'text' }: { icon: React.ReactNode; placeholder: string; value: string; onChange: (v: string) => void; type?: string }) {
   return (
