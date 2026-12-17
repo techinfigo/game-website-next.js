@@ -4,13 +4,13 @@ import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import MentorshipModal from './MentorshipModal';
 import CallbackRequestModal from './CallbackRequestModal';
-import { motion, AnimatePresence, useInView, animate } from 'framer-motion';
+import { motion, useInView, animate } from 'framer-motion';
 import Image from 'next/image';
 import { 
   Trophy, Target, ArrowRight, Users, 
   Award, CheckCircle2, Phone, MessageCircle,
   Wrench, Layers, Cpu, ChevronRight, Medal, Briefcase,
-  Activity, Flame, Zap, BookOpen, GraduationCap, Star, Sparkles, TrendingUp, Quote as QuoteIcon, History, Landmark, Mic2, UserCheck, ShieldCheck, Lightbulb, Smartphone, Rocket, Eye, Shield, HardHat, Microscope, Compass, Atom, Settings, Calendar, ChevronLeft, ArrowUpRight, MonitorPlay, Fingerprint, Crosshair, Hexagon,
+  Activity, Flame, BookOpen, GraduationCap, Star, Sparkles, TrendingUp, Quote as QuoteIcon, History, Landmark, Mic2, UserCheck, ShieldCheck, Lightbulb, Smartphone, Rocket, Eye, Shield, HardHat, Microscope, Compass, Atom, Settings, Calendar, ChevronLeft, ArrowUpRight, MonitorPlay, Fingerprint, Crosshair, Hexagon,
   Crown, X
 } from 'lucide-react';
 
@@ -49,7 +49,6 @@ const AboutPage: React.FC = () => {
   const [hoveredReasonIndex, setHoveredReasonIndex] = useState<number | null>(3);
   const [mentorshipOpen, setMentorshipOpen] = useState(false);
   const [callbackOpen, setCallbackOpen] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
 
   // "Our Achievers Are Placed In" logo strip: auto-scrolls, pauses in place on
   // hover, and can be stepped left/right with the heading nav buttons.
@@ -96,14 +95,6 @@ const AboutPage: React.FC = () => {
     } else {
       window.scrollTo(0, 0);
     }
-  }, []);
-
-  // Auto-play for the new About Slider
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % 3);
-    }, 5000);
-    return () => clearInterval(timer);
   }, []);
 
   const fadeInUp = {
@@ -274,109 +265,46 @@ const AboutPage: React.FC = () => {
          <div className="max-w-[1400px] mx-auto">
             <div className="flex flex-col lg:flex-row items-stretch gap-12 lg:gap-24">
                <motion.div {...fadeInUp} className="lg:w-[60%] flex flex-col justify-center">
-                  <div className="mb-10"><h2 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter mb-4">About GAME</h2><div className="w-24 h-2.5 bg-gameTeal rounded-full"></div></div>
+                  <div className="mb-10"><h2 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter mb-4">About GAME</h2><div className="w-24 h-2.5 bg-gameGold rounded-full"></div></div>
                   <div className="flex flex-col gap-8 text-lg lg:text-xl text-slate-600 leading-[1.8] font-medium">
                      <p>It all started with a vision to redefine the way students prepare for the biggest exams of their careers. <span className="font-black text-slate-900 underline decoration-gameGold/40 decoration-4 underline-offset-4">Gaurav Babu Sir</span>, an experienced mentor and educator, noticed a gap in how competitive exams were approached. He saw students struggling, not just with concepts, but with motivation, direction, and mentorship. With over <span className="font-black text-gameTeal">14+ years of teaching experience</span>, he knew there had to be a better way.</p>
                      <p>Thus, Gaurav's Academy for Mentorship & Education (GAME Academy) was born. GAME Academy wasn’t just created to teach, it was created to inspire, to guide, and to transform the lives of every student who walked through its doors. From humble beginnings, our academy has grown into a beacon of hope and success for thousands of Mechanical and Civil Engineering aspirants across India.</p>
-                     <p className="bg-slate-50 p-8 rounded-[2.5rem] border-l-8 border-gameGold font-bold text-slate-800 shadow-sm italic">
-                        Our commitment to quality education and individual attention has helped us build a strong reputation in the industry. We have a track record of producing top-ranking students who have gone on to achieve great success in their careers. We are proud to be a part of their success stories.
-                     </p>
+                     <div className="bg-[#faf6ea] p-7 lg:p-8 rounded-2xl mt-2">
+                        <p className="text-gameTeal font-black text-[11px] uppercase tracking-[0.25em] mb-3">Our Commitment</p>
+                        <p className="text-slate-600 font-medium text-base leading-relaxed">Our commitment to quality education and individual attention has helped us build a strong reputation in the industry. We have a track record of producing top-ranking students who have gone on to achieve great success in their careers. We are proud to be a part of their success stories.</p>
+                     </div>
                   </div>
                </motion.div>
 
-               {/* RE-ENGINEERED DYNAMIC SLIDER AREA - Standardized Dark Theme */}
-               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }} className="lg:w-[40%] flex items-center">
-                  <div className="w-full relative h-full min-h-[550px] flex flex-col">
-                    
-                    <AnimatePresence mode="wait">
-                      {currentSlide === 0 && (
-                        <motion.div 
-                          key="slide1"
-                          initial={{ opacity: 0, scale: 0.95 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.95 }}
-                          className="w-full h-full bg-gameBlack rounded-[3.5rem] p-12 lg:p-16 relative overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] flex flex-col justify-between border border-white/5"
-                        >
-                          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
-                          <div className="absolute -top-24 -right-24 w-64 h-64 bg-gameTeal/10 rounded-full blur-[80px]"></div>
-                          <div className="relative z-10 space-y-12">
-                              <div><div className="text-gameGold font-black text-5xl mb-2 tracking-tighter">14+ Years</div><p className="text-white font-black text-[10px] uppercase tracking-[0.4em] opacity-50">Teaching Experience</p></div>
-                              <div className="space-y-4"><div className="h-px bg-white/10 w-full"></div><h4 className="text-gameTeal font-black text-2xl uppercase tracking-widest leading-none">GAME Academy</h4><p className="text-slate-400 font-bold text-sm leading-relaxed">To inspire, to guide, and to transform.</p></div>
-                              <div><div className="flex items-center gap-2 mb-2"><div className="w-6 h-6 rounded-lg bg-gameGold flex items-center justify-center text-black"><Trophy size={14} /></div><span className="text-white font-black text-[10px] uppercase tracking-[0.25em]">Qualified Engineers</span></div><p className="text-slate-500 text-xs font-medium">Mechanical & Civil Domains</p></div>
-                          </div>
-                          <div className="absolute bottom-10 right-10"><Sparkles size={40} className="text-gameGold opacity-20 animate-pulse" /></div>
-                        </motion.div>
-                      )}
+               {/* OUR TAGLINE card + stats grid (approved About design) */}
+               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }} className="lg:w-[40%] flex flex-col gap-5">
+                  {/* Tagline card */}
+                  <div className="bg-gameBlack rounded-[2rem] p-8 lg:p-10 relative overflow-hidden shadow-[0_40px_80px_-20px_rgba(0,0,0,0.3)] border border-white/5">
+                     <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808010_1px,transparent_1px),linear-gradient(to_bottom,#80808010_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+                     <div className="absolute -top-24 -right-24 w-64 h-64 bg-gameTeal/10 rounded-full blur-[80px]"></div>
+                     <div className="relative z-10">
+                        <p className="text-gameGold font-black text-[11px] uppercase tracking-[0.3em] mb-5">Our Tagline</p>
+                        <p className="text-white font-black text-2xl lg:text-3xl leading-tight tracking-tight">
+                           &ldquo;Learning Engineering is now a <span className="text-gameGold">GAME</span>, reflects our goal to make learning effective.&rdquo;
+                        </p>
+                        <div className="h-px bg-white/10 w-full my-7"></div>
+                        <p className="text-gameTeal font-black text-[11px] uppercase tracking-[0.25em] leading-relaxed">Life-changing mentorship, not just lessons.</p>
+                     </div>
+                  </div>
 
-                      {currentSlide === 1 && (
-                        <motion.div 
-                          key="slide2"
-                          initial={{ opacity: 0, scale: 0.95 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.95 }}
-                          className="w-full h-full bg-gameBlack rounded-[3.5rem] p-12 lg:p-16 relative overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] flex flex-col justify-center border border-white/5"
-                        >
-                           <div className="w-14 h-14 rounded-2xl bg-teal-900/30 text-gameTeal flex items-center justify-center mb-10 shadow-sm border border-gameTeal/20">
-                              <Users size={32} />
-                           </div>
-                           <h4 className="text-gameTeal font-black text-3xl uppercase tracking-tight mb-6">Mentorship Built for Success</h4>
-                           <p className="text-lg md:text-xl text-slate-300 leading-relaxed font-medium">
-                              Every student at GAME Academy is <span className="text-gameTeal font-black underline decoration-gameGold/30 decoration-4 underline-offset-4 text-white">seen, heard, and mentored.</span> 
-                              <br/><br/>
-                              We focus on developing <span className="font-black text-white">problem-solving & visualization skills</span>, creating an environment where students rise together.
-                           </p>
-                        </motion.div>
-                      )}
-
-                      {currentSlide === 2 && (
-                        <motion.div 
-                          key="slide3"
-                          initial={{ opacity: 0, scale: 0.95 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.95 }}
-                          className="w-full h-full bg-gameBlack rounded-[3.5rem] p-12 lg:p-16 relative overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] flex flex-col justify-center border border-white/5"
-                        >
-                           <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none rotate-12">
-                              <Zap size={150} className="text-gameGold" />
-                           </div>
-                           <div className="relative z-10 space-y-8">
-                              <p className="text-white font-black text-2xl md:text-4xl leading-tight italic">
-                                 “Our tagline, <span className="text-gameGold">Learning Engineering is now a GAME</span>, reflects our goal to make learning effective.”
-                              </p>
-                              <div className="h-1 w-20 bg-gameTeal rounded-full"></div>
-                              <p className="text-teal-400 font-black text-xl md:text-2xl uppercase tracking-widest leading-snug">
-                                 We provide life-changing mentorship, not just lessons.
-                              </p>
-                           </div>
-                           {/* Decorative bottom border */}
-                           <div className="absolute bottom-0 left-0 w-full h-2 bg-gameGold opacity-50"></div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    {/* Slider Navigation Dots */}
-                    <div className="flex justify-center gap-3 mt-8">
-                       {[0, 1, 2].map((i) => (
-                          <button 
-                            key={i}
-                            onClick={() => setCurrentSlide(i)}
-                            className={`h-2 rounded-full transition-all duration-300 ${currentSlide === i ? 'w-10 bg-gameTeal' : 'w-2 bg-slate-300 hover:bg-slate-400'}`}
-                          />
-                       ))}
-                    </div>
-
-                    {/* Manual Nav Buttons */}
-                    <div className="absolute top-1/2 -translate-y-1/2 -left-6 md:-left-10 z-30">
-                       <button onClick={() => setCurrentSlide((prev) => (prev - 1 + 3) % 3)} className="w-12 h-12 bg-white rounded-full shadow-xl flex items-center justify-center text-gameTeal hover:bg-gameTeal hover:text-white transition-all border border-slate-100">
-                          <ChevronLeft size={24} />
-                       </button>
-                    </div>
-                    <div className="absolute top-1/2 -translate-y-1/2 -right-6 md:-right-10 z-30">
-                       <button onClick={() => setCurrentSlide((prev) => (prev + 1) % 3)} className="w-12 h-12 bg-white rounded-full shadow-xl flex items-center justify-center text-gameTeal hover:bg-gameTeal hover:text-white transition-all border border-slate-100">
-                          <ChevronRight size={24} />
-                       </button>
-                    </div>
-
+                  {/* Stats grid */}
+                  <div className="grid grid-cols-2 gap-4">
+                     {[
+                       { big: '2021', label: 'GAME Academy established' },
+                       { big: '14+ yrs', label: "Sir's teaching experience" },
+                       { big: '1 Lakh+', label: 'Students mentored nationwide' },
+                       { big: 'ME + CE', label: 'Mechanical and Civil focus' },
+                     ].map((s) => (
+                       <div key={s.big} className="bg-[#f1f5f4] rounded-2xl p-6 border border-slate-100">
+                          <div className="text-slate-900 font-black text-2xl lg:text-3xl tracking-tight">{s.big}</div>
+                          <p className="text-slate-500 font-medium text-sm mt-1.5 leading-snug">{s.label}</p>
+                       </div>
+                     ))}
                   </div>
                </motion.div>
             </div>
