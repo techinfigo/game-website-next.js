@@ -496,7 +496,7 @@ const AboutPage: React.FC = () => {
                   { name: "NHAI", logo: "/placements/nhai.png" },
                   { name: "Indian Railways", logo: "/placements/railways.png" }
                 ].map((company, idx) => (
-                  <div key={`${company.name}-${idx}`} className="relative w-28 md:w-40 h-24 md:h-28 shrink-0 flex items-center justify-center px-2 transition-all duration-300 hover:-translate-y-1">
+                  <div key={`${company.name}-${idx}`} className="relative w-32 md:w-[11.5rem] h-28 md:h-32 shrink-0 flex items-center justify-center px-2 transition-all duration-300 hover:-translate-y-1">
                     <Image
                       src={company.logo}
                       alt={company.name}
