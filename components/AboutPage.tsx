@@ -9,8 +9,8 @@ import Image from 'next/image';
 import { 
   Trophy, Target, ArrowRight, Users, 
   Award, CheckCircle2, Phone, MessageCircle,
-  Wrench, Layers, Cpu, ChevronRight, Medal, Briefcase,
-  Activity, Flame, BookOpen, GraduationCap, Star, Sparkles, TrendingUp, Quote as QuoteIcon, History, Landmark, Mic2, UserCheck, ShieldCheck, Lightbulb, Smartphone, Rocket, Eye, Shield, HardHat, Microscope, Compass, Atom, Settings, Calendar, ChevronLeft, ArrowUpRight, MonitorPlay, Fingerprint, Crosshair, Hexagon,
+  Wrench, Layers, Cpu, ChevronRight, Briefcase,
+  Activity, Flame, BookOpen, GraduationCap, Star, Sparkles, TrendingUp, Quote as QuoteIcon, History, Mic2, ShieldCheck, Lightbulb, Smartphone, Rocket, Eye, Shield, HardHat, Microscope, Compass, Atom, Settings, Calendar, ChevronLeft, ArrowUpRight, MonitorPlay, Fingerprint, Crosshair, Hexagon,
   Crown, X
 } from 'lucide-react';
 
@@ -665,163 +665,62 @@ const AboutPage: React.FC = () => {
          </div>
       </section>
 
-      {/* SECTION 7: VISIONARY LEADERSHIP & IMPACT (Collate Layout from Screenshot) */}
-      <section id="leadership" className="relative py-24 lg:py-32 flex flex-col justify-center bg-gameBlack overflow-hidden text-white border-t border-white/5">
-         {/* Noise and Gradient Overlays */}
-         <div className="absolute inset-0 bg-noise opacity-[0.02]"></div>
-         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(7,93,99,0.08)_0%,transparent_70%)]"></div>
+      {/* SECTION 7: VISIONARY LEADERSHIP & IMPACT (approved light redesign) */}
+      <section id="leadership" className="relative py-16 lg:py-24 bg-white overflow-hidden border-t border-slate-100">
+         <div className="max-w-[1280px] mx-auto px-8 md:px-10 lg:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-         <div className="max-w-[1280px] mx-auto px-8 md:px-10 lg:px-12 relative z-10 w-full">
-            {/* Section Header */}
-            <div className="text-center mb-[clamp(1.5rem,4vh,4rem)] max-w-4xl mx-auto">
-               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-gameGold text-[clamp(0.5rem,0.7vw,0.625rem)] font-black uppercase tracking-widest mb-[clamp(1rem,2vh,1.5rem)]">
-                     <Rocket size={12} className="fill-gameGold" /> The Architect of Ambition
+               {/* Left: portrait + name */}
+               <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="lg:col-span-5">
+                  <div className="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden bg-slate-100 shadow-sm">
+                     <Image src="/about-leadership.png" alt="Gaurav Babu Sir" fill unoptimized className="w-full h-full object-cover object-top" referrerPolicy="no-referrer" />
                   </div>
-                  <h2 className="text-[clamp(2rem,4vw,3.75rem)] font-black mb-[clamp(1rem,2vh,1.5rem)] leading-tight tracking-tight whitespace-nowrap">
-                     Visionary Leadership <span className="text-gameTeal">& Impact</span>
+                  <div className="mt-6 flex items-center gap-3">
+                     <span className="w-8 h-1 bg-gameGold rounded-full shrink-0"></span>
+                     <div>
+                        <p className="font-black text-slate-900 text-lg leading-none">Gaurav Babu Sir</p>
+                        <p className="text-gameTeal font-black text-[11px] uppercase tracking-[0.25em] mt-1.5">Founder &amp; Visionary</p>
+                     </div>
+                  </div>
+               </motion.div>
+
+               {/* Right: header + cards + CTA */}
+               <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="lg:col-span-7">
+                  <p className="text-gameTeal font-black text-[11px] lg:text-xs uppercase tracking-[0.3em] mb-3">The Architect of Ambition</p>
+                  <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.05] mb-5">
+                     Visionary leadership <span className="text-gameTeal">&amp; impact</span>
                   </h2>
-                  <p className="text-slate-400 text-[clamp(0.875rem,1.2vw,1.125rem)] font-medium leading-relaxed opacity-80 max-w-3xl mx-auto">
+                  <p className="text-slate-600 text-base lg:text-lg font-medium leading-relaxed mb-8">
                      Gaurav Babu Sir, teaching for 14+ years, is the visionary founder of GAME Academy. Renowned for his visualized teaching protocols, he has mentored over one lakh students. Under his leadership, GAME was established in 2021 to provide elite coaching for engineering aspirants across the nation.
                   </p>
-               </motion.div>
-            </div>
 
-            {/* Collage Grid Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-[clamp(0.75rem,2vh,1.5rem)] items-stretch">
-               
-               {/* Left Column (2 Cards) */}
-               <div className="md:col-span-3 flex flex-col gap-[clamp(0.75rem,2vh,1.5rem)]">
-                  <motion.div 
-                     initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-                     className="bg-white/5 border border-white/10 p-[clamp(1rem,2vh,1.5rem)] rounded-[clamp(1.5rem,3vh,2rem)] flex-1 flex flex-col justify-between hover:bg-white/[0.08] transition-all group"
-                  >
-                     <div className="w-[clamp(2.5rem,5vh,3.5rem)] h-[clamp(2.5rem,5vh,3.5rem)] rounded-[clamp(0.5rem,1vh,0.75rem)] bg-gameTeal/20 text-gameTeal flex items-center justify-center mb-[clamp(1rem,2vh,1.5rem)]">
-                        <Landmark className="w-[clamp(1.25rem,2.5vh,1.75rem)] h-[clamp(1.25rem,2.5vh,1.75rem)]" />
-                     </div>
-                     <div>
-                        <p className="text-gameGold text-[clamp(0.4rem,0.6vw,0.5rem)] font-black uppercase tracking-widest mb-1 opacity-60">01</p>
-                        <h4 className="text-[clamp(1rem,1.5vw,1.25rem)] font-black uppercase leading-tight mb-1 group-hover:text-gameGold transition-colors">Successful<br />Entrepreneur</h4>
-                        <p className="text-[clamp(0.5rem,0.7vw,0.625rem)] text-slate-400 font-bold leading-relaxed">& Founder of GAME Academy</p>
-                     </div>
-                  </motion.div>
-                  <motion.div 
-                     initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
-                     className="bg-white/5 border border-white/10 p-[clamp(1rem,2vh,1.5rem)] rounded-[clamp(1.5rem,3vh,2rem)] flex-1 flex flex-col justify-between hover:bg-white/[0.08] transition-all group"
-                  >
-                     <div className="w-[clamp(2.5rem,5vh,3.5rem)] h-[clamp(2.5rem,5vh,3.5rem)] rounded-[clamp(0.5rem,1vh,0.75rem)] bg-gameGold/20 text-gameGold flex items-center justify-center mb-[clamp(1rem,2vh,1.5rem)]">
-                        <Users className="w-[clamp(1.25rem,2.5vh,1.75rem)] h-[clamp(1.25rem,2.5vh,1.75rem)]" />
-                     </div>
-                     <div>
-                        <p className="text-gameGold text-[clamp(0.4rem,0.6vw,0.5rem)] font-black uppercase tracking-widest mb-1 opacity-60">02</p>
-                        <h4 className="text-[clamp(1rem,1.5vw,1.25rem)] font-black uppercase leading-tight mb-1 group-hover:text-gameGold transition-colors">Mentored<br />1 Lakh+</h4>
-                        <p className="text-[clamp(0.5rem,0.7vw,0.625rem)] text-slate-400 font-bold leading-relaxed">Students Nationwide</p>
-                     </div>
-                  </motion.div>
-               </div>
-
-               {/* Center Column (Portrait Image) */}
-               <motion.div 
-                  initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-                  className="md:col-span-6 relative h-full min-h-[clamp(200px,30vh,400px)]"
-               >
-                  <div className="absolute inset-0 rounded-[clamp(1.5rem,4vh,2.5rem)] overflow-hidden border border-white/10 shadow-2xl">
-                     <Image 
-                        src="/about-leadership.png
-" 
-                        alt="Gaurav Babu Sir" 
-                        fill
-                        unoptimized
-                        className="w-full h-full object-cover grayscale-[15%] brightness-90 group-hover:brightness-100 transition-all duration-700" 
-                        referrerPolicy="no-referrer"
-                     />
-                     <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4 mb-8">
+                     {[
+                       { n: '01', t: 'Successful Entrepreneur', s: 'Founder of GAME Academy' },
+                       { n: '02', t: 'Mentored 1 Lakh+', s: 'Students nationwide' },
+                       { n: '03', t: 'Motivational Speaker', s: '& Life Coach' },
+                       { n: '04', t: 'Renowned Educator', s: 'Mechanical & Civil domain' },
+                       { n: '05', t: 'Guiding Officers', s: 'IAS, ESE & Class-1 Officers' },
+                       { n: '06', t: 'Cracked GATE, ESE', s: 'and many other technical exams and PSU selection processes: IOCL, BPCL, Ministry of Defence' },
+                     ].map((c) => (
+                       <div key={c.n} className="bg-[#f1f5f4] rounded-2xl p-5 border border-slate-100">
+                          <p className="text-slate-400 font-black text-[11px] tracking-widest mb-2">{c.n}</p>
+                          <h4 className="font-black text-slate-900 text-base leading-tight mb-1">{c.t}</h4>
+                          <p className="text-slate-500 text-xs font-medium leading-relaxed">{c.s}</p>
+                       </div>
+                     ))}
                   </div>
-                  
-                  {/* Overlay Content on Image */}
-                  <div className="absolute bottom-[clamp(1rem,3vh,2rem)] left-1/2 -translate-x-1/2 w-full px-[clamp(1rem,3vw,2rem)] text-center z-10">
-                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-gameGold text-black text-[clamp(0.4rem,0.6vw,0.5rem)] font-black uppercase tracking-widest rounded-full mb-[clamp(0.5rem,1.5vh,1rem)] shadow-xl">
-                        <Sparkles size={10} className="fill-current" /> 04: The Anchor
-                     </div>
-                     <h3 className="text-[clamp(1.5rem,3vw,3rem)] font-black tracking-tight mb-1 whitespace-nowrap">GAURAV BABU SIR</h3>
-                     <p className="text-gameTeal font-black text-[clamp(0.5rem,0.7vw,0.625rem)] uppercase tracking-[0.4em] opacity-90 whitespace-nowrap">Founder & Visionary</p>
+
+                  {/* CTA box */}
+                  <div className="bg-[#054a4f] rounded-2xl p-7 lg:p-8">
+                     <h3 className="text-white font-black text-xl lg:text-2xl leading-tight mb-2">Struggling with your GATE, ESE or JE preparation?</h3>
+                     <p className="text-teal-50/80 text-sm lg:text-base font-medium leading-relaxed mb-6">Sit down one-on-one with Gaurav Babu Sir and leave with a clear plan for your branch, your year and your target exam.</p>
+                     <button type="button" onClick={() => setMentorshipOpen(true)} className="bg-gameGold text-[#054a4f] px-6 py-3.5 rounded-xl font-black text-sm inline-flex items-center gap-2 hover:brightness-105 transition-all shadow-lg cursor-pointer">
+                        Book your 1:1 call with Gaurav Babu Sir <ArrowRight size={16} />
+                     </button>
                   </div>
                </motion.div>
 
-               {/* Right Column (2 Cards) */}
-               <div className="md:col-span-3 flex flex-col gap-[clamp(0.75rem,2vh,1.5rem)]">
-                  <motion.div 
-                     initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-                     className="bg-white/5 border border-white/10 p-[clamp(1rem,2vh,1.5rem)] rounded-[clamp(1.5rem,3vh,2rem)] flex-1 flex flex-col justify-between hover:bg-white/[0.08] transition-all group"
-                  >
-                     <div className="w-[clamp(2.5rem,5vh,3.5rem)] h-[clamp(2.5rem,5vh,3.5rem)] rounded-[clamp(0.5rem,1vh,0.75rem)] bg-gameTeal/20 text-gameTeal flex items-center justify-center mb-[clamp(1rem,2vh,1.5rem)]">
-                        <Mic2 className="w-[clamp(1.25rem,2.5vh,1.75rem)] h-[clamp(1.25rem,2.5vh,1.75rem)]" />
-                     </div>
-                     <div>
-                        <p className="text-gameGold text-[clamp(0.4rem,0.6vw,0.5rem)] font-black uppercase tracking-widest mb-1 opacity-60">03</p>
-                        <h4 className="text-[clamp(1rem,1.5vw,1.25rem)] font-black uppercase leading-tight mb-1 group-hover:text-gameGold transition-colors">Motivational<br />Speaker</h4>
-                        <p className="text-[clamp(0.5rem,0.7vw,0.625rem)] text-slate-400 font-bold leading-relaxed">& Life Coach</p>
-                     </div>
-                  </motion.div>
-                  <motion.div 
-                     initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
-                     className="bg-white/5 border border-white/10 p-[clamp(1rem,2vh,1.5rem)] rounded-[clamp(1.5rem,3vh,2rem)] flex-1 flex flex-col justify-between hover:bg-white/[0.08] transition-all group"
-                  >
-                     <div className="w-[clamp(2.5rem,5vh,3.5rem)] h-[clamp(2.5rem,5vh,3.5rem)] rounded-[clamp(0.5rem,1vh,0.75rem)] bg-gameGold/20 text-gameGold flex items-center justify-center mb-[clamp(1rem,2vh,1.5rem)]">
-                        <UserCheck className="w-[clamp(1.25rem,2.5vh,1.75rem)] h-[clamp(1.25rem,2.5vh,1.75rem)]" />
-                     </div>
-                     <div>
-                        <p className="text-gameGold text-[clamp(0.4rem,0.6vw,0.5rem)] font-black uppercase tracking-widest mb-1 opacity-60">05</p>
-                        <h4 className="text-[clamp(1rem,1.5vw,1.25rem)] font-black uppercase leading-tight mb-1 group-hover:text-gameGold transition-colors">Renowned<br />Educator</h4>
-                        <p className="text-[clamp(0.5rem,0.7vw,0.625rem)] text-slate-400 font-bold leading-relaxed">Mechanical & Civil Domain</p>
-                     </div>
-                  </motion.div>
-               </div>
-
-               {/* Bottom Full-Width Row (2 Horizontal Cards) */}
-               <motion.div 
-                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                  className="md:col-span-6 bg-white/5 border border-white/10 p-[clamp(1.5rem,3vh,2rem)] rounded-[clamp(1.5rem,4vh,2.5rem)] flex items-center gap-[clamp(1rem,2vw,2rem)] hover:bg-white/[0.08] transition-all group"
-               >
-                  <div className="w-[clamp(3.5rem,7vh,5rem)] h-[clamp(3.5rem,7vh,5rem)] rounded-[clamp(0.75rem,1.5vh,1rem)] bg-gameTeal/20 text-gameTeal flex items-center justify-center shrink-0">
-                     <Trophy className="w-[clamp(1.5rem,3vh,2.5rem)] h-[clamp(1.5rem,3vh,2.5rem)]" />
-                  </div>
-                  <div>
-                     <p className="text-gameGold text-[clamp(0.4rem,0.6vw,0.5rem)] font-black uppercase tracking-widest mb-1 opacity-60">06</p>
-                     <h4 className="text-[clamp(1.25rem,2vw,1.5rem)] font-black uppercase leading-none mb-1 group-hover:text-gameGold transition-colors">Guiding<br />Officers</h4>
-                     <p className="text-[clamp(0.6rem,0.8vw,0.75rem)] text-slate-400 font-bold leading-relaxed">IAS, ESE & Class-1 Officers</p>
-                  </div>
-               </motion.div>
-
-               <motion.div 
-                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
-                  className="md:col-span-6 bg-[#075d63]/10 border border-gameTeal/20 p-[clamp(1.5rem,3vh,2rem)] rounded-[clamp(1.5rem,4vh,2.5rem)] flex items-center gap-[clamp(1rem,2vw,2rem)] hover:bg-[#075d63]/20 transition-all group"
-               >
-                  <div className="w-[clamp(3.5rem,7vh,5rem)] h-[clamp(3.5rem,7vh,5rem)] rounded-[clamp(0.75rem,1.5vh,1rem)] bg-gameGold/20 text-gameGold flex items-center justify-center shrink-0 shadow-lg">
-                     <Medal className="w-[clamp(1.5rem,3vh,2.5rem)] h-[clamp(1.5rem,3vh,2.5rem)]" />
-                  </div>
-                  <div className="flex-1">
-                     <p className="text-gameGold text-[clamp(0.4rem,0.6vw,0.5rem)] font-black uppercase tracking-widest mb-1">07: Elite Selections</p>
-                     <h4 className="text-[clamp(1.25rem,2vw,1.5rem)] font-black uppercase leading-none mb-1">Cracked<br />GATE, ESE</h4>
-                     <p className="text-[clamp(0.5rem,0.7vw,0.625rem)] text-teal-100 font-medium leading-relaxed opacity-70">
-                        Cracked GATE, ESE and many other technical exams & selection process of premier PSUs like IOCL, BPCL and Ministry of Defence.
-                     </p>
-                  </div>
-               </motion.div>
-
-            </div>
-
-            {/* Bottom Button */}
-            <div className="mt-[clamp(1.5rem,4vh,4rem)] text-center">
-               <motion.button
-                  type="button"
-                  onClick={() => setMentorshipOpen(true)}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-white text-gameBlack px-[clamp(1.5rem,3vw,2.5rem)] py-[clamp(0.75rem,1.5vh,1rem)] rounded-xl font-black text-[clamp(0.5rem,0.7vw,0.625rem)] uppercase tracking-[0.3em] inline-flex items-center gap-3 mx-auto shadow-2xl hover:bg-gameGold transition-all whitespace-nowrap cursor-pointer"
-               >
-                  1:1 Mentorship <ChevronRight size={16} />
-               </motion.button>
             </div>
          </div>
       </section>
