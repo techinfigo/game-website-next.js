@@ -10,7 +10,7 @@ import {
   Trophy, Target, ArrowRight, Users, 
   Award, CheckCircle2, Phone, MessageCircle,
   Wrench, Layers, Cpu, ChevronRight, Briefcase,
-  Activity, Flame, BookOpen, GraduationCap, Star, Sparkles, TrendingUp, Quote as QuoteIcon, History, Mic2, ShieldCheck, Lightbulb, Smartphone, Rocket, Eye, Shield, HardHat, Microscope, Compass, Atom, Settings, Calendar, ChevronLeft, ArrowUpRight, MonitorPlay, Fingerprint, Crosshair, Hexagon,
+  Activity, Flame, BookOpen, GraduationCap, Sparkles, TrendingUp, Quote as QuoteIcon, History, ShieldCheck, Lightbulb, Smartphone, Rocket, Eye, Shield, HardHat, Microscope, Compass, Atom, Settings, Calendar, ChevronLeft, ArrowUpRight, MonitorPlay, Fingerprint, Crosshair, Hexagon,
   Crown, X
 } from 'lucide-react';
 
@@ -311,108 +311,31 @@ const AboutPage: React.FC = () => {
          </div>
       </section>
 
-      {/* SECTION 3: MENTOR'S MESSAGE - PREMIUM DARK THEME REDESIGN */}
-      <section className="relative py-12 lg:py-16 flex flex-col justify-center bg-gameBlack overflow-hidden">
-         {/* Subtle Dotted Background Pattern for Dark Theme */}
-         <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#075d63 2px, transparent 2px)', backgroundSize: '40px 40px' }}></div>
-         <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_10%_20%,rgba(7,93,99,0.05)_0%,transparent_50%)]"></div>
-         <div className="absolute bottom-0 right-0 w-[800px] h-[800px] bg-gameTeal/[0.03] rounded-full blur-[120px] translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+      {/* SECTION 3: FROM THE FOUNDER (approved design) */}
+      <section className="relative py-16 lg:py-24 bg-[#0f2e29] overflow-hidden">
+         <div className="max-w-[1280px] mx-auto px-8 md:px-10 lg:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
 
-         <div className="max-w-[1280px] mx-auto px-8 md:px-10 lg:px-12 relative z-10 w-full">
-            <div className="flex flex-col lg:flex-row items-center justify-between gap-[clamp(1.5rem,3vh,3rem)] lg:gap-[clamp(2rem,4vw,5rem)]">
-               
-               <motion.div 
-                 initial={{ opacity: 0, scale: 0.9 }}
-                 whileInView={{ opacity: 1, scale: 1 }}
-                 viewport={{ once: true }}
-                 transition={{ duration: 1, ease: "easeOut" }}
-                 className="relative lg:w-[45%] shrink-0 group w-full max-w-[400px] lg:max-w-none mx-auto"
-               >
-                  <div className="absolute -top-[clamp(1rem,3vh,3rem)] -left-[clamp(1rem,3vh,3rem)] w-[clamp(10rem,30vh,16rem)] h-[clamp(10rem,30vh,16rem)] border-2 border-gameTeal/20 rounded-[clamp(2rem,6vh,4rem)] -z-10 group-hover:-translate-x-4 group-hover:-translate-y-4 transition-transform duration-700"></div>
-                  <div className="absolute -bottom-[clamp(1rem,3vh,3rem)] -right-[clamp(1rem,3vh,3rem)] w-[clamp(8rem,24vh,12rem)] h-[clamp(8rem,24vh,12rem)] bg-gameGold/10 rounded-full -z-10 group-hover:translate-x-4 group-hover:translate-y-4 transition-transform duration-700 blur-2xl"></div>
-                  
-                  <div className="relative z-10 rounded-[clamp(2rem,6vh,4rem)] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] bg-slate-800 border-8 border-white/5 h-[clamp(250px,50vh,450px)] w-full">
-                     <Image 
-                       src="/about-mentor.webp" 
-                       alt="Gaurav Babu Sir" 
-                       fill
-                       unoptimized
-                       className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-1000 scale-100 group-hover:scale-105" 
-                       referrerPolicy="no-referrer"
-                     />
-                     <div className="absolute inset-0 bg-gradient-to-t from-gameBlack via-transparent to-transparent opacity-80"></div>
-                     
-                     <div className="absolute bottom-[clamp(1rem,3vh,2rem)] left-[clamp(1rem,3vh,2rem)] right-[clamp(1rem,3vh,2rem)]">
-                        <div className="bg-white/5 backdrop-blur-md border border-white/10 p-[clamp(0.5rem,1.5vh,1rem)] rounded-2xl">
-                           <p className="text-gameGold font-black text-[clamp(0.5rem,1vw,0.75rem)] uppercase tracking-[0.3em] whitespace-nowrap text-center">Chief Mentor & Visionary</p>
-                        </div>
-                     </div>
+               {/* Left: kicker + quote + attribution */}
+               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-7">
+                  <p className="text-gameGold font-black text-[11px] lg:text-xs uppercase tracking-[0.3em] mb-6">From the Founder</p>
+                  <h3 className="text-white font-black text-3xl md:text-4xl lg:text-5xl leading-[1.15] tracking-tight">
+                     Education is not just about learning; it&rsquo;s about awakening <span className="text-gameGold">the potential within each student.</span>
+                  </h3>
+                  <div className="mt-8 flex items-center gap-4">
+                     <span className="w-10 h-1 bg-gameGold rounded-full shrink-0"></span>
+                     <p className="text-white font-black text-lg">Gaurav Babu Sir <span className="text-white/40 font-semibold">&middot; Founder &amp; Mentor</span></p>
                   </div>
-
-                  <motion.div 
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-                    className="absolute -top-10 -right-10 w-[clamp(6rem,15vh,10rem)] h-[clamp(6rem,15vh,10rem)] hidden xl:flex items-center justify-center z-20 pointer-events-none"
-                  >
-                     <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible">
-                        <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
-                        <text className="text-[7.5px] font-black uppercase tracking-[2px] fill-gameGold opacity-40">
-                           <textPath xlinkHref="#circlePath">The Winners' Choice • Mentorship • Excellence • </textPath>
-                        </text>
-                     </svg>
-                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-xl rounded-full p-[clamp(0.5rem,1.5vh,1rem)] shadow-2xl border border-white/10">
-                        <Star className="text-gameGold fill-gameGold w-[clamp(1rem,2vh,1.5rem)] h-[clamp(1rem,2vh,1.5rem)]" />
-                     </div>
-                  </motion.div>
                </motion.div>
 
-               <motion.div 
-                 initial={{ opacity: 0, x: 50 }}
-                 whileInView={{ opacity: 1, y: 0 }}
-                 viewport={{ once: true }}
-                 transition={{ duration: 0.8, delay: 0.2 }}
-                 className="lg:w-[55%] relative flex flex-col justify-center"
-               >
-                  <QuoteIcon size={120} className="absolute -top-[clamp(1.5rem,4vh,4rem)] -left-[clamp(1rem,4vw,4rem)] text-white opacity-[0.03] pointer-events-none w-[clamp(3rem,8vh,6rem)] h-[clamp(3rem,8vh,6rem)]" />
-                  
-                  <div className="relative z-10">
-                     <h3 className="text-[clamp(1.25rem,2.5vw,2.25rem)] font-black text-white leading-[1.15] mb-[clamp(1rem,2vh,2rem)] tracking-tight text-left">
-                        Education is not just about learning; it’s about <span className="bg-[linear-gradient(to_top,rgba(242,197,55,0.2)_35%,transparent_35%)] box-decoration-clone px-1">awakening the potential</span> within each student.
-                     </h3>
-
-                     <div className="space-y-[clamp(0.75rem,2vh,1.5rem)]">
-                        <div className="flex items-start gap-[clamp(0.75rem,2vw,1.5rem)] group">
-                           <div className="mt-[clamp(0.25rem,1vh,0.5rem)] w-1.5 h-[clamp(1.5rem,3vh,2.5rem)] bg-gameTeal rounded-full opacity-30 group-hover:opacity-100 transition-opacity shrink-0"></div>
-                           <p className="text-[clamp(0.875rem,1.25vw,1.125rem)] text-slate-300 font-medium leading-relaxed text-justify group-hover:text-white transition-colors duration-500">
-                              At <span className="text-white font-black">GAME</span>, we don’t just teach; we <span className="text-gameGold font-black underline decoration-gameTeal/50 decoration-4 underline-offset-4 text-white whitespace-nowrap">empower, inspire, and guide</span> our students to become the best versions of themselves.
-                           </p>
-                        </div>
-
-                        <div className="flex items-start gap-[clamp(0.75rem,2vw,1.5rem)] group">
-                           <div className="mt-[clamp(0.25rem,1vh,0.5rem)] w-1.5 h-[clamp(1.5rem,3vh,2.5rem)] bg-gameGold rounded-full opacity-30 group-hover:opacity-100 transition-opacity shrink-0"></div>
-                           <p className="text-[clamp(0.875rem,1.25vw,1.125rem)] text-slate-300 font-medium leading-relaxed text-justify group-hover:text-white transition-colors duration-500">
-                              My mission is simple: to help you <span className="text-white font-black whitespace-nowrap">unlock your dreams</span>, and show you that success isn’t a destination, but a journey we walk together.
-                           </p>
-                        </div>
-                     </div>
-
-                     <div className="mt-[clamp(1rem,3vh,2rem)] flex flex-col md:flex-row items-center md:items-end gap-[clamp(0.75rem,2vh,1.5rem)] pt-[clamp(0.75rem,2vh,1.5rem)] border-t border-white/10">
-                        <div className="flex items-center gap-[clamp(0.5rem,1.5vw,1rem)]">
-                           <div className="w-[clamp(2rem,4vw,4rem)] h-1 bg-gameGold rounded-full"></div>
-                           <div>
-                              <h4 className="text-[clamp(1.125rem,1.75vw,1.375rem)] font-black text-white leading-none mb-1 whitespace-nowrap">Gaurav Babu Sir</h4>
-                              <p className="text-[clamp(0.5rem,0.75vw,0.625rem)] font-black text-slate-500 uppercase tracking-[0.4em] whitespace-nowrap">Founder & Mentor</p>
-                           </div>
-                        </div>
-                        <div className="md:ml-auto opacity-20 group-hover:opacity-40 transition-opacity">
-                           <Mic2 className="text-gameTeal w-[clamp(1.5rem,3vh,2rem)] h-[clamp(1.5rem,3vh,2rem)]" strokeWidth={1} />
-                        </div>
-                     </div>
-                  </div>
-
-                  <div className="absolute -bottom-[clamp(1.5rem,4vh,3rem)] -right-[clamp(1rem,4vw,3rem)] opacity-[0.02] transform rotate-180 pointer-events-none">
-                     <QuoteIcon className="text-gameTeal w-[clamp(6rem,15vh,10rem)] h-[clamp(6rem,15vh,10rem)]" />
-                  </div>
+               {/* Right: two paragraphs */}
+               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.15 }} className="lg:col-span-5 lg:pt-2 space-y-6">
+                  <p className="text-white/70 text-base lg:text-lg font-medium leading-relaxed">
+                     At GAME, we don&rsquo;t just teach; we <span className="text-white font-black">empower, inspire, and guide</span> our students to become the best versions of themselves.
+                  </p>
+                  <p className="text-white/70 text-base lg:text-lg font-medium leading-relaxed">
+                     My mission is simple: to help you <span className="text-white font-black">unlock your dreams</span>, and show you that success isn&rsquo;t a destination, but a journey we walk together.
+                  </p>
                </motion.div>
 
             </div>
