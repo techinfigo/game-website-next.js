@@ -56,7 +56,7 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
     return () => obs.disconnect();
   }, [admit]);
 
-  if (admit) return <AdmitCard content={content} admit={admit} />;
+  if (admit) return <AdmitCard content={content} admit={admit} onBack={() => setAdmit(null)} />;
 
   const scrollToFinder = () => finderRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   const w = content.whoForQuestion;
