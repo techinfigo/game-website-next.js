@@ -271,7 +271,7 @@ const AboutPage: React.FC = () => {
                      <p>Thus, Gaurav's Academy for Mentorship & Education (GAME Academy) was born. GAME Academy wasn’t just created to teach, it was created to inspire, to guide, and to transform the lives of every student who walked through its doors. From humble beginnings, our academy has grown into a beacon of hope and success for thousands of Mechanical and Civil Engineering aspirants across India.</p>
                      <div className="bg-[#faf6ea] p-7 lg:p-8 rounded-2xl mt-2">
                         <p className="text-gameTeal font-black text-[11px] uppercase tracking-[0.25em] mb-3">Our Commitment</p>
-                        <p className="text-slate-600 font-medium text-base leading-relaxed">Our commitment to quality education and individual attention has helped us build a strong reputation in the industry. We have a track record of producing top-ranking students who have gone on to achieve great success in their careers. We are proud to be a part of their success stories.</p>
+                        <p className="text-slate-800 font-semibold text-base lg:text-lg leading-relaxed">Our commitment to quality education and individual attention has helped us build a strong reputation in the industry. We have a track record of producing top-ranking students who have gone on to achieve great success in their careers. We are proud to be a part of their success stories.</p>
                      </div>
                   </div>
                </motion.div>
