@@ -79,10 +79,15 @@ const CourseGrid: React.FC<CourseGridProps> = ({ selectedExam, setSelectedExam, 
   const filteredCourses = courses.filter(c => {
     const matchesCategory = selectedExam === 'All' || courseInCategory(c, selectedExam);
 
-    const searchLower = searchTerm.toLowerCase();
-    const matchesSearch = searchTerm === "" ||
-                          c.title.toLowerCase().includes(searchLower) ||
-                          c.tagline.toLowerCase().includes(searchLower);
+    const searchLower = searchTerm.trim().toLowerCase();
+    // Search every field a student might type, so nothing is missed:
+    // title, tagline, exam, category/categories, branch, eligibility, tag,
+    // language and the feature bullets.
+    const haystack = [
+      c.title, c.tagline, c.exam, c.category, c.branch, c.eligibility,
+      c.tag, c.language, ...(c.categories || []), ...(c.features || []),
+    ].filter(Boolean).join(' ').toLowerCase();
+    const matchesSearch = searchLower === "" || haystack.includes(searchLower);
 
     return matchesCategory && matchesSearch;
   });
@@ -90,8 +95,9 @@ const CourseGrid: React.FC<CourseGridProps> = ({ selectedExam, setSelectedExam, 
   const getCategoryCount = (catId: string) =>
     catId === 'All' ? courses.length : courses.filter(c => courseInCategory(c, catId)).length;
 
-  // Only show tabs that actually have courses (always keep "All").
-  const visibleCategories = categories.filter(cat => cat.id === 'All' || getCategoryCount(cat.id) > 0);
+  // Show every examination tab, even when it has no courses yet, so students
+  // can see the full range of exams GAME covers.
+  const visibleCategories = categories;
 
   return (
     <section id="course-grid" className="pt-4 pb-12 relative min-h-[400px] bg-slate-50">
@@ -157,9 +163,11 @@ const CourseGrid: React.FC<CourseGridProps> = ({ selectedExam, setSelectedExam, 
                             <cat.icon size={16} className={isActive ? 'text-[#f2c537]' : 'text-slate-400 transition-colors group-hover:text-[#075d63]'} />
                             {cat.label}
                             
-                            <span className={`ml-1 text-[10px] px-2 py-0.5 rounded-lg font-black ${isActive ? 'bg-white/20 text-white' : 'bg-white text-slate-500 border border-slate-200 shadow-sm transition-colors group-hover:border-[#075d63]/20'}`}>
-                               {count}
-                            </span>
+                            {count > 0 && (
+                              <span className={`ml-1 text-[10px] px-2 py-0.5 rounded-lg font-black ${isActive ? 'bg-white/20 text-white' : 'bg-white text-slate-500 border border-slate-200 shadow-sm transition-colors group-hover:border-[#075d63]/20'}`}>
+                                 {count}
+                              </span>
+                            )}
                          </button>
                       );
                    })}
@@ -420,9 +428,11 @@ const CourseGrid: React.FC<CourseGridProps> = ({ selectedExam, setSelectedExam, 
                        <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-slate-100">
                           <Filter size={32} className="text-slate-300" />
                        </div>
-                       <h3 className="text-xl font-bold text-slate-900 mb-2">No batches found</h3>
+                       <h3 className="text-xl font-bold text-slate-900 mb-2">{searchTerm.trim() ? 'No batches found' : 'Batches coming soon'}</h3>
                        <p className="text-slate-500 max-w-md mx-auto mb-6 text-sm">
-                          We couldn't find any courses in <strong>{selectedExam}</strong> matching your search.
+                          {searchTerm.trim()
+                            ? <>We couldn&apos;t find any courses in <strong>{selectedExam}</strong> matching your search.</>
+                            : <>New <strong>{selectedExam}</strong> batches are on the way. Explore our other courses meanwhile.</>}
                        </p>
                        <button 
                           onClick={() => {
