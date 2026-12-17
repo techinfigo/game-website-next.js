@@ -182,8 +182,8 @@ function FancySelect({ icon, placeholder, value, options, onChange, open, onTogg
         <span className="truncate">{value || placeholder}</span>
         <ChevronDown size={16} className={`absolute right-3 top-1/2 -translate-y-1/2 transition-transform duration-200 ${open ? 'rotate-180 text-[#075d63]' : 'text-slate-400'}`} />
       </button>
-      <div className={`overflow-hidden transition-all duration-200 ease-out ${open ? 'max-h-64 mt-2 opacity-100' : 'max-h-0 opacity-0'}`}>
-        <div className="bg-white rounded-xl border border-slate-200 shadow-lg shadow-slate-900/5 p-1.5 max-h-64 overflow-y-auto">
+      <div className={`overflow-hidden transition-all duration-200 ease-out ${open ? 'max-h-[400px] mt-2 opacity-100' : 'max-h-0 opacity-0'}`}>
+        <div className="bg-white rounded-xl border border-slate-200 shadow-lg shadow-slate-900/5 p-1.5">
           {options.map((opt) => {
             const active = opt === value;
             return (
