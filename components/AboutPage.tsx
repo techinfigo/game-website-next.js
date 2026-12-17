@@ -469,7 +469,7 @@ const AboutPage: React.FC = () => {
           onMouseEnter={() => { logoPaused.current = true; }}
           onMouseLeave={() => { logoPaused.current = false; }}
         >
-          <div className="flex items-center gap-10 md:gap-16 whitespace-nowrap px-8">
+          <div className="flex items-center gap-5 md:gap-8 whitespace-nowrap px-8">
             {[...Array(2)].map((_, i) => (
               <React.Fragment key={i}>
                 {[
@@ -496,7 +496,7 @@ const AboutPage: React.FC = () => {
                   { name: "NHAI", logo: "/placements/nhai.png" },
                   { name: "Indian Railways", logo: "/placements/railways.png" }
                 ].map((company, idx) => (
-                  <div key={`${company.name}-${idx}`} className="relative w-24 md:w-32 h-20 md:h-24 shrink-0 flex items-center justify-center px-2 transition-all duration-300 hover:-translate-y-1">
+                  <div key={`${company.name}-${idx}`} className="relative w-28 md:w-40 h-24 md:h-28 shrink-0 flex items-center justify-center px-2 transition-all duration-300 hover:-translate-y-1">
                     <Image
                       src={company.logo}
                       alt={company.name}
