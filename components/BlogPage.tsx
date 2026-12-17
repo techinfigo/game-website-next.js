@@ -6,8 +6,8 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Search, Calendar, Clock, ChevronRight, Tag, User, 
-  ArrowRight, Sparkles, Bookmark, Share2, TrendingUp, Hash, 
-  ArrowLeft, Facebook, Twitter, Linkedin, Link as LinkIcon, MessageCircle
+  ArrowRight, Sparkles, TrendingUp, Hash,
+  ArrowLeft, MessageCircle
 } from 'lucide-react';
 import { useBlog } from '@/hooks/useBlog';
 import { blogSlug, type BlogPost } from '@/data/blogData';
@@ -17,6 +17,8 @@ const BlogPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [hoveredPost, setHoveredPost] = useState<number | null>(null);
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const PAGE_SIZE = 9;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const { posts, loading } = useBlog();
 
   useEffect(() => {
@@ -63,6 +65,19 @@ const BlogPage: React.FC = () => {
   const featuredPost = posts.find(p => p.featured);
   const showFeatured = activeCategory === 'All' && !searchQuery;
 
+  // Posts shown in the grid (everything except the one featured banner post),
+  // then limited to the current page so the page loads light even with
+  // hundreds of blogs. "Load More" reveals another page.
+  const gridPosts = filteredPosts.filter(
+    (p) => !(showFeatured && featuredPost && p.id === featuredPost.id)
+  );
+  const visiblePosts = gridPosts.slice(0, visibleCount);
+
+  // Start again from the first page whenever the filter or search changes.
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeCategory, searchQuery]);
+
   // "Read Next": same-topic posts first — same category, then posts sharing a
   // tag, then the most recent others — so there are always 3 relevant reads.
   const relatedPosts = useMemo(() => {
@@ -97,15 +112,6 @@ const BlogPage: React.FC = () => {
                 <span className="hidden sm:inline">Back to Articles</span>
               </button>
               
-              <div className="flex items-center gap-4">
-                 <span className="text-xs font-bold text-slate-400 uppercase tracking-widest hidden sm:block">Share</span>
-                 <div className="flex gap-2">
-                    <button className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-500 hover:bg-[#1877F2] hover:text-white transition-colors"><Facebook size={18} /></button>
-                    <button className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-500 hover:bg-[#1DA1F2] hover:text-white transition-colors"><Twitter size={18} /></button>
-                    <button className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-500 hover:bg-[#0A66C2] hover:text-white transition-colors"><Linkedin size={18} /></button>
-                    <button className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-500 hover:bg-slate-800 hover:text-white transition-colors"><LinkIcon size={18} /></button>
-                 </div>
-              </div>
            </div>
         </div>
 
@@ -363,7 +369,7 @@ const BlogPage: React.FC = () => {
          <div className="max-w-[1280px] mx-auto">
             
             {/* Category Filter */}
-            <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-6 sticky top-20 z-30 py-4 transition-all">
+            <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-4 sticky top-20 z-30 py-3 px-4 md:px-5 bg-white/90 backdrop-blur-md rounded-2xl border border-slate-100 shadow-sm transition-all">
                <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar w-full md:w-auto mask-gradient-right">
                   {categories.map((cat) => (
                      <button
@@ -447,8 +453,7 @@ const BlogPage: React.FC = () => {
             {/* Posts Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                <AnimatePresence mode="popLayout">
-                  {filteredPosts.map((post) => (
-                     (showFeatured && post.featured) ? null : (
+                  {visiblePosts.map((post) => (
                         <motion.div
                            key={post.id}
                            layout
@@ -503,22 +508,23 @@ const BlogPage: React.FC = () => {
                                        <span className="text-[9px] font-bold text-[#075d63] uppercase tracking-wide">{post.authorRole}</span>
                                     </div>
                                  </div>
-                                 
-                                 <div className={`flex gap-2 transition-all duration-300 ${hoveredPost === post.id ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2 lg:opacity-100 lg:translate-x-0'}`}>
-                                    <button className="p-2 hover:bg-slate-100 rounded-full text-slate-400 hover:text-[#075d63] transition-colors">
-                                       <Bookmark size={18} />
-                                    </button>
-                                    <button className="p-2 hover:bg-slate-100 rounded-full text-slate-400 hover:text-[#f2c537] transition-colors">
-                                       <Share2 size={18} />
-                                    </button>
-                                 </div>
                               </div>
                            </div>
                         </motion.div>
-                     )
                   ))}
                </AnimatePresence>
             </div>
+
+            {gridPosts.length > visibleCount && (
+               <div className="flex justify-center mt-12">
+                  <button
+                     onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                     className="px-8 py-4 rounded-full bg-[#075d63] text-white text-sm font-bold shadow-lg shadow-[#075d63]/30 hover:bg-[#064d52] hover:-translate-y-0.5 transition-all"
+                  >
+                     Load More Articles
+                  </button>
+               </div>
+            )}
 
             {filteredPosts.length === 0 && (
                <div className="text-center py-20 bg-white rounded-[2rem] border border-dashed border-slate-200">
