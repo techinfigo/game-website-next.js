@@ -224,7 +224,7 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
 
       {/* Host + offer */}
       <Section kicker="Your mentor">
-        <div className="mt-1 space-y-3">
+        <div className="lg:grid lg:grid-cols-2 lg:gap-4 lg:items-stretch space-y-3 lg:space-y-0 mt-1">
           {/* Mentor card */}
           <div className="bg-white rounded-2xl p-5 border border-slate-100 flex gap-5 items-center">
             {content.host.photo
@@ -233,21 +233,21 @@ export default function WebinarLanding({ content }: { content: WebinarContent })
             <div><h3 className="font-black text-slate-900 text-lg">{content.host.name}</h3><p className="text-xs font-bold text-[#075d63]">{content.host.title}</p><p className="text-sm text-slate-500 mt-1.5 leading-snug">{content.host.bio}</p></div>
           </div>
 
-          {/* Offer — horizontal ticket */}
+          {/* Offer — horizontal ticket (beside the mentor card) */}
           {content.offer && (
             <div className="relative bg-[#f2c537] rounded-2xl overflow-hidden">
-              <div className="flex flex-col sm:flex-row">
-                <div className="flex-1 p-6 lg:p-8">
+              <div className="flex flex-col sm:flex-row h-full">
+                <div className="flex-1 p-5 lg:p-6 flex flex-col justify-center">
                   <p className="text-[10px] font-black uppercase tracking-widest text-[#054a4f]/70">For people who attend live</p>
-                  <p className="font-black text-[#054a4f] mt-2 text-2xl lg:text-3xl leading-tight">{content.offer}</p>
+                  <p className="font-black text-[#054a4f] mt-1.5 text-xl lg:text-2xl leading-tight">{content.offer}</p>
                 </div>
-                <div className="border-t-2 sm:border-t-0 sm:border-l-2 border-dashed border-[#054a4f]/30 p-6 lg:p-8 flex items-center sm:w-64 shrink-0">
-                  <p className="text-sm font-black uppercase tracking-wide text-[#054a4f]/80 leading-snug">{content.offerNote || `Live · ${content.dateLabel} · ${content.timeLabel}`}</p>
+                <div className="border-t-2 sm:border-t-0 sm:border-l-2 border-dashed border-[#054a4f]/30 p-5 lg:p-6 flex items-center sm:w-36 shrink-0">
+                  <p className="text-xs font-black uppercase tracking-wide text-[#054a4f]/80 leading-snug">{content.offerNote || `Live · ${content.dateLabel} · ${content.timeLabel}`}</p>
                 </div>
               </div>
               {/* ticket notches on the perforation (desktop) */}
-              <span className="hidden sm:block absolute -top-2.5 right-64 translate-x-1/2 w-5 h-5 rounded-full bg-[#faf6ea]" />
-              <span className="hidden sm:block absolute -bottom-2.5 right-64 translate-x-1/2 w-5 h-5 rounded-full bg-[#faf6ea]" />
+              <span className="hidden sm:block absolute -top-2.5 right-36 translate-x-1/2 w-5 h-5 rounded-full bg-[#faf6ea]" />
+              <span className="hidden sm:block absolute -bottom-2.5 right-36 translate-x-1/2 w-5 h-5 rounded-full bg-[#faf6ea]" />
             </div>
           )}
         </div>
