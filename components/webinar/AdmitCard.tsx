@@ -27,14 +27,11 @@ export default function AdmitCard({ content, admit, onBack }: { content: Webinar
       {/* Top bar */}
       <div className="bg-[#054a4f]">
         <div className="max-w-5xl mx-auto px-5 lg:px-8 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            {onBack && (
-              <button onClick={onBack} className="inline-flex items-center gap-1.5 text-white/80 hover:text-white text-sm font-bold bg-white/10 hover:bg-white/20 rounded-lg px-3 py-1.5 transition-all">
-                <ArrowLeft size={16} /> Back
-              </button>
-            )}
-            <Logo />
-          </div>
+          {onBack ? (
+            <button onClick={onBack} className="inline-flex items-center gap-1.5 text-white/80 hover:text-white text-sm font-bold bg-white/10 hover:bg-white/20 rounded-lg px-3 py-1.5 transition-all">
+              <ArrowLeft size={16} /> Back
+            </button>
+          ) : <span />}
           <span className="text-[10px] font-black uppercase tracking-widest text-[#f2c537] border border-[#f2c537]/40 rounded-full px-3 py-1">Free · Live</span>
         </div>
       </div>
