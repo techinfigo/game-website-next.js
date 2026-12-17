@@ -52,13 +52,14 @@ const CourseGrid: React.FC<CourseGridProps> = ({ selectedExam, setSelectedExam, 
     }
   };
   
-  // Helper to calculate discount percentage
-  const calculateDiscount = (price: string, originalPrice: string) => {
-    const p = parseInt(price.replace(/[^\d]/g, ''));
-    const op = parseInt(originalPrice.replace(/[^\d]/g, ''));
+  // Discount shown on a course: use the label the admin typed in the panel.
+  // Only if that's blank do we fall back to calculating it from the prices.
+  const displayDiscount = (course: { discount?: string; price: string; originalPrice: string }) => {
+    if (course.discount && course.discount.trim()) return course.discount.trim();
+    const p = parseInt((course.price || '').replace(/[^\d]/g, ''));
+    const op = parseInt((course.originalPrice || '').replace(/[^\d]/g, ''));
     if (isNaN(p) || isNaN(op) || op <= 0) return "SAVE";
-    const disc = Math.round(((op - p) / op) * 100);
-    return `${disc}% OFF`;
+    return `${Math.round(((op - p) / op) * 100)}% OFF`;
   };
   
   // Updated Category Order: SSC JE moved next to GATE / ESE
@@ -299,7 +300,7 @@ const CourseGrid: React.FC<CourseGridProps> = ({ selectedExam, setSelectedExam, 
                                               <div className="flex items-center gap-1 bg-gameGold px-2.5 py-1.5 rounded-lg shadow-[0_4px_12px_rgba(242,197,55,0.25)] shrink-0">
                                                   <Sparkles size={8} className="text-black" />
                                                   <span className="text-[9px] font-[1000] text-black uppercase tracking-wide">
-                                                      {calculateDiscount(course.price, course.originalPrice)}
+                                                      {displayDiscount(course)}
                                                   </span>
                                               </div>
                                           </div>
