@@ -89,7 +89,18 @@ export default function AdmitCard({ content, admit }: { content: WebinarContent;
         {/* Joining link */}
         <div className="bg-[#054a4f] rounded-2xl p-5">
           <p className="text-[10px] font-black uppercase tracking-widest text-[#f2c537] mb-2">Your joining link</p>
-          <div className="border-2 border-dashed border-[#f2c537]/50 rounded-xl py-3 text-center text-white font-bold">GAME Live App / YouTube Live</div>
+          {content.joinUrl ? (
+            <a
+              href={content.joinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block border-2 border-[#f2c537] bg-[#f2c537]/15 rounded-xl py-3 px-3 text-center text-white font-black hover:bg-[#f2c537] hover:text-[#054a4f] transition-all"
+            >
+              {content.platform} ↗
+            </a>
+          ) : (
+            <div className="border-2 border-dashed border-[#f2c537]/50 rounded-xl py-3 text-center text-white font-bold">{content.platform}</div>
+          )}
           <p className="text-sm text-white/60 mt-3">Tap the link at the session time. We send the same link on WhatsApp.</p>
           <a href={gcalLink(content)} target="_blank" rel="noopener noreferrer" className="mt-4 w-full bg-[#f2c537] text-[#054a4f] font-black py-3 rounded-xl flex items-center justify-center gap-2 hover:brightness-105 transition-all"><CalendarPlus size={17} /> Add to my calendar</a>
         </div>

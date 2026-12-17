@@ -25,6 +25,7 @@ export interface WebinarContent {
   timeLabel: string;       // "7:00 PM IST"
   reportByLabel: string;   // "6:50 PM IST"
   platform: string;        // "GAME Live App / YouTube Live"
+  joinUrl?: string;        // optional live join link — makes the admit-card button clickable
   // Who it's for — bullets, OR an exam-style question card (decision sessions)
   whoForHeading: string;
   whoForBullets?: string[];

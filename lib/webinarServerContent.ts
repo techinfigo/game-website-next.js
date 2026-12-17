@@ -26,6 +26,7 @@ const OPTIONAL_KEYS = new Set<keyof WebinarContent>([
   'results',
   'reviews',
   'upcoming',
+  'joinUrl',
   'faqCustom',
   'whoForQuestion',
   'whoForBullets',
