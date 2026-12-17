@@ -41,6 +41,7 @@ export interface WebinarContent {
   // Host + optional offer
   host: { name: string; title: string; bio: string; photo?: string };
   offer?: string;
+  offerNote?: string;      // small editable line on the offer ticket stub
   // Optional proof (empty = hidden)
   results?: ResultItem[];
   reviews?: ReviewItem[];

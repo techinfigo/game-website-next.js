@@ -23,6 +23,7 @@ export const WEBINAR_DOC_PREFIX = 'webinar__';
 const OPTIONAL_KEYS = new Set<keyof WebinarContent>([
   'video',
   'offer',
+  'offerNote',
   'results',
   'reviews',
   'upcoming',
