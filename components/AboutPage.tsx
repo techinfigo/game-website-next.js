@@ -184,7 +184,7 @@ const AboutPage: React.FC = () => {
     },
     {
       id: "07",
-      title: "India&apos;s Leading e-Learning Provider",
+      title: "India's Leading e-Learning Provider",
       desc: "A premier platform with proven success rates for GATE, ESE, PSUs, SSC JE & All-State AE Exams.",
       icon: ShieldCheck,
       color: "bg-[#0da6b1]",
