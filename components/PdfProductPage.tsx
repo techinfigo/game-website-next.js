@@ -385,12 +385,27 @@ export default function PdfProductPage({ id }: { id: string }) {
           </div>
 
           {/* Mentor */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-            <img src="/gaurav-sir.webp" alt="Gaurav Babu Sir" referrerPolicy="no-referrer" className="w-16 h-16 rounded-2xl object-cover object-top border border-slate-100 mb-3" />
-            <div className="text-[11px] font-black uppercase tracking-widest text-[#075d63] mb-1">Meet your mentor</div>
-            <h3 className="font-black text-slate-900">Gaurav Babu Sir</h3>
-            <p className="text-sm text-slate-500 mt-1">Founder, GAME Academy — engineering exam preparation with a focus on clear concepts and structured learning.</p>
-            <Link href="/about" className="text-sm font-black text-[#075d63] hover:underline inline-flex items-center gap-1 mt-2">Meet Gaurav Sir <ArrowRight size={13} /></Link>
+          <div className="relative bg-gradient-to-br from-[#054a4f] to-[#043a3e] rounded-3xl p-6 text-white overflow-hidden shadow-xl shadow-[#054a4f]/40">
+            <div className="absolute -top-16 -right-16 w-44 h-44 bg-[#f2c537]/15 rounded-full blur-2xl pointer-events-none" />
+            <div className="relative z-10 flex items-center gap-4">
+              {/* Portrait frame matches the photo's 3:4 ratio, so the full image shows — never cropped */}
+              <img src="/gaurav-sir.webp" alt="Gaurav Babu Sir" referrerPolicy="no-referrer" className="w-24 h-32 rounded-2xl object-cover object-top border-2 border-[#f2c537] shadow-lg shrink-0" />
+              <div>
+                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#f2c537] mb-1">Meet your mentor</div>
+                <h3 className="text-xl font-black leading-tight">Gaurav Babu Sir</h3>
+                <div className="text-xs text-[#bfe0e0] mt-0.5">Founder, GAME Academy</div>
+              </div>
+            </div>
+            <p className="relative z-10 text-sm text-[#d7e9e9] leading-relaxed my-4">Engineering exam preparation with a focus on clear concepts and structured learning.</p>
+            <div className="relative z-10 grid grid-cols-3 gap-2 mb-5">
+              {[['14+', 'Years'], ['5000+', 'Selections'], ['50+', 'Top Ranks']].map(([v, l]) => (
+                <div key={l} className="bg-white/[0.07] border border-white/10 rounded-2xl py-2.5 text-center">
+                  <div className="text-[#f2c537] text-lg font-black leading-none">{v}</div>
+                  <div className="text-[8.5px] tracking-widest uppercase text-[#a9cccc] mt-1">{l}</div>
+                </div>
+              ))}
+            </div>
+            <Link href="/about" className="relative z-10 inline-flex items-center gap-2 bg-[#f2c537] text-[#054a4f] font-black text-sm px-5 py-3 rounded-full hover:brightness-105 transition-all">Meet Gaurav Sir <ArrowRight size={14} /></Link>
           </div>
         </div>
       </div>
