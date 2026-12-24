@@ -39,28 +39,28 @@ const GateExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content 
       title: "GATE 2026 Registration Open",
       buttonText: "Register Now",
       imageUrl: "/gate/hero-registration.webp",
-      bgColor: "bg-[#004d50]"
+      bgColor: "bg-[#075d63]"
     },
     {
       badge: "MOCK TEST",
       title: "Free GATE Mock Test",
       buttonText: "Start Test",
       imageUrl: "/gate/hero-mocktest.webp",
-      bgColor: "bg-[#002b2e]"
+      bgColor: "bg-[#06403f]"
     },
     {
       badge: "PSU JOBS",
       title: "Top PSU Recruitment Through GATE",
       buttonText: "Explore Jobs",
       imageUrl: "/gate/hero-psujobs.webp",
-      bgColor: "bg-[#004d50]"
+      bgColor: "bg-[#075d63]"
     },
     {
       badge: "IIT M.TECH",
       title: "IIT Admission Through GATE",
       buttonText: "Check Cutoffs",
       imageUrl: "/gate/hero-iitmtech.webp",
-      bgColor: "bg-[#002b2e]"
+      bgColor: "bg-[#06403f]"
     }
   ];
 
@@ -1008,7 +1008,7 @@ const GateExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content 
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-gameTeal selection:text-white -mt-20">
       
       {/* 1. Hero Section - Design Match to PsuExamPage */}
-      <section className="relative pt-44 md:pt-48 pb-12 overflow-hidden bg-[#001517] text-white">
+      <section className="relative pt-44 md:pt-48 pb-12 overflow-hidden bg-[#0f2a2b] text-white">
          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gameTeal/10 rounded-full blur-[120px] pointer-events-none"></div>
          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gameGold/5 rounded-full blur-[120px] pointer-events-none"></div>
          
@@ -1039,7 +1039,7 @@ const GateExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content 
                   <div className="flex flex-wrap gap-4 mb-6 justify-start">
                      <button 
                         onClick={() => scrollToSection('gate-courses')}
-                        className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#007a7e] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 flex items-center gap-2 group text-sm"
+                        className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#054a4f] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 flex items-center gap-2 group text-sm"
                      >
                         Start Preparation
                         <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -1172,7 +1172,7 @@ const GateExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content 
       </section>
 
       {/* FULL WIDTH STICKY SUB-NAVIGATION - CUSTOM PREMIUM SCROLLER */}
-      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#001D1F]/95 backdrop-blur-md shadow-lg border-b border-white/5">
+      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#001c1e]/95 backdrop-blur-md shadow-lg border-b border-white/5">
          <div className="max-w-[1400px] mx-auto px-4 md:px-8">
             <div className="flex items-center justify-between h-16">
                {/* Links Scroller */}
@@ -2437,7 +2437,7 @@ const GateExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content 
                      <div className="absolute -inset-3 bg-gameGold/25 rounded-full blur-3xl animate-pulse pointer-events-none"></div>
                      <button 
                         onClick={() => scrollToSection('gate-courses')}
-                        className="relative group bg-gradient-to-br from-[#f7d75f] via-gameGold to-gameGoldDark text-gameTealDark pl-10 pr-8 py-5 md:pl-12 md:pr-10 md:py-6 rounded-full whitespace-nowrap ring-1 ring-white/40 shadow-2xl shadow-gameGold/30 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-gameGold/50 hover:ring-white/60 active:translate-y-0 active:scale-100 transition-all duration-300 flex items-center gap-5"
+                        className="relative group bg-gradient-to-br from-[#f2c537] via-gameGold to-gameGoldDark text-gameTealDark pl-10 pr-8 py-5 md:pl-12 md:pr-10 md:py-6 rounded-full whitespace-nowrap ring-1 ring-white/40 shadow-2xl shadow-gameGold/30 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-gameGold/50 hover:ring-white/60 active:translate-y-0 active:scale-100 transition-all duration-300 flex items-center gap-5"
                      >
                         {/* Two-part label: muted kicker over the bold main line, so the CTA reads
                             as a hierarchy rather than one long tracked-out string. */}
