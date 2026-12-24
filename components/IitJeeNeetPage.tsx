@@ -158,9 +158,9 @@ export default function IitJeeNeetPage() {
   }, []);
 
   return (
-    <div className="bg-[#eef2ef] text-[#0f2a2b] font-sans">
+    <div className="bg-[#eef2ef] text-[#054a4f] font-sans">
       {/* ===== Hero ===== */}
-      <section className="relative -mt-20 pt-44 md:pt-48 pb-24 overflow-hidden bg-gradient-to-br from-[#06403f] via-[#075d63] to-[#06403f] text-white">
+      <section className="relative -mt-20 pt-44 md:pt-48 pb-24 overflow-hidden bg-gradient-to-br from-[#054a4f] via-[#075d63] to-[#054a4f] text-white">
         <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-[#f2c537]/10 rounded-full blur-[130px] pointer-events-none" />
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 lg:px-12 relative z-10">
           <nav className="text-[11px] text-teal-200/80 mb-6 flex items-center gap-1.5">
@@ -179,12 +179,12 @@ export default function IitJeeNeetPage() {
                 Dates, eligibility, exam pattern and counselling for JEE Main, JEE Advanced and NEET UG. Every entry is marked as announced, reported or awaited, and we update it as official notices come out.
               </p>
               <div className="flex flex-wrap items-center gap-3">
-                <a href="#updates" className="inline-flex items-center gap-2 bg-white text-[#0f2a2b] font-black px-6 py-3.5 rounded-full hover:bg-slate-100 transition-all">Check Latest Updates <ArrowDown size={16} /></a>
+                <a href="#updates" className="inline-flex items-center gap-2 bg-white text-[#054a4f] font-black px-6 py-3.5 rounded-full hover:bg-slate-100 transition-all">Check Latest Updates <ArrowDown size={16} /></a>
                 <a href="#compare" className="inline-flex items-center gap-2 border border-white/25 text-white font-bold px-6 py-3.5 rounded-full hover:bg-white/10 transition-all">Compare the Exams</a>
               </div>
               {updates[0] && (
                 <div className="mt-6 bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3 max-w-md">
-                  <span className="w-6 h-6 rounded-md bg-[#f2c537] text-[#0f2a2b] flex items-center justify-center shrink-0"><AlertTriangle size={14} /></span>
+                  <span className="w-6 h-6 rounded-md bg-[#f2c537] text-[#054a4f] flex items-center justify-center shrink-0"><AlertTriangle size={14} /></span>
                   <div>
                     <div className="text-[10px] font-black uppercase tracking-widest text-[#f2c537]">Latest update · {lastChecked}</div>
                     <p className="text-sm text-slate-200 line-clamp-2">{updates[0].exam} — {updates[0].update}</p>
@@ -195,7 +195,7 @@ export default function IitJeeNeetPage() {
 
             {/* Hero banner slider — admin-editable images */}
             <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.1 }}
-              className="relative rounded-2xl overflow-hidden h-[300px] border border-white/10 bg-[#0f2a2b]">
+              className="relative rounded-2xl overflow-hidden h-[300px] border border-white/10 bg-[#054a4f]">
               {slides.map((s, i) => (
                 <div
                   key={i}
@@ -205,7 +205,7 @@ export default function IitJeeNeetPage() {
                   className={`absolute inset-0 transition-opacity duration-700 ${i === slide ? 'opacity-100' : 'opacity-0 pointer-events-none'} ${s.link ? 'cursor-pointer' : ''}`}>
                   {/* Gradient base is always present underneath, so the hero shows
                       instantly and never flashes blank while a banner loads. */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#075d63] via-[#06403f] to-[#0f2a2b] flex items-center justify-center p-8 text-center">
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#075d63] via-[#054a4f] to-[#054a4f] flex items-center justify-center p-8 text-center">
                     {!s.imageUrl && <span className="text-white/85 font-black text-2xl leading-tight">{s.title}</span>}
                   </div>
                   {s.imageUrl && (
@@ -259,7 +259,7 @@ export default function IitJeeNeetPage() {
             </div>
           </div>
           {deadline && deadline.trim() && (
-            <div className="mt-3 bg-[#fff8e1] border border-[#f2c537]/40 rounded-xl px-4 py-3 text-sm font-bold text-[#7a5b00]">⏳ {deadline}</div>
+            <div className="mt-3 bg-[#fff8e1] border border-[#f2c537]/40 rounded-xl px-4 py-3 text-sm font-bold text-[#054a4f]">⏳ {deadline}</div>
           )}
           <p className="text-[11px] text-slate-400 mt-3">Last checked {lastChecked} · Dates come from NTA and news reports and can change. Always confirm on the official site.</p>
         </div>
@@ -274,7 +274,7 @@ export default function IitJeeNeetPage() {
           <div className="grid md:grid-cols-3 gap-4">
             {COMPARE.map((c) => (
               <div key={c.title} className="bg-white rounded-2xl border border-slate-200 p-5">
-                <span className={`inline-block text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full mb-2 ${c.tag === 'Medical' ? 'bg-[#f2c537]/20 text-[#7a5b00]' : 'bg-[#075d63]/10 text-[#075d63]'}`}>{c.tag}</span>
+                <span className={`inline-block text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full mb-2 ${c.tag === 'Medical' ? 'bg-[#f2c537]/20 text-[#054a4f]' : 'bg-[#075d63]/10 text-[#075d63]'}`}>{c.tag}</span>
                 <h3 className="text-lg font-black mb-3">{c.title}</h3>
                 <ul className="space-y-1.5 text-sm">
                   {c.rows.map(([k, v]) => <li key={k}><span className="font-bold text-slate-700">{k}:</span> <span className="text-slate-500">{v}</span></li>)}
@@ -346,9 +346,9 @@ export default function IitJeeNeetPage() {
               <div className="bg-white rounded-2xl border border-slate-200 p-5 mb-5">
                 <div className="font-black mb-3">Question split (recent pattern): 180 questions · 720 marks · 3 hours</div>
                 <div className="flex rounded-lg overflow-hidden text-white text-xs font-bold text-center">
-                  <div className="py-2" style={{ width: '25%', background: '#1e40af' }}>Physics 45</div>
-                  <div className="py-2" style={{ width: '25%', background: '#047857' }}>Chemistry 45</div>
-                  <div className="py-2" style={{ width: '50%', background: '#d9a404' }}>Biology 90 (Botany 45 + Zoology 45)</div>
+                  <div className="py-2" style={{ width: '25%', background: '#075d63' }}>Physics 45</div>
+                  <div className="py-2" style={{ width: '25%', background: '#075d63' }}>Chemistry 45</div>
+                  <div className="py-2" style={{ width: '50%', background: '#f2c537' }}>Biology 90 (Botany 45 + Zoology 45)</div>
                 </div>
                 <p className="text-xs text-slate-400 mt-2">+4 for correct, −1 for wrong, 0 if unattempted.</p>
               </div>
@@ -420,12 +420,12 @@ export default function IitJeeNeetPage() {
 
       {/* ===== WhatsApp alert ===== */}
       <section className="px-5 md:px-10 lg:px-12 pb-14">
-        <div className="max-w-[1280px] mx-auto rounded-3xl bg-gradient-to-br from-[#06403f] to-[#0f2a2b] text-white p-7 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="max-w-[1280px] mx-auto rounded-3xl bg-gradient-to-br from-[#054a4f] to-[#054a4f] text-white p-7 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div>
             <h2 className="text-xl md:text-2xl font-black mb-1">Get exam alerts first</h2>
             <p className="text-slate-300 text-sm">Join the GAME Academy WhatsApp channel for JEE and NEET date updates.</p>
           </div>
-          <a href={WHATSAPP_CHANNEL} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-2 bg-[#f2c537] text-[#0f2a2b] font-black px-6 py-3.5 rounded-xl hover:brightness-105 transition-all">
+          <a href={WHATSAPP_CHANNEL} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-2 bg-[#f2c537] text-[#054a4f] font-black px-6 py-3.5 rounded-xl hover:brightness-105 transition-all">
             <MessageCircle size={17} /> Join WhatsApp Channel
           </a>
         </div>
