@@ -15,7 +15,7 @@ export const PsuExamPage: React.FC = () => {
         title: "Secure a Job in Top PSUs & Research Orgs",
         subtitle: "Public Sector & R&D",
         description: "Join the elite workforce of India. Prepare for Maharatna, Navratna, Miniratna PSUs and premier research institutes like ISRO, DRDO & BARC.",
-        bgGradient: "bg-gradient-to-br from-[#0f172a] to-[#1e293b]",
+        bgGradient: "bg-gradient-to-br from-[#0f2a2b] to-[#06403f]",
         icon: Briefcase,
         iconColor: "text-emerald-400"
       }}
@@ -93,7 +93,7 @@ export const StateAeJeExamPage: React.FC = () => {
   return (
     <>
       {/* Rich hero - structure and classes mirror the GATE/ESE/SSC/RRB exam pages */}
-      <section className="relative -mt-20 pt-44 md:pt-48 pb-12 overflow-hidden bg-[#001517] text-white">
+      <section className="relative -mt-20 pt-44 md:pt-48 pb-12 overflow-hidden bg-[#0f2a2b] text-white">
          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gameTeal/10 rounded-full blur-[120px] pointer-events-none"></div>
          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gameGold/5 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -124,7 +124,7 @@ export const StateAeJeExamPage: React.FC = () => {
                   <div className="flex flex-wrap gap-4 mb-6 justify-start">
                      <Link
                         href="/courses"
-                        className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#007a7e] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 flex items-center gap-2 group text-sm"
+                        className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#054a4f] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 flex items-center gap-2 group text-sm"
                      >
                         Start Preparation
                         <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -263,7 +263,7 @@ export const StateAeJeExamPage: React.FC = () => {
         title: "Serve Your State as an Engineer",
         subtitle: "State AE / JE Services",
         description: "State Public Service Commissions (PSCs) regularly recruit Assistant Engineers (AE) and Junior Engineers (JE). Secure a gazetted or non-gazetted post in your home state.",
-        bgGradient: "bg-gradient-to-br from-[#075d63] to-[#0a4a4f]",
+        bgGradient: "bg-gradient-to-br from-[#075d63] to-[#054a4f]",
         icon: MapPin,
         iconColor: "text-teal-300"
       }}
@@ -304,7 +304,7 @@ export const IitNeetExamPage: React.FC = () => {
         title: "Foundation for Engineering & Medical",
         subtitle: "IIT-JEE & NEET",
         description: "Start your journey to India's premier institutes like IITs and AIIMS. Comprehensive foundation courses for 11th and 12th grade students.",
-        bgGradient: "bg-gradient-to-br from-[#4c1d95] to-[#5b21b6]",
+        bgGradient: "bg-gradient-to-br from-[#06403f] to-[#075d63]",
         icon: Atom,
         iconColor: "text-purple-400"
       }}
@@ -384,7 +384,7 @@ export const SchoolExamPage: React.FC = () => {
         title: "Strong Foundation for Future Leaders",
         subtitle: "Class 9th - 12th",
         description: "Building strong fundamentals for school exams and setting the stage for future competitive success in Engineering and Medicine.",
-        bgGradient: "bg-gradient-to-br from-[#be123c] to-[#9f1239]",
+        bgGradient: "bg-gradient-to-br from-[#075d63] to-[#06403f]",
         icon: Backpack,
         iconColor: "text-rose-400"
       }}

@@ -505,7 +505,7 @@ const EseExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
     <div className="min-h-screen bg-white font-sans text-black selection:bg-gameTeal selection:text-white -mt-20">
       
       {/* 1. Hero Section - Design matched to GateExamPage. Carousel images are placeholders; the owner will replace them. */}
-      <section className="relative pt-44 md:pt-48 pb-16 overflow-hidden bg-[#001517] text-white">
+      <section className="relative pt-44 md:pt-48 pb-16 overflow-hidden bg-[#0f2a2b] text-white">
          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gameTeal/10 rounded-full blur-[120px] pointer-events-none"></div>
          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gameGold/5 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -534,7 +534,7 @@ const EseExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                   </p>
 
                   <div className="flex flex-wrap gap-4 mb-8 justify-start">
-                     <button onClick={() => scrollToSection('ese-courses')} className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#007a7e] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 flex items-center gap-2 group text-sm">
+                     <button onClick={() => scrollToSection('ese-courses')} className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#054a4f] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 flex items-center gap-2 group text-sm">
                         Start Preparation
                         <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                      </button>
@@ -646,7 +646,7 @@ const EseExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
       </section>
 
       {/* FULL WIDTH STICKY SUB-NAVIGATION - matches GateExamPage's premium scroller style */}
-      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#001D1F]/95 backdrop-blur-md shadow-lg border-b border-white/5">
+      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#001c1e]/95 backdrop-blur-md shadow-lg border-b border-white/5">
          <div className="max-w-[1400px] mx-auto px-4 md:px-8">
             <div className="flex items-center justify-between h-16">
                {/* Links Scroller */}
@@ -812,7 +812,7 @@ const EseExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                initial={{ opacity: 0, y: 20 }}
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
-               className="bg-[#0f1115] text-white p-8 md:p-12 rounded-[3rem] shadow-2xl relative overflow-hidden"
+               className="bg-[#0f2a2b] text-white p-8 md:p-12 rounded-[3rem] shadow-2xl relative overflow-hidden"
             >
                <div className="absolute top-0 right-0 w-64 h-64 bg-gameTeal/10 rounded-full blur-3xl"></div>
                <div className="relative z-10 text-center md:text-left">
@@ -1138,7 +1138,7 @@ const EseExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                   <p className="text-black/60 text-sm md:text-base font-bold leading-relaxed mb-8">
                      "This data can serve as a useful reference for candidates preparing for the exam. However, it is essential to keep updated with the official announcements as cut-offs are ultimately determined based on the exam year's performance and vacancies."
                   </p>
-                  <a href="https://upsc.gov.in/" target="_blank" rel="noopener noreferrer" className="block text-center w-full bg-[#0f1115] text-white py-4 rounded-xl font-black uppercase tracking-widest text-xs hover:bg-gameTeal transition-all shadow-xl">
+                  <a href="https://upsc.gov.in/" target="_blank" rel="noopener noreferrer" className="block text-center w-full bg-[#0f2a2b] text-white py-4 rounded-xl font-black uppercase tracking-widest text-xs hover:bg-gameTeal transition-all shadow-xl">
                      Get Official Notifications
                   </a>
                </motion.div>
@@ -1421,7 +1421,7 @@ const EseExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  className="lg:col-span-4 bg-[#0f1115] text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden flex flex-col h-full"
+                  className="lg:col-span-4 bg-[#0f2a2b] text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden flex flex-col h-full"
                >
                   <div className="absolute top-0 right-0 w-32 h-32 bg-gameTeal/20 rounded-full blur-3xl"></div>
                   <div className="relative z-10 mb-8">
