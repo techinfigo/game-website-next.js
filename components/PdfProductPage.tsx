@@ -167,11 +167,14 @@ export default function PdfProductPage({ id }: { id: string }) {
       <button
         onClick={goDownloads}
         disabled={redirecting === 'downloads'}
-        className="mt-2.5 w-full flex items-center justify-center gap-2 bg-slate-50 text-slate-600 font-bold py-3 rounded-xl border border-slate-200 hover:border-[#075d63]/40 hover:bg-[#075d63]/5 text-[13px] transition-all disabled:opacity-70"
+        className="mt-2.5 w-full flex flex-col items-center justify-center leading-tight bg-slate-50 py-2.5 rounded-xl border border-slate-200 hover:border-[#075d63]/40 hover:bg-[#075d63]/5 transition-all disabled:opacity-70"
       >
         {redirecting === 'downloads'
-          ? <><Loader2 size={15} className="animate-spin" /> Opening…</>
-          : <><FolderDown size={15} className="shrink-0 text-[#075d63]" /> <span>Already purchased? <span className="font-black text-[#075d63]">Open My Downloads</span></span></>}
+          ? <span className="flex items-center gap-2 text-[13px] font-bold text-slate-600 py-1"><Loader2 size={15} className="animate-spin" /> Opening…</span>
+          : <>
+              <span className="text-[11px] font-semibold text-slate-500">Already purchased?</span>
+              <span className="flex items-center gap-1.5 text-sm font-black text-[#075d63] mt-0.5"><FolderDown size={15} /> Open My Downloads</span>
+            </>}
       </button>
 
       <div className="mt-5 space-y-2.5">
@@ -210,11 +213,10 @@ export default function PdfProductPage({ id }: { id: string }) {
       </div>
 
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 -mt-6">
-        <div className="grid lg:grid-cols-[1fr_340px] gap-6 items-start">
-          {/* ===== Preview viewer ===== */}
-          <div className="space-y-6">
-            {/* Image gallery (admin-added resource images) */}
-            {gallery.length > 1 && (
+        <div className={gallery.length > 1 ? 'grid lg:grid-cols-[1fr_340px] gap-6 items-start' : 'max-w-xl mx-auto'}>
+          {/* ===== Resource images (only when the admin added extra images) ===== */}
+          {gallery.length > 1 && (
+            <div className="space-y-6">
               <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div className="px-4 py-3 border-b border-slate-100 bg-slate-50">
                   <span className="text-xs font-black text-slate-600 flex items-center gap-2"><Eye size={14} className="text-[#075d63]" /> Resource images</span>
@@ -237,66 +239,11 @@ export default function PdfProductPage({ id }: { id: string }) {
                   </div>
                 </div>
               </div>
-            )}
-
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50">
-                <span className="text-xs font-black text-slate-600 flex items-center gap-2"><FileText size={14} className="text-[#075d63]" /> PDF Preview · Free sample page 1</span>
-                <span className="text-[11px] text-slate-400">Paid PDF</span>
-              </div>
-
-              {/* Free sample page */}
-              <div className="bg-slate-100 p-4 md:p-6">
-                {pdf.sampleUrl ? (
-                  <div className="relative w-full rounded-lg overflow-hidden border border-slate-200 bg-white" style={{ aspectRatio: '1 / 1.3' }}>
-                    <iframe
-                      src={`${pdf.sampleUrl}#toolbar=0&navpanes=0&view=FitH`}
-                      title="Free sample page"
-                      className="absolute inset-0 w-full h-full"
-                    />
-                  </div>
-                ) : pdf.thumbnailUrl ? (
-                  <div className="relative w-full rounded-lg overflow-hidden border border-slate-200 bg-white">
-                    <img src={pdf.thumbnailUrl} alt={pdf.title} referrerPolicy="no-referrer" className="w-full object-contain max-h-[520px] mx-auto" />
-                    <div className="absolute top-2 left-2 bg-white/90 text-[10px] font-black text-slate-500 px-2 py-0.5 rounded">SAMPLE PAGE</div>
-                  </div>
-                ) : (
-                  <div className="h-64 flex flex-col items-center justify-center text-slate-400 bg-white rounded-lg border border-dashed border-slate-200">
-                    <FileText size={32} className="mb-2" />
-                    <p className="text-sm font-medium">Sample page coming soon</p>
-                  </div>
-                )}
-                <p className="text-[11px] text-slate-500 mt-2 font-medium">You are viewing 1 free sample page. Pinch / zoom is available on the sample.</p>
-              </div>
-
-              {/* Locked continuation (blurred dummy placeholder — never the real file) */}
-              <div className="relative border-t border-slate-100">
-                <div className="p-6 md:p-10 select-none" aria-hidden="true" style={{ filter: 'blur(6px)' }}>
-                  {Array.from({ length: 7 }).map((_, i) => (
-                    <div key={i} className="h-3.5 bg-slate-200 rounded mb-3" style={{ width: `${70 + ((i * 7) % 28)}%` }} />
-                  ))}
-                  <div className="h-24 bg-slate-200/70 rounded-xl my-5" />
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <div key={i} className="h-3.5 bg-slate-200 rounded mb-3" style={{ width: `${62 + ((i * 11) % 32)}%` }} />
-                  ))}
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/80 to-white flex flex-col items-center justify-center text-center px-6">
-                  <div className="w-14 h-14 rounded-full bg-[#075d63]/10 text-[#075d63] flex items-center justify-center mb-4"><Lock size={24} /></div>
-                  <h3 className="text-lg md:text-xl font-black text-slate-900">Ready for the complete resource?</h3>
-                  <p className="text-slate-500 text-sm mt-1 max-w-sm">You have seen the sample. Unlock the full PDF to continue.</p>
-                  <button onClick={goBuy} disabled={redirecting === 'buy'} className="mt-5 inline-flex items-center gap-2 bg-[#075d63] text-white font-black px-6 py-3 rounded-xl hover:bg-[#f2c537] hover:text-black transition-all disabled:opacity-70">
-                    {redirecting === 'buy'
-                      ? <><Loader2 size={16} className="animate-spin" /> Taking you to checkout…</>
-                      : <><Lock size={16} /> Unlock Full PDF{pdf.price > 0 ? ` – ${priceLabel(pdf.price)}` : ''}</>}
-                  </button>
-                  <p className="text-[11px] text-slate-400 mt-3">Paid pages remain locked until payment is confirmed.</p>
-                </div>
-              </div>
             </div>
-          </div>
+          )}
 
-          {/* ===== Sticky purchase panel (desktop) ===== */}
-          <div className="lg:sticky lg:top-24 space-y-4">
+          {/* ===== Purchase panel ===== */}
+          <div className={gallery.length > 1 ? 'lg:sticky lg:top-24 space-y-4' : 'space-y-4'}>
             {PurchasePanel}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
               <div className="flex items-center gap-2 text-sm font-black text-slate-900 mb-1"><ShieldCheck size={16} className="text-[#075d63]" /> Have a question before buying?</div>
