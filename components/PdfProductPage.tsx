@@ -167,11 +167,11 @@ export default function PdfProductPage({ id }: { id: string }) {
       <button
         onClick={goDownloads}
         disabled={redirecting === 'downloads'}
-        className="mt-2 w-full inline-flex items-center justify-center gap-2 text-[#075d63] font-bold py-2.5 rounded-xl border border-[#075d63]/30 hover:bg-[#075d63]/5 text-sm transition-all disabled:opacity-70"
+        className="mt-2.5 w-full flex items-center justify-center gap-2 bg-slate-50 text-slate-600 font-bold py-3 rounded-xl border border-slate-200 hover:border-[#075d63]/40 hover:bg-[#075d63]/5 text-[13px] transition-all disabled:opacity-70"
       >
         {redirecting === 'downloads'
           ? <><Loader2 size={15} className="animate-spin" /> Opening…</>
-          : <><FolderDown size={15} /> Already purchased? Open My Downloads</>}
+          : <><FolderDown size={15} className="shrink-0 text-[#075d63]" /> <span>Already purchased? <span className="font-black text-[#075d63]">Open My Downloads</span></span></>}
       </button>
 
       <div className="mt-5 space-y-2.5">
