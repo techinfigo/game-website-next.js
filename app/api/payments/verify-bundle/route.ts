@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import { getAdminAuth, getAdminDb } from '@/lib/firebase-admin';
 import { getCorsHeaders } from '@/lib/cors';
 import { getRazorpayCreds } from '@/lib/razorpay';
+import { sendPdfReceiptToStudent, sendPdfSaleToTeam } from '@/lib/mailer';
 
 export async function OPTIONS(req: NextRequest) {
   return new NextResponse(null, { status: 204, headers: getCorsHeaders(req.headers.get('origin')) });
@@ -108,6 +109,30 @@ async function handlePOST(req: NextRequest) {
     });
   }
   await batch.commit();
+
+  // Student receipt + team "new sale" alert for the whole bundle (best-effort).
+  try {
+    const [userRec, settingsSnap] = await Promise.all([
+      getAdminAuth().getUser(uid).catch(() => null),
+      db.collection('settings').doc('site').get().catch(() => null),
+    ]);
+    const studentEmail = userRec?.email || '';
+    const notifyEmail = (settingsSnap?.exists ? (settingsSnap.data() as any)?.notifyEmail : '') || '';
+    const info = {
+      pdfTitle: `Bundle of ${pdfIds.length} PDFs`,
+      amount: amountPaid,
+      paymentId: razorpay_payment_id,
+      studentName: userRec?.displayName || '',
+      studentEmail,
+      studentPhone: userRec?.phoneNumber || '',
+    };
+    await Promise.all([
+      studentEmail ? sendPdfReceiptToStudent(info) : Promise.resolve(false),
+      notifyEmail ? sendPdfSaleToTeam(notifyEmail, info) : Promise.resolve(false),
+    ]);
+  } catch (e) {
+    console.error('Bundle purchase emails failed:', e);
+  }
 
   return NextResponse.json({ success: true, unlocked: pdfIds.length });
 }
