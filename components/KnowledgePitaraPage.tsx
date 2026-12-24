@@ -19,13 +19,25 @@ const CANON_TYPES = ['Revision Notes', 'Lecture Notes', 'Formula Sheets', 'Quest
 const CANON_BRANCHES = ['Mechanical', 'Civil', 'Electrical', 'Electronics', 'Computer Science'] as const;
 // Common subjects, shown in the subject filter even before any resource is
 // tagged, so the filter is always available. Admin-tagged subjects merge in.
-const CANON_SUBJECTS = [
-  'Engineering Mathematics', 'Engineering Mechanics', 'Strength of Materials',
-  'Fluid Mechanics', 'Thermodynamics', 'Theory of Machines', 'Machine Design',
-  'Heat Transfer', 'Manufacturing Engineering', 'Structural Analysis',
-  'RCC & Steel Structures', 'Geotechnical Engineering', 'Environmental Engineering',
-  'Transportation Engineering', 'Surveying', 'General Aptitude',
-] as const;
+// Subjects grouped by stream so the filter dropdown is organised (not a long flat list).
+// Must match the admin's PDF Store groups (src/admin/PdfStore.tsx).
+const SUBJECT_GROUPS: { group: string; items: string[] }[] = [
+  { group: 'Mechanical', items: [
+    'Engineering Mechanics', 'Strength of Materials', 'Fluid Mechanics', 'Fluid Machinery',
+    'Thermodynamics', 'Basic Thermodynamics', 'Applied Thermodynamics', 'Heat Transfer',
+    'Theory of Machines', 'Machine Design', 'Manufacturing Engineering', 'Material Science',
+  ] },
+  { group: 'Civil', items: [
+    'Structural Analysis', 'RCC & Steel Structures', 'Geotechnical Engineering',
+    'Environmental Engineering', 'Transportation Engineering', 'Surveying', 'Hydrology',
+    'Building Materials and Construction', 'Irrigation Engineering', 'Open Channel Flow',
+    'Estimation & Costing', 'CPM & PERT',
+  ] },
+  { group: 'General', items: [
+    'Engineering Mathematics', 'General Aptitude', 'Quant Aptitude',
+  ] },
+];
+const CANON_SUBJECTS = SUBJECT_GROUPS.flatMap((g) => g.items);
 
 // Classify any resource into a canonical type label.
 function rtypeOf(typeStr?: string, category?: string, explicit?: string): string {
@@ -211,10 +223,13 @@ const KnowledgePitaraPage: React.FC = () => {
     () => Array.from(new Set([...CANON_BRANCHES, ...items.map((i) => i.branch).filter(Boolean)])),
     [items]
   );
-  const subjectOptions = useMemo(
-    () => Array.from(new Set([...CANON_SUBJECTS, ...items.map((i) => i.subject).filter(Boolean)])),
-    [items]
-  );
+  // Grouped subjects for the dropdown: the canonical groups, plus any extra
+  // subjects found on resources that aren't in a group, under "Other".
+  const subjectGroups = useMemo(() => {
+    const canon = new Set<string>(CANON_SUBJECTS);
+    const extras = Array.from(new Set(items.map((i) => i.subject).filter(Boolean))).filter((s) => !canon.has(s as string)) as string[];
+    return extras.length ? [...SUBJECT_GROUPS, { group: 'Other', items: extras }] : SUBJECT_GROUPS;
+  }, [items]);
   // Popular exams (quick picks) — a preferred order, kept to the ones we
   // actually have resources for, so no quick pick leads to an empty result.
   const popularExams = useMemo(() => {
@@ -264,9 +279,10 @@ const KnowledgePitaraPage: React.FC = () => {
     setQ(''); setAccess('all'); setRtype('all'); setExam('all'); setBranch('all'); setSubject('all');
   };
 
-  // A reusable <select> dropdown.
-  const Dropdown = ({ label, value, onChange, options, allLabel }: {
-    label: string; value: string; onChange: (v: string) => void; options: string[]; allLabel: string;
+  // A reusable <select> dropdown. Pass `groups` to render organised optgroups.
+  const Dropdown = ({ label, value, onChange, options, groups, allLabel }: {
+    label: string; value: string; onChange: (v: string) => void; options?: string[];
+    groups?: { group: string; items: string[] }[]; allLabel: string;
   }) => (
     <div>
       <label className="block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5">{label}</label>
@@ -278,7 +294,13 @@ const KnowledgePitaraPage: React.FC = () => {
           className="w-full appearance-none bg-white border border-slate-200 rounded-xl pl-3.5 pr-9 py-2.5 text-sm font-bold text-slate-700 shadow-sm cursor-pointer hover:border-[#075d63]/50 focus:outline-none focus:border-[#075d63] focus:ring-2 focus:ring-[#075d63]/10 transition-all"
         >
           <option value="all">{allLabel}</option>
-          {options.map((o) => <option key={o} value={o}>{o}</option>)}
+          {groups
+            ? groups.map((g) => (
+                <optgroup key={g.group} label={g.group}>
+                  {g.items.map((o) => <option key={o} value={o}>{o}</option>)}
+                </optgroup>
+              ))
+            : (options || []).map((o) => <option key={o} value={o}>{o}</option>)}
         </select>
         <ChevronDown />
       </div>
@@ -289,7 +311,7 @@ const KnowledgePitaraPage: React.FC = () => {
     <div className="space-y-4">
       <Dropdown label="Examination" value={exam} onChange={setExam} options={examOptions} allLabel="All examinations" />
       <Dropdown label="Engineering branch" value={branch} onChange={setBranch} options={branchOptions} allLabel="All branches" />
-      <Dropdown label="Subject" value={subject} onChange={setSubject} options={subjectOptions} allLabel="All subjects" />
+      <Dropdown label="Subject" value={subject} onChange={setSubject} groups={subjectGroups} allLabel="All subjects" />
       <div>
         <label className="block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5">Access</label>
         <div className="grid grid-cols-1 gap-1.5 bg-slate-100 p-1 rounded-xl">
