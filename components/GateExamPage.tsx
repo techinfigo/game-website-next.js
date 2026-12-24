@@ -46,7 +46,7 @@ const GateExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content 
       title: "Free GATE Mock Test",
       buttonText: "Start Test",
       imageUrl: "/gate/hero-mocktest.webp",
-      bgColor: "bg-[#06403f]"
+      bgColor: "bg-[#054a4f]"
     },
     {
       badge: "PSU JOBS",
@@ -60,7 +60,7 @@ const GateExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content 
       title: "IIT Admission Through GATE",
       buttonText: "Check Cutoffs",
       imageUrl: "/gate/hero-iitmtech.webp",
-      bgColor: "bg-[#06403f]"
+      bgColor: "bg-[#054a4f]"
     }
   ];
 
@@ -1008,7 +1008,7 @@ const GateExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content 
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-gameTeal selection:text-white -mt-20">
       
       {/* 1. Hero Section - Design Match to PsuExamPage */}
-      <section className="relative pt-44 md:pt-48 pb-12 overflow-hidden bg-[#0f2a2b] text-white">
+      <section className="relative pt-44 md:pt-48 pb-12 overflow-hidden bg-[#054a4f] text-white">
          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gameTeal/10 rounded-full blur-[120px] pointer-events-none"></div>
          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gameGold/5 rounded-full blur-[120px] pointer-events-none"></div>
          
@@ -1101,7 +1101,7 @@ const GateExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content 
                            handleHeroClick(slides[activeSlide]);
                         }
                      }}
-                     className="relative flex-grow bg-[#001c1e] rounded-[1.5rem] border border-white/10 overflow-hidden shadow-2xl min-h-[350px] cursor-pointer"
+                     className="relative flex-grow bg-[#054a4f] rounded-[1.5rem] border border-white/10 overflow-hidden shadow-2xl min-h-[350px] cursor-pointer"
                   >
                      <AnimatePresence mode="wait">
                         <motion.div
@@ -1172,7 +1172,7 @@ const GateExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content 
       </section>
 
       {/* FULL WIDTH STICKY SUB-NAVIGATION - CUSTOM PREMIUM SCROLLER */}
-      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#001c1e]/95 backdrop-blur-md shadow-lg border-b border-white/5">
+      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#054a4f]/95 backdrop-blur-md shadow-lg border-b border-white/5">
          <div className="max-w-[1400px] mx-auto px-4 md:px-8">
             <div className="flex items-center justify-between h-16">
                {/* Links Scroller */}

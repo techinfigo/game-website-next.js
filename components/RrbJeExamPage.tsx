@@ -395,7 +395,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
     <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-gameTeal selection:text-white -mt-20">
       
       {/* 1. Hero Section - Design matched to GateExamPage. Carousel images are placeholders; the owner will replace them. */}
-      <section className="relative pt-44 md:pt-48 pb-16 overflow-hidden bg-[#0f2a2b] text-white">
+      <section className="relative pt-44 md:pt-48 pb-16 overflow-hidden bg-[#054a4f] text-white">
          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gameTeal/10 rounded-full blur-[120px] pointer-events-none"></div>
          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gameGold/5 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -475,7 +475,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
                      aria-label={rrbSlides[activeSlide]?.title || 'RRB JE banner'}
                      onClick={() => handleHeroClick(rrbSlides[activeSlide])}
                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleHeroClick(rrbSlides[activeSlide]); } }}
-                     className="relative w-full aspect-[3/2] bg-[#001c1e] rounded-[1.5rem] border border-white/10 overflow-hidden shadow-2xl cursor-pointer"
+                     className="relative w-full aspect-[3/2] bg-[#054a4f] rounded-[1.5rem] border border-white/10 overflow-hidden shadow-2xl cursor-pointer"
                   >
                      <AnimatePresence mode="wait">
                         <motion.div
@@ -542,7 +542,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
       </section>
 
       {/* FULL WIDTH STICKY SUB-NAVIGATION - matches GateExamPage's premium scroller style */}
-      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#001c1e]/95 backdrop-blur-md shadow-lg border-b border-white/5">
+      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#054a4f]/95 backdrop-blur-md shadow-lg border-b border-white/5">
          <div className="max-w-[1400px] mx-auto px-4 md:px-8">
             <div className="flex items-center justify-between h-16">
                {/* Links Scroller */}
@@ -1145,7 +1145,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-8">
-                     <div className="bg-[#0f2a2b] text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
+                     <div className="bg-[#054a4f] text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
                         <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
                            <GraduationCap size={120} />
                         </div>
@@ -1159,7 +1159,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
                            </li>
                         </ul>
                      </div>
-                     <div className="bg-[#0f2a2b] text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
+                     <div className="bg-[#054a4f] text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
                         <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
                            <Users size={120} />
                         </div>

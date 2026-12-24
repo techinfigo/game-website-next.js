@@ -15,7 +15,7 @@ export const PsuExamPage: React.FC = () => {
         title: "Secure a Job in Top PSUs & Research Orgs",
         subtitle: "Public Sector & R&D",
         description: "Join the elite workforce of India. Prepare for Maharatna, Navratna, Miniratna PSUs and premier research institutes like ISRO, DRDO & BARC.",
-        bgGradient: "bg-gradient-to-br from-[#0f2a2b] to-[#06403f]",
+        bgGradient: "bg-gradient-to-br from-[#054a4f] to-[#054a4f]",
         icon: Briefcase,
         iconColor: "text-emerald-400"
       }}
@@ -93,7 +93,7 @@ export const StateAeJeExamPage: React.FC = () => {
   return (
     <>
       {/* Rich hero - structure and classes mirror the GATE/ESE/SSC/RRB exam pages */}
-      <section className="relative -mt-20 pt-44 md:pt-48 pb-12 overflow-hidden bg-[#0f2a2b] text-white">
+      <section className="relative -mt-20 pt-44 md:pt-48 pb-12 overflow-hidden bg-[#054a4f] text-white">
          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gameTeal/10 rounded-full blur-[120px] pointer-events-none"></div>
          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gameGold/5 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -173,7 +173,7 @@ export const StateAeJeExamPage: React.FC = () => {
                   className="relative h-full flex flex-col justify-between"
                >
                   {/* Main Display Area */}
-                  <div className="relative flex-grow bg-[#001c1e] rounded-[1.5rem] border border-white/10 overflow-hidden shadow-2xl min-h-[350px]">
+                  <div className="relative flex-grow bg-[#054a4f] rounded-[1.5rem] border border-white/10 overflow-hidden shadow-2xl min-h-[350px]">
                      <AnimatePresence mode="wait">
                         <motion.div
                            key={activeSlide}
@@ -193,7 +193,7 @@ export const StateAeJeExamPage: React.FC = () => {
                                  onError={() => markImageFailed(stateSlides[activeSlide].imageUrl)}
                               />
                            )}
-                           <div className="absolute inset-0 bg-gradient-to-t from-[#001c1e] via-transparent to-[#001c1e]/60"></div>
+                           <div className="absolute inset-0 bg-gradient-to-t from-[#054a4f] via-transparent to-[#054a4f]/60"></div>
 
                            {/* Button bottom right corner */}
                            <div className="relative z-10 mt-auto self-end">
@@ -233,7 +233,7 @@ export const StateAeJeExamPage: React.FC = () => {
                            key={i}
                            onClick={() => setActiveSlide(i)}
                            aria-label={`Show slide ${i + 1}`}
-                           className={`relative aspect-[16/9] rounded-lg border bg-[#001c1e] transition-all duration-300 overflow-hidden ${
+                           className={`relative aspect-[16/9] rounded-lg border bg-[#054a4f] transition-all duration-300 overflow-hidden ${
                               i === activeSlide ? 'border-gameTeal scale-105 shadow-lg shadow-gameTeal/20' : 'border-white/10 opacity-30 hover:opacity-100'
                            }`}
                         >
@@ -304,7 +304,7 @@ export const IitNeetExamPage: React.FC = () => {
         title: "Foundation for Engineering & Medical",
         subtitle: "IIT-JEE & NEET",
         description: "Start your journey to India's premier institutes like IITs and AIIMS. Comprehensive foundation courses for 11th and 12th grade students.",
-        bgGradient: "bg-gradient-to-br from-[#06403f] to-[#075d63]",
+        bgGradient: "bg-gradient-to-br from-[#054a4f] to-[#075d63]",
         icon: Atom,
         iconColor: "text-purple-400"
       }}
@@ -344,7 +344,7 @@ export const NonTechExamPage: React.FC = () => {
         title: "Master General Studies & Aptitude",
         subtitle: "Non-Technical Exams",
         description: "Ace the Non-Tech portion of ESE, SSC, RRB, and Banking exams. Comprehensive coverage of Reasoning, Aptitude, History, Polity, and Current Affairs.",
-        bgGradient: "bg-gradient-to-br from-[#075d63] via-[#054a4f] to-[#043f42]",
+        bgGradient: "bg-gradient-to-br from-[#075d63] via-[#054a4f] to-[#054a4f]",
         icon: Globe,
         iconColor: "text-teal-300"
       }}
@@ -384,7 +384,7 @@ export const SchoolExamPage: React.FC = () => {
         title: "Strong Foundation for Future Leaders",
         subtitle: "Class 9th - 12th",
         description: "Building strong fundamentals for school exams and setting the stage for future competitive success in Engineering and Medicine.",
-        bgGradient: "bg-gradient-to-br from-[#075d63] to-[#06403f]",
+        bgGradient: "bg-gradient-to-br from-[#075d63] to-[#054a4f]",
         icon: Backpack,
         iconColor: "text-rose-400"
       }}
