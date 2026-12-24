@@ -4,6 +4,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { getAdminAuth, getAdminDb } from '@/lib/firebase-admin';
 import { getCorsHeaders } from '@/lib/cors';
 import { getRazorpayCreds } from '@/lib/razorpay';
+import { sendPdfReceiptToStudent, sendPdfSaleToTeam } from '@/lib/mailer';
 
 export async function OPTIONS(req: NextRequest) {
   return new NextResponse(null, { status: 204, headers: getCorsHeaders(req.headers.get('origin')) });
@@ -99,6 +100,34 @@ async function handlePOST(req: NextRequest) {
     } catch (e) {
       console.error('Failed to increment coupon use:', e);
     }
+  }
+
+  // Send the student receipt + the team "new sale" alert (best-effort; a mail
+  // failure must never fail the purchase). Team address comes from the admin
+  // Settings (settings/site → notifyEmail).
+  try {
+    const [userRec, settingsSnap] = await Promise.all([
+      getAdminAuth().getUser(uid).catch(() => null),
+      db.collection('settings').doc('site').get().catch(() => null),
+    ]);
+    const studentEmail = userRec?.email || '';
+    const studentName = userRec?.displayName || '';
+    const studentPhone = userRec?.phoneNumber || '';
+    const notifyEmail = (settingsSnap?.exists ? (settingsSnap.data() as any)?.notifyEmail : '') || '';
+    const info = {
+      pdfTitle: pdf.title || 'PDF',
+      amount,
+      paymentId: razorpay_payment_id,
+      studentName,
+      studentEmail,
+      studentPhone,
+    };
+    await Promise.all([
+      studentEmail ? sendPdfReceiptToStudent(info) : Promise.resolve(false),
+      notifyEmail ? sendPdfSaleToTeam(notifyEmail, info) : Promise.resolve(false),
+    ]);
+  } catch (e) {
+    console.error('PDF purchase emails failed:', e);
   }
 
   return NextResponse.json({ success: true });
