@@ -87,24 +87,44 @@ export async function sendPdfReceiptToStudent(p: PdfPurchase): Promise<boolean> 
     const transport = getTransport();
     if (!transport || !p.studentEmail) return false;
     const from = process.env.MAIL_FROM || process.env.SMTP_USER!;
+    const portalUrl = process.env.NEXT_PUBLIC_STUDENT_PORTAL_URL || 'https://student.gameacademy.in';
+    const downloadsUrl = `${portalUrl}/paid-pdfs`;
     await transport.sendMail({
       from,
       to: p.studentEmail,
       replyTo: process.env.MAIL_REPLY_TO || undefined,
-      subject: `Your GAME Academy PDF purchase — ${p.pdfTitle}`,
+      subject: `🎉 Congratulations! You've unlocked ${p.pdfTitle}`,
       html: `
         <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#0f172a">
           ${brandHeader}
-          <div style="border:1px solid #e2e8f0;border-top:0;padding:24px;border-radius:0 0 14px 14px">
-            <h2 style="margin:0 0 12px;font-size:18px">Thank you${p.studentName ? `, ${p.studentName}` : ''}! Your purchase is confirmed.</h2>
-            <table style="width:100%;border-collapse:collapse;margin:12px 0">
-              <tr><td style="padding:8px 0;color:#475569">PDF</td><td style="padding:8px 0;text-align:right;font-weight:bold">${p.pdfTitle}</td></tr>
-              <tr><td style="padding:8px 0;color:#475569;border-top:1px solid #eef2f0">Amount paid</td><td style="padding:8px 0;text-align:right;font-weight:bold;border-top:1px solid #eef2f0">₹${Number(p.amount).toLocaleString('en-IN')}</td></tr>
-              ${p.paymentId ? `<tr><td style="padding:8px 0;color:#475569;border-top:1px solid #eef2f0">Payment ID</td><td style="padding:8px 0;text-align:right;border-top:1px solid #eef2f0">${p.paymentId}</td></tr>` : ''}
+          <div style="border:1px solid #e2e8f0;border-top:0;padding:28px 24px;border-radius:0 0 14px 14px;background:#ffffff">
+            <div style="text-align:center">
+              <div style="font-size:40px;line-height:1;margin:0 0 8px">🎉</div>
+              <h2 style="margin:0 0 6px;font-size:22px;color:#075d63">Congratulations${p.studentName ? `, ${p.studentName}` : ''}!</h2>
+              <p style="margin:0 0 20px;line-height:1.6;color:#475569;font-size:15px">
+                Your purchase is confirmed and your resource is ready. Happy learning! 🚀
+              </p>
+            </div>
+
+            <div style="background:#f5fbfa;border:1px solid #d9efec;border-radius:14px;padding:18px 20px;margin:0 0 20px">
+              <p style="margin:0 0 4px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#64748b;font-weight:bold">You've unlocked</p>
+              <p style="margin:0 0 12px;font-size:17px;font-weight:800;color:#0f172a">${p.pdfTitle}</p>
+              <p style="margin:0;font-size:13px;color:#059669;font-weight:bold">✓ Lifetime access &nbsp;·&nbsp; ✓ Available in My Downloads</p>
+            </div>
+
+            <div style="text-align:center;margin:0 0 20px">
+              <a href="${downloadsUrl}" style="display:inline-block;background:#f2c537;color:#0f172a;text-decoration:none;font-weight:800;font-size:15px;padding:14px 32px;border-radius:999px">📂 Open My Downloads</a>
+            </div>
+
+            <table style="width:100%;border-collapse:collapse;margin:0 0 4px;font-size:13px">
+              <tr><td style="padding:6px 0;color:#94a3b8">Amount paid</td><td style="padding:6px 0;text-align:right;font-weight:bold;color:#475569">₹${Number(p.amount).toLocaleString('en-IN')}</td></tr>
+              ${p.paymentId ? `<tr><td style="padding:6px 0;color:#94a3b8;border-top:1px solid #eef2f0">Payment ID</td><td style="padding:6px 0;text-align:right;color:#94a3b8;border-top:1px solid #eef2f0">${p.paymentId}</td></tr>` : ''}
             </table>
-            <p style="margin:12px 0 0;line-height:1.6;color:#475569">
-              Your PDF is now available under <strong>My Downloads</strong> in the student portal.<br/>
-              Any issue? Just reply to this email.<br/>— Team GAME Academy
+
+            <p style="margin:16px 0 0;line-height:1.6;color:#475569;font-size:13px">
+              Can't see your file? Sign in to the student portal and open <strong>My Downloads</strong>.<br/>
+              Any issue? Just reply to this email — we're here to help.<br/><br/>
+              — Team GAME Academy
             </p>
           </div>
         </div>`,
