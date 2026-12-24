@@ -395,7 +395,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
     <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-gameTeal selection:text-white -mt-20">
       
       {/* 1. Hero Section - Design matched to GateExamPage. Carousel images are placeholders; the owner will replace them. */}
-      <section className="relative pt-44 md:pt-48 pb-16 overflow-hidden bg-[#001517] text-white">
+      <section className="relative pt-44 md:pt-48 pb-16 overflow-hidden bg-[#054a4f] text-white">
          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gameTeal/10 rounded-full blur-[120px] pointer-events-none"></div>
          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gameGold/5 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -416,7 +416,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
 
                   <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-[1.05] tracking-tighter text-left">
                      Accelerate Your <br/>
-                     <span className="text-gameTeal">Railway Career</span>
+                     <span className="text-gameGold">Railway Career</span>
                   </h1>
 
                   <p className="text-base md:text-lg text-slate-400 max-w-xl mb-6 leading-relaxed font-bold text-left">
@@ -424,7 +424,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
                   </p>
 
                   <div className="flex flex-wrap gap-4 mb-8 justify-start">
-                     <button onClick={() => scrollToSection('rrb-courses')} className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#007a7e] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 flex items-center gap-2 group text-sm">
+                     <button onClick={() => scrollToSection('rrb-courses')} className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#054a4f] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 flex items-center gap-2 group text-sm">
                         Start Preparation
                         <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                      </button>
@@ -475,7 +475,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
                      aria-label={rrbSlides[activeSlide]?.title || 'RRB JE banner'}
                      onClick={() => handleHeroClick(rrbSlides[activeSlide])}
                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleHeroClick(rrbSlides[activeSlide]); } }}
-                     className="relative w-full aspect-[3/2] bg-[#001c1e] rounded-[1.5rem] border border-white/10 overflow-hidden shadow-2xl cursor-pointer"
+                     className="relative w-full aspect-[3/2] bg-[#054a4f] rounded-[1.5rem] border border-white/10 overflow-hidden shadow-2xl cursor-pointer"
                   >
                      <AnimatePresence mode="wait">
                         <motion.div
@@ -542,7 +542,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
       </section>
 
       {/* FULL WIDTH STICKY SUB-NAVIGATION - matches GateExamPage's premium scroller style */}
-      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#001D1F]/95 backdrop-blur-md shadow-lg border-b border-white/5">
+      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#0f1115]/95 backdrop-blur-md shadow-lg border-b border-white/5">
          <div className="max-w-[1400px] mx-auto px-4 md:px-8">
             <div className="flex items-center justify-between h-16">
                {/* Links Scroller */}
@@ -1145,7 +1145,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-8">
-                     <div className="bg-[#0f1115] text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
+                     <div className="bg-[#054a4f] text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
                         <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
                            <GraduationCap size={120} />
                         </div>
@@ -1159,7 +1159,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
                            </li>
                         </ul>
                      </div>
-                     <div className="bg-[#0f1115] text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
+                     <div className="bg-[#054a4f] text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
                         <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
                            <Users size={120} />
                         </div>

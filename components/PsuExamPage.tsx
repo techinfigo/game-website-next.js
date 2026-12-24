@@ -22,7 +22,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
       buttonText: "Register Now",
       imageUrl: "/psu/hero-1.webp",
       link: "/jobs",
-      bgColor: "bg-[#004d50]"
+      bgColor: "bg-[#075d63]"
     },
     {
       badge: "MOCK TEST",
@@ -30,7 +30,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
       buttonText: "Start Test",
       imageUrl: "/psu/hero-2.webp",
       link: "https://courses.gameacademy.in/wlp/vijeta-test-series-gate-me-new",
-      bgColor: "bg-[#002b2e]"
+      bgColor: "bg-[#054a4f]"
     },
     {
       badge: "PSU JOBS",
@@ -38,7 +38,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
       buttonText: "Explore Jobs",
       imageUrl: "/psu/hero-3.webp",
       link: "/rankers",
-      bgColor: "bg-[#004d50]"
+      bgColor: "bg-[#075d63]"
     },
     {
       badge: "IIT M.TECH",
@@ -46,7 +46,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
       buttonText: "Check Cutoffs",
       imageUrl: "/psu/hero-4.webp",
       link: "https://wpsvp.courses.store/courses/848557?filterId=1&sortId=7",
-      bgColor: "bg-[#002b2e]"
+      bgColor: "bg-[#054a4f]"
     }
   ];
 
@@ -78,7 +78,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
     <div className="min-h-screen bg-slate-50 font-sans text-gameBlack selection:bg-gameTeal selection:text-white">
       
       {/* New Hero Section */}
-      <section className="relative pt-40 pb-16 overflow-hidden bg-[#001517] text-white">
+      <section className="relative pt-40 pb-16 overflow-hidden bg-[#054a4f] text-white">
          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gameTeal/10 rounded-full blur-[120px] pointer-events-none"></div>
          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gameGold/5 rounded-full blur-[120px] pointer-events-none"></div>
          
@@ -98,7 +98,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
 
                   <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-[1.05] tracking-tighter">
                      Your Gateway to <br/>
-                     <span className="text-gameTeal">Big Opportunities</span>
+                     <span className="text-gameGold">Big Opportunities</span>
                   </h1>
 
                   <p className="text-base md:text-lg text-slate-400 max-w-xl mb-6 leading-relaxed font-bold">
@@ -106,7 +106,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                   </p>
 
                   <div className="flex flex-wrap gap-4 mb-8">
-                     <Link href="/courses" className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#007a7e] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 inline-flex items-center gap-2 group text-sm">
+                     <Link href="/courses" className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#054a4f] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 inline-flex items-center gap-2 group text-sm">
                         Start Preparation
                         <Rocket size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                      </Link>
@@ -151,7 +151,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                   className="relative h-full flex flex-col"
                >
                   {/* Main Display Area */}
-                  <div className="relative flex-grow bg-[#001c1e] rounded-xl border border-white/10 overflow-hidden shadow-2xl min-h-[350px]">
+                  <div className="relative flex-grow bg-[#054a4f] rounded-xl border border-white/10 overflow-hidden shadow-2xl min-h-[350px]">
                      <AnimatePresence mode="wait">
                         <motion.div
                            key={activeSlide}
@@ -497,7 +497,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                whileInView={{ opacity: 1, scale: 1 }}
                viewport={{ once: true }}
                transition={{ delay: 0.5 }}
-               className="mt-24 max-w-2xl mx-auto flex flex-col items-center justify-center p-10 rounded-[2rem] bg-[#0f172a] text-white text-center shadow-2xl border-2 border-white/10"
+               className="mt-24 max-w-2xl mx-auto flex flex-col items-center justify-center p-10 rounded-[2rem] bg-[#054a4f] text-white text-center shadow-2xl border-2 border-white/10"
             >
                <Building2 size={32} className="text-gameGold mb-4" />
                <h3 className="text-xl font-black mb-2">India&apos;s Pillars</h3>
@@ -773,7 +773,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
          </div>
       </section>
 
-      <section className="py-24 bg-[#002b2e] border-t border-white/5 scroll-mt-32 relative overflow-hidden">
+      <section className="py-24 bg-[#054a4f] border-t border-white/5 scroll-mt-32 relative overflow-hidden">
          {/* Global section background decor */}
          <div className="absolute -top-24 -left-24 w-[600px] h-[600px] bg-gameTeal/10 rounded-full blur-[140px]"></div>
          <div className="absolute -bottom-24 -right-24 w-[600px] h-[600px] bg-gameGold/10 rounded-full blur-[140px]"></div>
@@ -796,7 +796,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                   {/* Maharatna */}
                   <motion.div 
                     whileHover={{ y: -10 }}
-                    className="bg-[#00383c]/40 rounded-[2.5rem] border border-white/5 p-10 transition-all duration-500 flex flex-col group"
+                    className="bg-[#054a4f]/40 rounded-[2.5rem] border border-white/5 p-10 transition-all duration-500 flex flex-col group"
                   >
                      <div className="flex items-center gap-5 mb-10">
                         <div className="w-14 h-14 rounded-2xl bg-orange-500/10 text-orange-400 flex items-center justify-center shrink-0 shadow-sm">
@@ -817,7 +817,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                   {/* Navaratna */}
                   <motion.div 
                     whileHover={{ y: -10 }}
-                    className="bg-[#00383c]/40 rounded-[2.5rem] border border-white/5 p-10 transition-all duration-500 flex flex-col group"
+                    className="bg-[#054a4f]/40 rounded-[2.5rem] border border-white/5 p-10 transition-all duration-500 flex flex-col group"
                   >
                      <div className="flex items-center gap-5 mb-10">
                         <div className="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0 shadow-sm">
@@ -838,7 +838,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
                   {/* Miniratna */}
                   <motion.div 
                     whileHover={{ y: -10 }}
-                    className="bg-[#00383c]/40 rounded-[2.5rem] border border-white/5 p-10 transition-all duration-500 flex flex-col group"
+                    className="bg-[#054a4f]/40 rounded-[2.5rem] border border-white/5 p-10 transition-all duration-500 flex flex-col group"
                   >
                      <div className="flex items-center gap-5 mb-10">
                         <div className="w-14 h-14 rounded-2xl bg-teal-500/10 text-teal-400 flex items-center justify-center shrink-0 shadow-sm">
@@ -859,7 +859,7 @@ const PsuExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content }
 
                {/* Action Buttons */}
                <div className="flex flex-wrap gap-8 items-center justify-center relative z-10">
-                  <Link href="/courses" className="inline-flex items-center justify-center px-12 py-5 bg-gameTeal text-white font-black rounded-2xl hover:bg-[#007a7e] hover:shadow-2xl hover:shadow-gameTeal/30 transition-all active:scale-95 shadow-xl shadow-gameTeal/10 text-xl uppercase tracking-[0.2em]">
+                  <Link href="/courses" className="inline-flex items-center justify-center px-12 py-5 bg-gameTeal text-white font-black rounded-2xl hover:bg-[#054a4f] hover:shadow-2xl hover:shadow-gameTeal/30 transition-all active:scale-95 shadow-xl shadow-gameTeal/10 text-xl uppercase tracking-[0.2em]">
                      Explore Course
                   </Link>
                   <a href="#govt-rd-sector" className="inline-flex items-center justify-center px-12 py-5 border-2 border-white/20 text-white font-black rounded-2xl hover:bg-white hover:text-gameBlack transition-all active:scale-95 text-xl uppercase tracking-[0.2em]">
@@ -1205,7 +1205,7 @@ const DetailedOrgCard: React.FC<{
           )}
         </div>
         <div className="flex-grow">
-          <h3 className="text-2xl md:text-3xl font-black text-[#002b2e] mb-1.5 leading-tight tracking-tight">
+          <h3 className="text-2xl md:text-3xl font-black text-[#054a4f] mb-1.5 leading-tight tracking-tight">
             {title}
           </h3>
           <p className="text-slate-500 text-sm md:text-base font-bold leading-relaxed max-w-3xl">
@@ -1219,8 +1219,8 @@ const DetailedOrgCard: React.FC<{
         {/* Left Column: Exam Snapshot */}
         <div className="p-6 md:p-10 bg-slate-50/15">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-8 rounded-lg bg-[#005f63] text-white flex items-center justify-center font-black text-base shadow-lg shadow-gameTeal/10">?</div>
-            <h4 className="text-sm font-black text-[#002b2e] uppercase tracking-[0.2em] px-1">EXAM SNAPSHOT:</h4>
+            <div className="w-8 h-8 rounded-lg bg-[#075d63] text-white flex items-center justify-center font-black text-base shadow-lg shadow-gameTeal/10">?</div>
+            <h4 className="text-sm font-black text-[#054a4f] uppercase tracking-[0.2em] px-1">EXAM SNAPSHOT:</h4>
           </div>
           <div className="space-y-4">
             {examSnapshot.map((item, idx) => (
@@ -1235,10 +1235,10 @@ const DetailedOrgCard: React.FC<{
         {/* Right Column: Life @ ORG */}
         <div className="p-6 md:p-10 bg-slate-50/5">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-8 rounded-lg bg-[#f0bd2d] text-white flex items-center justify-center shadow-lg shadow-gameGold/30">
+            <div className="w-8 h-8 rounded-lg bg-[#f2c537] text-white flex items-center justify-center shadow-lg shadow-gameGold/30">
               <Sparkles size={16} fill="currentColor" />
             </div>
-            <h4 className="text-sm font-black text-[#002b2e] uppercase tracking-[0.2em] px-1">{lifeAtOrgHeader}:</h4>
+            <h4 className="text-sm font-black text-[#054a4f] uppercase tracking-[0.2em] px-1">{lifeAtOrgHeader}:</h4>
           </div>
           <ul className="space-y-3">
             {lifeAtOrgItems.map((item, idx) => (
@@ -1260,7 +1260,7 @@ const DetailedOrgCard: React.FC<{
 
       {/* Footer Buttons */}
       <div className="p-6 md:p-8 bg-white border-t border-slate-200 flex flex-wrap gap-4 items-center justify-center">
-        <Link href="/courses" className="inline-flex items-center justify-center bg-[#005f63] text-white font-black px-10 py-3 rounded-lg text-[11px] uppercase tracking-widest hover:bg-[#004d50] hover:shadow-xl hover:shadow-gameTeal/40 transition-all active:scale-95 shadow-lg shadow-gameTeal/10">
+        <Link href="/courses" className="inline-flex items-center justify-center bg-[#075d63] text-white font-black px-10 py-3 rounded-lg text-[11px] uppercase tracking-widest hover:bg-[#075d63] hover:shadow-xl hover:shadow-gameTeal/40 transition-all active:scale-95 shadow-lg shadow-gameTeal/10">
           Explore Course
         </Link>
         {syllabusUrl ? (

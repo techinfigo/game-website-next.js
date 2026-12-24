@@ -226,7 +226,7 @@ const StateAeJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ con
   return (
     <div className="bg-slate-50">
       {/* 1. HERO */}
-      <section className="relative -mt-20 pt-44 md:pt-48 pb-12 overflow-hidden bg-[#001517] text-white">
+      <section className="relative -mt-20 pt-44 md:pt-48 pb-12 overflow-hidden bg-[#054a4f] text-white">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gameTeal/10 rounded-full blur-[120px] pointer-events-none"></div>
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gameGold/5 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -240,13 +240,13 @@ const StateAeJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ con
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-[1.05] tracking-tighter text-left">
                 Serve Your State <br />
-                <span className="text-gameTeal">as an Engineer</span>
+                <span className="text-gameGold">as an Engineer</span>
               </h1>
               <p className="text-base md:text-lg text-slate-400 max-w-xl mb-6 leading-relaxed font-bold text-left">
                 Secure a prestigious Assistant Engineer / Junior Engineer post in your home state. Lower competition, regular recruitment, and a stable government career close to home.
               </p>
               <div className="flex flex-wrap gap-4 mb-6 justify-start">
-                <button onClick={scrollToCourses} className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#007a7e] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 flex items-center gap-2 group text-sm">
+                <button onClick={scrollToCourses} className="px-7 py-3.5 bg-gameTeal text-white font-black rounded-full hover:bg-[#054a4f] transition-all active:scale-95 shadow-xl shadow-gameTeal/20 flex items-center gap-2 group text-sm">
                   Start Preparation
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                 </button>
@@ -278,7 +278,7 @@ const StateAeJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ con
                 aria-label="Jump to State AE/JE courses"
                 onClick={scrollToCourses}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scrollToCourses(); } }}
-                className="relative flex-grow bg-[#001c1e] rounded-[1.5rem] border border-white/10 overflow-hidden shadow-2xl min-h-[350px] cursor-pointer"
+                className="relative flex-grow bg-[#054a4f] rounded-[1.5rem] border border-white/10 overflow-hidden shadow-2xl min-h-[350px] cursor-pointer"
               >
                 <AnimatePresence mode="wait">
                   <motion.div key={activeSlide} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} className="absolute inset-0 h-full w-full">
@@ -295,7 +295,7 @@ const StateAeJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ con
               </div>
               <div className="grid grid-cols-4 gap-3 mt-4">
                 {stateSlides.map((slide, i) => (
-                  <button key={i} onClick={() => setActiveSlide(i)} aria-label={`Show slide ${i + 1}`} className={`relative aspect-[16/9] rounded-lg border bg-[#001c1e] transition-all duration-300 overflow-hidden ${i === activeSlide ? 'border-gameTeal scale-105 shadow-lg shadow-gameTeal/20' : 'border-white/10 opacity-30 hover:opacity-100'}`}>
+                  <button key={i} onClick={() => setActiveSlide(i)} aria-label={`Show slide ${i + 1}`} className={`relative aspect-[16/9] rounded-lg border bg-[#054a4f] transition-all duration-300 overflow-hidden ${i === activeSlide ? 'border-gameTeal scale-105 shadow-lg shadow-gameTeal/20' : 'border-white/10 opacity-30 hover:opacity-100'}`}>
                     {!failedImages[slide.imageUrl] && (
                       <Image src={slide.imageUrl} alt={slide.title} fill className="object-cover" referrerPolicy="no-referrer" onError={() => markImageFailed(slide.imageUrl)} />
                     )}
@@ -434,10 +434,10 @@ const StateAeJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ con
                 className="flex flex-col h-full rounded-[1.75rem] border border-slate-200 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden bg-white"
               >
                 {/* Header */}
-                <div className="relative p-6 md:p-7 text-white bg-gradient-to-br from-[#12302F] to-[#1F5A56] overflow-hidden">
+                <div className="relative p-6 md:p-7 text-white bg-gradient-to-br from-[#054a4f] to-[#075d63] overflow-hidden">
                   <div className="absolute -top-10 -right-10 w-44 h-44 bg-white/5 rounded-full pointer-events-none" />
                   <div className="relative flex items-start justify-between gap-3">
-                    <div className="w-11 h-12 bg-[#E7BB2B] text-[#12302F] font-black text-[11px] flex items-center justify-center shrink-0"
+                    <div className="w-11 h-12 bg-[#f2c537] text-[#054a4f] font-black text-[11px] flex items-center justify-center shrink-0"
                       style={{ clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }}>{m.badge}</div>
                     <span className="text-[10px] font-black uppercase tracking-widest bg-white/10 border border-white/20 rounded-full px-3 py-1.5 whitespace-nowrap">{m.role}</span>
                   </div>
@@ -447,20 +447,20 @@ const StateAeJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ con
 
                 {/* Body */}
                 <div className="p-6 md:p-7 flex flex-col flex-grow">
-                  <div className="text-[11px] font-black uppercase tracking-widest text-[#1F5A56] mb-1.5">About</div>
-                  <p className="text-[15px] text-[#33403F] leading-relaxed mb-5 line-clamp-3">{exam.intro}</p>
+                  <div className="text-[11px] font-black uppercase tracking-widest text-[#075d63] mb-1.5">About</div>
+                  <p className="text-[15px] text-[#054a4f] leading-relaxed mb-5 line-clamp-3">{exam.intro}</p>
 
                   {/* Selection stages */}
-                  <div className="text-[11px] font-black uppercase tracking-widest text-[#1F5A56] mb-3 pt-5 border-t border-slate-100">Selection Stages</div>
+                  <div className="text-[11px] font-black uppercase tracking-widest text-[#075d63] mb-3 pt-5 border-t border-slate-100">Selection Stages</div>
                   {steps ? (
                     <div className="flex items-center justify-between gap-1 mb-5">
                       {steps.map((st, k) => (
                         <React.Fragment key={st}>
                           <div className="flex flex-col items-center text-center shrink-0">
-                            <span className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-black ${k === steps.length - 1 ? 'bg-[#E7BB2B] text-[#12302F]' : 'bg-[#1F5A56] text-white'}`}>{k + 1}</span>
-                            <span className="text-xs font-bold text-[#0B1F1E] mt-1.5">{st}</span>
+                            <span className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-black ${k === steps.length - 1 ? 'bg-[#f2c537] text-[#054a4f]' : 'bg-[#075d63] text-white'}`}>{k + 1}</span>
+                            <span className="text-xs font-bold text-[#054a4f] mt-1.5">{st}</span>
                           </div>
-                          {k < steps.length - 1 && <span className="flex-1 h-0.5 bg-[#1F5A56]/30 mt-[-18px]" />}
+                          {k < steps.length - 1 && <span className="flex-1 h-0.5 bg-[#075d63]/30 mt-[-18px]" />}
                         </React.Fragment>
                       ))}
                     </div>
@@ -468,7 +468,7 @@ const StateAeJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ con
                     <div className="mb-5">
                       <div className="flex flex-wrap gap-2">
                         {chipsData.chips.map((c) => (
-                          <span key={c} className="text-[13px] font-bold text-[#0B1F1E] bg-[#F2F6F5] border border-slate-200 rounded-lg px-3 py-1.5">{c}</span>
+                          <span key={c} className="text-[13px] font-bold text-[#054a4f] bg-[#F2F6F5] border border-slate-200 rounded-lg px-3 py-1.5">{c}</span>
                         ))}
                       </div>
                       <p className="text-xs text-slate-500 mt-2.5 leading-relaxed">{chipsData.note}</p>
@@ -478,15 +478,15 @@ const StateAeJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ con
                   {/* Two tiles: Eligibility (left) + Pay (right) */}
                   <div className="grid sm:grid-cols-2 gap-3 mb-6">
                     <div className="order-2 sm:order-1 rounded-2xl bg-[#F2F6F5] p-4">
-                      <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#1F5A56]"><GraduationCap size={15} /> Eligibility</div>
-                      <p className="text-sm font-bold text-[#0B1F1E] mt-2 leading-snug line-clamp-3">{elig}</p>
+                      <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#075d63]"><GraduationCap size={15} /> Eligibility</div>
+                      <p className="text-sm font-bold text-[#054a4f] mt-2 leading-snug line-clamp-3">{elig}</p>
                       {m.eligTags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mt-3">
-                          {m.eligTags.map((t) => <span key={t} className="text-[11px] font-bold text-[#0B1F1E] bg-white border border-slate-200 rounded-full px-2.5 py-1">{t}</span>)}
+                          {m.eligTags.map((t) => <span key={t} className="text-[11px] font-bold text-[#054a4f] bg-white border border-slate-200 rounded-full px-2.5 py-1">{t}</span>)}
                         </div>
                       )}
                     </div>
-                    <div className="order-1 sm:order-2 rounded-2xl bg-[#E7BB2B] text-[#12302F] p-4 flex flex-col">
+                    <div className="order-1 sm:order-2 rounded-2xl bg-[#f2c537] text-[#054a4f] p-4 flex flex-col">
                       <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest"><Wallet size={15} /> Pay Scale</div>
                       <div className="text-3xl font-black mt-1 leading-none">{m.payBig}</div>
                       <div className="text-xs font-bold mt-2 leading-snug">{m.payNote}</div>
@@ -501,22 +501,22 @@ const StateAeJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ con
                       { Icon: Building2, label: 'Work Impact', text: impact },
                     ].map(({ Icon, label, text }) => (
                       <div key={label}>
-                        <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-[#1F5A56] mb-1.5"><Icon size={15} /> {label}</div>
-                        <p className="text-[13px] text-[#33403F] leading-relaxed line-clamp-5">{text}</p>
+                        <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-[#075d63] mb-1.5"><Icon size={15} /> {label}</div>
+                        <p className="text-[13px] text-[#054a4f] leading-relaxed line-clamp-5">{text}</p>
                       </div>
                     ))}
                   </div>
 
                   {/* Buttons pinned to the bottom */}
                   <div className="flex flex-wrap gap-3 mt-auto pt-2">
-                    <button onClick={scrollToCourses} className="flex-1 min-w-[140px] px-5 py-3 bg-[#12302F] text-white font-black rounded-full text-sm hover:bg-[#1F5A56] transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <button onClick={scrollToCourses} className="flex-1 min-w-[140px] px-5 py-3 bg-[#054a4f] text-white font-black rounded-full text-sm hover:bg-[#075d63] transition-all active:scale-95 flex items-center justify-center gap-2">
                       <BookOpen size={15} /> View Course
                     </button>
                     <a
                       href={syllabusLinks[i] || '#'}
                       target={syllabusLinks[i] ? '_blank' : undefined}
                       rel={syllabusLinks[i] ? 'noopener noreferrer' : undefined}
-                      className="flex-1 min-w-[140px] px-5 py-3 border border-slate-300 text-[#12302F] font-black rounded-full text-sm hover:border-[#1F5A56] hover:text-[#1F5A56] transition-all flex items-center justify-center gap-2"
+                      className="flex-1 min-w-[140px] px-5 py-3 border border-slate-300 text-[#054a4f] font-black rounded-full text-sm hover:border-[#075d63] hover:text-[#075d63] transition-all flex items-center justify-center gap-2"
                     >
                       View Syllabus <ArrowUpRight size={15} />
                     </a>
