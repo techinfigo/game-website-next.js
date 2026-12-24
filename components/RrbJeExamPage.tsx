@@ -542,7 +542,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
       </section>
 
       {/* FULL WIDTH STICKY SUB-NAVIGATION - matches GateExamPage's premium scroller style */}
-      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#054a4f]/95 backdrop-blur-md shadow-lg border-b border-white/5">
+      <div className="sticky top-[72px] md:top-[80px] z-40 w-full bg-[#0f1115]/95 backdrop-blur-md shadow-lg border-b border-white/5">
          <div className="max-w-[1400px] mx-auto px-4 md:px-8">
             <div className="flex items-center justify-between h-16">
                {/* Links Scroller */}
