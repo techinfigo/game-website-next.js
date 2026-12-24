@@ -188,9 +188,9 @@ export default function NonTechHubPage() {
   const cards = useMemo(() => route === 'all' ? examCards : examCards.filter((c) => c.route === route), [route, examCards]);
 
   return (
-    <div className="bg-[#eef2ef] text-[#0f2a2b] font-sans">
+    <div className="bg-[#eef2ef] text-[#054a4f] font-sans">
       {/* ===== Breadcrumb + Hero ===== */}
-      <section className="relative -mt-20 pt-44 md:pt-48 pb-24 overflow-hidden bg-gradient-to-br from-[#06403f] via-[#075d63] to-[#06403f] text-white">
+      <section className="relative -mt-20 pt-44 md:pt-48 pb-24 overflow-hidden bg-gradient-to-br from-[#054a4f] via-[#075d63] to-[#054a4f] text-white">
         <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-[#f2c537]/10 rounded-full blur-[130px] pointer-events-none" />
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 lg:px-12 relative z-10">
           <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 items-center">
@@ -205,7 +205,7 @@ export default function NonTechHubPage() {
                 Reasoning, general awareness, science and maths decide the rank in many engineering exams. Here is where they count, what is open right now, and what to study.
               </p>
               <div className="flex flex-wrap items-center gap-3">
-                <a href="#exams" className="inline-flex items-center gap-2 bg-[#f2c537] text-[#0f2a2b] font-black px-6 py-3.5 rounded-full hover:brightness-105 transition-all">
+                <a href="#exams" className="inline-flex items-center gap-2 bg-[#f2c537] text-[#054a4f] font-black px-6 py-3.5 rounded-full hover:brightness-105 transition-all">
                   See the exams <ArrowDown size={16} />
                 </a>
                 <a href="#course" className="inline-flex items-center gap-2 border border-white/25 text-white font-bold px-6 py-3.5 rounded-full hover:bg-white/10 transition-all">
@@ -222,7 +222,7 @@ export default function NonTechHubPage() {
                     {/* Gradient base is always present underneath, so the hero shows
                         instantly and never flashes blank while the banner loads. */}
                     <div onClick={() => openSlide(activeSrc.link)}
-                      className={`absolute inset-0 bg-gradient-to-br from-[#075d63] via-[#06403f] to-[#0f2a2b] flex items-center justify-center p-8 text-center ${activeSrc.link ? 'cursor-pointer' : ''}`}>
+                      className={`absolute inset-0 bg-gradient-to-br from-[#075d63] via-[#054a4f] to-[#054a4f] flex items-center justify-center p-8 text-center ${activeSrc.link ? 'cursor-pointer' : ''}`}>
                       {!activeSrc.imageUrl && (
                         <span className="text-white/85 font-black text-2xl leading-tight">{activeSrc.title}</span>
                       )}
@@ -254,7 +254,7 @@ export default function NonTechHubPage() {
                           {s.imageUrl ? (
                             <Image src={s.imageUrl} alt="" fill sizes="120px" className="object-cover" />
                           ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-[#075d63] to-[#0f2a2b] flex items-center justify-center p-1.5 text-center">
+                            <div className="w-full h-full bg-gradient-to-br from-[#075d63] to-[#054a4f] flex items-center justify-center p-1.5 text-center">
                               <span className="text-white/70 font-black text-[9px] leading-tight line-clamp-2">{s.title}</span>
                             </div>
                           )}
@@ -381,7 +381,7 @@ export default function NonTechHubPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {PREP.map((p, i) => (
               <div key={p.t} className="bg-white rounded-2xl border border-slate-200 p-5">
-                <div className="w-8 h-8 rounded-full bg-[#f2c537] text-[#0f2a2b] font-black flex items-center justify-center mb-3">{i + 1}</div>
+                <div className="w-8 h-8 rounded-full bg-[#f2c537] text-[#054a4f] font-black flex items-center justify-center mb-3">{i + 1}</div>
                 <h3 className="font-black mb-1">{p.t}</h3>
                 <p className="text-xs text-slate-500 leading-relaxed">{p.d}</p>
               </div>
@@ -392,10 +392,10 @@ export default function NonTechHubPage() {
 
       {/* ===== Course block ===== */}
       <section id="course" className="px-5 md:px-10 lg:px-12 pb-14 scroll-mt-24">
-        <div className="max-w-[1280px] mx-auto rounded-3xl bg-gradient-to-br from-[#06403f] to-[#0f2a2b] text-white p-7 md:p-10 relative overflow-hidden">
+        <div className="max-w-[1280px] mx-auto rounded-3xl bg-gradient-to-br from-[#054a4f] to-[#054a4f] text-white p-7 md:p-10 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#f2c537]/10 rounded-full blur-3xl" />
           <div className="relative z-10 grid lg:grid-cols-[1fr_1.15fr] gap-8 items-stretch lg:pl-8">
-            <a href={COURSE_URL} target="_blank" rel="noopener noreferrer" className="relative block rounded-2xl overflow-hidden border border-white/10 shadow-lg hover:brightness-105 transition-all self-stretch min-h-[260px] bg-[#0b211f]">
+            <a href={COURSE_URL} target="_blank" rel="noopener noreferrer" className="relative block rounded-2xl overflow-hidden border border-white/10 shadow-lg hover:brightness-105 transition-all self-stretch min-h-[260px] bg-[#054a4f]">
               <img src="/beyond-boundaries.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-50" />
               <img src="/beyond-boundaries.webp" alt="Beyond Boundaries: General Studies Mastery Course" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="relative w-full h-full object-contain" />
             </a>
@@ -416,12 +416,12 @@ export default function NonTechHubPage() {
 
               <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2 mb-6">
                 {COURSE_FEATURES.map((f) => (
-                  <div key={f} className="flex items-center gap-2 text-sm text-slate-200"><Check size={15} className="text-[#2dd4bf] shrink-0" /> {f}</div>
+                  <div key={f} className="flex items-center gap-2 text-sm text-slate-200"><Check size={15} className="text-[#075d63] shrink-0" /> {f}</div>
                 ))}
               </div>
 
               <div className="flex flex-wrap items-center gap-3 mb-4">
-                <a href={COURSE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#f2c537] text-[#0f2a2b] font-black px-6 py-3 rounded-xl hover:brightness-105 transition-all">
+                <a href={COURSE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#f2c537] text-[#054a4f] font-black px-6 py-3 rounded-xl hover:brightness-105 transition-all">
                   Choose Your Plan <ArrowRight size={16} />
                 </a>
                 <a href={COURSE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 text-white font-bold px-5 py-3 rounded-xl hover:bg-white/10 transition-all text-sm">

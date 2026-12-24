@@ -319,7 +319,7 @@ const HacksAndStrategiesPage: React.FC = () => {
                <p className="text-slate-500 text-lg mb-10 leading-relaxed">
                   Ready to put these strategies into action? Our resources are designed to help you master these techniques and achieve your engineering goals.
                </p>
-               <a href="/courses" className="bg-[#075d63] text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-[#043f42] transition-all shadow-xl hover:shadow-[#075d63]/30 inline-flex items-center justify-center gap-2 mx-auto group">
+               <a href="/courses" className="bg-[#075d63] text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-[#054a4f] transition-all shadow-xl hover:shadow-[#075d63]/30 inline-flex items-center justify-center gap-2 mx-auto group">
                   Start Your Journey Today <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                </a>
             </div>

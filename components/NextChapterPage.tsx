@@ -137,14 +137,14 @@ export default function NextChapterPage() {
     }
   };
 
-  const fieldCls = 'w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#101821] bg-slate-50/60 focus:bg-white focus:border-[#075d63] outline-none transition-colors';
+  const fieldCls = 'w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-[#054a4f] bg-slate-50/60 focus:bg-white focus:border-[#075d63] outline-none transition-colors';
   const fieldLabel = 'block text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1.5';
 
   return (
-    <div className="bg-[#f3f5f0] text-[#101821] font-sans">
+    <div className="bg-[#f3f5f0] text-[#054a4f] font-sans">
       {/* ===== Hero ===== */}
-      <section className="relative -mt-20 pt-44 md:pt-48 pb-16 md:pb-20 overflow-hidden bg-gradient-to-br from-[#061417] via-[#0a1f1d] to-[#101821] text-white">
-        <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-[#087C70]/15 rounded-full blur-[130px] pointer-events-none" />
+      <section className="relative -mt-20 pt-44 md:pt-48 pb-16 md:pb-20 overflow-hidden bg-gradient-to-br from-[#054a4f] via-[#054a4f] to-[#054a4f] text-white">
+        <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-[#054a4f]/15 rounded-full blur-[130px] pointer-events-none" />
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 lg:px-12 relative z-10">
           <div className="grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
@@ -152,14 +152,14 @@ export default function NextChapterPage() {
                 <span className="text-[10px] font-black uppercase tracking-[0.25em] text-[#f2c537]">GAME · The Next Chapter</span>
               </div>
               <h1 className="text-4xl md:text-6xl font-black leading-[1.03] tracking-tight mb-4">
-                Big questions.<br /><span className="text-[#2dd4bf]">Bigger possibilities.</span>
+                Big questions.<br /><span className="text-[#f2c537]">Bigger possibilities.</span>
               </h1>
-              <p className="text-lg font-bold text-[#2dd4bf]/90 mb-2">Your next chapter starts with understanding.</p>
+              <p className="text-lg font-bold text-slate-200 mb-2">Your next chapter starts with understanding.</p>
               <p className="text-slate-300 max-w-xl mb-7 leading-relaxed">
                 Build your understanding with Gaurav Babu Sir’s Physics lessons on YouTube. Read our short guides and tell us what you would like to learn next.
               </p>
               <div className="flex flex-wrap items-center gap-4">
-                <a href={guideHref('school')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#f2c537] text-[#101821] font-black px-6 py-3.5 rounded-full hover:brightness-105 transition-all">
+                <a href={guideHref('school')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#f2c537] text-[#054a4f] font-black px-6 py-3.5 rounded-full hover:brightness-105 transition-all">
                   <Download size={17} /> Download Starter Guide
                 </a>
                 <a href={playlistUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white/90 font-bold hover:text-white">
@@ -175,7 +175,7 @@ export default function NextChapterPage() {
             {heroEmbedSrc && (
               <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.1 }}
                 className="relative w-full">
-                <div className="absolute -inset-6 bg-[#2dd4bf]/10 rounded-[2rem] blur-2xl pointer-events-none" />
+                <div className="absolute -inset-6 bg-[#075d63]/10 rounded-[2rem] blur-2xl pointer-events-none" />
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black" style={{ aspectRatio: '16 / 9' }}>
                   <iframe
                     src={heroEmbedSrc}
@@ -186,7 +186,7 @@ export default function NextChapterPage() {
                   />
                 </div>
                 <div className="flex justify-center mt-3">
-                  <span className="bg-[#f2c537] text-[#101821] rounded-full px-4 py-1.5 text-[10px] font-black uppercase tracking-widest shadow-lg">Gaurav Sir · Physics lessons</span>
+                  <span className="bg-[#f2c537] text-[#054a4f] rounded-full px-4 py-1.5 text-[10px] font-black uppercase tracking-widest shadow-lg">Gaurav Sir · Physics lessons</span>
                 </div>
               </motion.div>
             )}
@@ -221,7 +221,7 @@ export default function NextChapterPage() {
             <div className="flex flex-wrap gap-2">
               {GOALS.map((g) => (
                 <button key={g} type="button" onClick={() => setGoal(goal === g ? '' : g)}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-bold border transition-all ${goal === g ? 'bg-[#101821] text-white border-[#101821]' : 'bg-white text-slate-700 border-slate-200 hover:border-[#075d63]/40'}`}>
+                  className={`px-4 py-2.5 rounded-xl text-sm font-bold border transition-all ${goal === g ? 'bg-[#054a4f] text-white border-[#054a4f]' : 'bg-white text-slate-700 border-slate-200 hover:border-[#075d63]/40'}`}>
                   {g}
                 </button>
               ))}
@@ -268,7 +268,7 @@ export default function NextChapterPage() {
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <button onClick={submitInterests} disabled={submitting}
-              className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#f2c537] text-[#101821] font-black px-7 py-3 rounded-xl hover:brightness-105 transition-all disabled:opacity-70">
+              className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#f2c537] text-[#054a4f] font-black px-7 py-3 rounded-xl hover:brightness-105 transition-all disabled:opacity-70">
               {submitting ? <><Loader2 size={16} className="animate-spin" /> Submitting…</> : <>Submit <ArrowUpRight size={16} /></>}
             </button>
             <p className="text-xs text-slate-400 leading-relaxed">Submitting shares your interests only. It is not admission, a course booking or a request for guaranteed counselling.</p>
@@ -283,8 +283,8 @@ export default function NextChapterPage() {
           <h2 className="text-2xl md:text-4xl font-black mb-6">Understand your options. Take your next step.</h2>
           <div className="grid md:grid-cols-3 gap-4">
             {GUIDE_CARDS.map((r) => (
-              <div key={r.title} className={`rounded-2xl p-6 flex flex-col ${r.tone === 'dark' ? 'bg-[#101821] text-white' : 'bg-[#e9efe9] text-[#101821]'}`}>
-                <span className={`text-[10px] font-black uppercase tracking-widest mb-3 ${r.tone === 'dark' ? 'text-[#2dd4bf]' : 'text-[#075d63]'}`}>{r.n}</span>
+              <div key={r.title} className={`rounded-2xl p-6 flex flex-col ${r.tone === 'dark' ? 'bg-[#054a4f] text-white' : 'bg-[#e9efe9] text-[#054a4f]'}`}>
+                <span className={`text-[10px] font-black uppercase tracking-widest mb-3 ${r.tone === 'dark' ? 'text-[#075d63]' : 'text-[#075d63]'}`}>{r.n}</span>
                 <h3 className="text-2xl font-black mb-2">{r.title}</h3>
                 <p className={`text-sm mb-5 leading-relaxed ${r.tone === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>{r.desc}</p>
                 <a href={guideHref(r.key)} target="_blank" rel="noopener noreferrer" className={`mt-auto inline-flex items-center gap-1.5 text-sm font-black ${r.tone === 'dark' ? 'text-[#f2c537]' : 'text-[#075d63]'}`}>
@@ -303,13 +303,13 @@ export default function NextChapterPage() {
           <h2 className="text-2xl md:text-4xl font-black mb-6">Find your “aha” moment with Gaurav Sir.</h2>
           <div className="grid md:grid-cols-2 gap-4">
             {/* Physics (dark, featured) — verified playlist */}
-            <div className="rounded-2xl p-6 bg-[#101821] text-white flex flex-col sm:flex-row sm:items-stretch gap-4 min-h-[200px]">
+            <div className="rounded-2xl p-6 bg-[#054a4f] text-white flex flex-col sm:flex-row sm:items-stretch gap-4 min-h-[200px]">
               <div className="flex flex-col justify-between flex-1">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#2dd4bf]">01 / Physics</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#075d63]">01 / Physics</span>
                   <h3 className="text-2xl font-black mt-2 leading-tight">See the idea.<br />Then solve it.</h3>
                 </div>
-                <a href={playlistUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 bg-[#f2c537] text-[#101821] font-black text-sm px-5 py-2.5 rounded-xl hover:brightness-105 transition-all self-start">
+                <a href={playlistUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 bg-[#f2c537] text-[#054a4f] font-black text-sm px-5 py-2.5 rounded-xl hover:brightness-105 transition-all self-start">
                   <Youtube size={16} /> Watch Physics Playlist
                 </a>
               </div>
@@ -317,8 +317,8 @@ export default function NextChapterPage() {
               <div className="flex items-end justify-center sm:items-center shrink-0 sm:w-72 pt-2 sm:pt-0" aria-hidden="true">
                 <svg viewBox="0 0 200 150" className="w-full max-w-[360px] h-auto">
                   {/* axes */}
-                  <line x1="30" y1="14" x2="30" y2="130" stroke="#34d399" strokeOpacity="0.55" strokeWidth="2.5" strokeLinecap="round" />
-                  <line x1="30" y1="130" x2="192" y2="130" stroke="#34d399" strokeOpacity="0.55" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="30" y1="14" x2="30" y2="130" stroke="#075d63" strokeOpacity="0.55" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="30" y1="130" x2="192" y2="130" stroke="#075d63" strokeOpacity="0.55" strokeWidth="2.5" strokeLinecap="round" />
                   {/* projectile parabola */}
                   <path d="M 44 126 C 84 22, 150 22, 188 126" fill="none" stroke="#f2c537" strokeWidth="4" strokeLinecap="round" />
                 </svg>
@@ -327,7 +327,7 @@ export default function NextChapterPage() {
 
             <div className="grid sm:grid-cols-2 gap-4">
               {/* Chemistry */}
-              <div className="rounded-2xl p-6 bg-[#e9efe9] text-[#101821] flex flex-col justify-between">
+              <div className="rounded-2xl p-6 bg-[#e9efe9] text-[#054a4f] flex flex-col justify-between">
                 <div>
                   <span className="text-[10px] font-black uppercase tracking-widest text-[#075d63]">Chemistry</span>
                   <FlaskConical size={22} className="text-[#075d63] mt-3" />
@@ -335,15 +335,15 @@ export default function NextChapterPage() {
                 <button onClick={() => requestSubject('Chemistry')} className="mt-4 inline-flex items-center gap-1 text-xs font-black text-[#075d63] self-start hover:underline">Request this subject <ArrowRight size={13} /></button>
               </div>
               {/* Mathematics */}
-              <div className="rounded-2xl p-6 bg-[#f2c537] text-[#101821] flex flex-col justify-between">
+              <div className="rounded-2xl p-6 bg-[#f2c537] text-[#054a4f] flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#101821]/60">Mathematics</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#054a4f]/60">Mathematics</span>
                   <Sigma size={22} className="mt-3" />
                 </div>
                 <button onClick={() => requestSubject('Mathematics')} className="mt-4 inline-flex items-center gap-1 text-xs font-black self-start hover:underline">Request this subject <ArrowRight size={13} /></button>
               </div>
               {/* Biology (full width) */}
-              <div className="sm:col-span-2 rounded-2xl p-6 bg-[#087C70] text-white flex items-center justify-between">
+              <div className="sm:col-span-2 rounded-2xl p-6 bg-[#054a4f] text-white flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-black uppercase tracking-widest text-white/70">Biology</span>
                   <Leaf size={22} className="text-[#f2c537] mt-2" />
@@ -373,14 +373,14 @@ export default function NextChapterPage() {
 
       {/* ===== For students + parents ===== */}
       <section className="px-5 md:px-10 lg:px-12 pb-14">
-        <div className="max-w-[1280px] mx-auto rounded-3xl bg-gradient-to-br from-[#083a33] to-[#101821] text-white p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+        <div className="max-w-[1280px] mx-auto rounded-3xl bg-gradient-to-br from-[#054a4f] to-[#054a4f] text-white p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#f2c537]/10 rounded-full blur-3xl" />
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-[#f2c537] mb-2"><Lightbulb size={13} /> For students + parents</div>
-            <h2 className="text-2xl md:text-3xl font-black leading-tight">Learning starts with understanding.<br /><span className="text-[#2dd4bf]">Not a course commitment.</span></h2>
+            <h2 className="text-2xl md:text-3xl font-black leading-tight">Learning starts with understanding.<br /><span className="text-[#075d63]">Not a course commitment.</span></h2>
             <p className="text-slate-300 text-sm max-w-lg mt-2">Start with Gaurav Sir’s Physics lessons and our short study guides. Share your interests to help us understand what students need next.</p>
           </div>
-          <button onClick={scrollToForm} className="relative z-10 shrink-0 inline-flex items-center gap-2 bg-[#f2c537] text-[#101821] font-black px-6 py-3.5 rounded-xl hover:brightness-105 transition-all">
+          <button onClick={scrollToForm} className="relative z-10 shrink-0 inline-flex items-center gap-2 bg-[#f2c537] text-[#054a4f] font-black px-6 py-3.5 rounded-xl hover:brightness-105 transition-all">
             Share My Learning Interests <ArrowRight size={16} />
           </button>
         </div>
@@ -394,7 +394,7 @@ export default function NextChapterPage() {
             {faqs.map((f, i) => (
               <div key={i}>
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-4 text-left">
-                  <span className="font-bold text-[#101821]">{f.q}</span>
+                  <span className="font-bold text-[#054a4f]">{f.q}</span>
                   <ChevronDown size={18} className={`shrink-0 text-[#075d63] transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
                 </button>
                 {openFaq === i && (
@@ -420,12 +420,12 @@ export default function NextChapterPage() {
             <div className="w-14 h-14 rounded-full bg-[#075d63]/10 text-[#075d63] flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 size={28} />
             </div>
-            <h3 className="text-xl font-black text-[#101821] mb-2">Thank you</h3>
+            <h3 className="text-xl font-black text-[#054a4f] mb-2">Thank you</h3>
             <p className="text-sm text-slate-600 leading-relaxed mb-6">
               Your interests have been shared with GAME. You can continue learning through Gaurav Sir’s available Physics lessons on YouTube.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <a href={playlistUrl} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-2 bg-[#f2c537] text-[#101821] font-black px-5 py-3 rounded-xl hover:brightness-105 transition-all">
+              <a href={playlistUrl} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-2 bg-[#f2c537] text-[#054a4f] font-black px-5 py-3 rounded-xl hover:brightness-105 transition-all">
                 <Youtube size={17} /> Watch Physics on YouTube
               </a>
               <button onClick={() => setThanksOpen(false)} className="flex-1 inline-flex items-center justify-center font-bold text-slate-600 border border-slate-200 px-5 py-3 rounded-xl hover:bg-slate-50 transition-all">
