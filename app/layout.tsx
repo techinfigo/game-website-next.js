@@ -11,6 +11,7 @@ import FaviconManager from '@/components/FaviconManager';
 
 import { AuthProvider } from '@/providers/AuthProvider';
 import MotionProvider from '@/components/MotionProvider';
+import ReferralCapture from '@/components/ReferralCapture';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -82,6 +83,7 @@ export default function RootLayout({
             </main>
             <Footer />
             <LoginModalWrapper />
+            <ReferralCapture />
             <FloatingActions />
             <AnnouncementPopup />
           </MotionProvider>

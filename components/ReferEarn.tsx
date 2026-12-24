@@ -1,27 +1,60 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Gift, Copy, Share2, Check, Users, Sparkles, ArrowRight, Wallet } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
+import { useAuth } from '@/providers/AuthProvider';
+import { loadFirebase } from '@/lib/loadFirebase';
+
+const SITE = 'https://www.gameacademy.in';
 
 const ReferEarn: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const settings = useSiteSettings();
-  const referralCode = settings.referralCode || 'GAME2025';
+  const { isLoggedIn, openLogin } = useAuth() as any;
+
+  const [personalCode, setPersonalCode] = useState<string>('');
   const reward = settings.referralReward || 'Rs. 500 OFF';
-  const rewardNote = settings.referralRewardNote || 'On next course purchase';
+  const rewardNote = settings.referralRewardNote || 'On your next PDF purchase';
   const description = settings.referralDescription ||
-    'Knowledge grows when shared. Invite your friends to GAME Academy. When they enroll, you both get Rs. 500 OFF and premium study kits.';
+    'Knowledge grows when shared. Invite your friends to GAME Academy. When your friend registers with your link, you both get Rs. 500 OFF.';
+
+  // Load (or create) this student's own referral code once they're signed in.
+  useEffect(() => {
+    if (!isLoggedIn) { setPersonalCode(''); return; }
+    let active = true;
+    (async () => {
+      try {
+        const { auth } = await loadFirebase();
+        const current = auth.currentUser;
+        if (!current) return;
+        const idToken = await current.getIdToken();
+        const res = await fetch('/api/referral/ensure-code', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (active && data?.code) setPersonalCode(data.code);
+      } catch (_) {}
+    })();
+    return () => { active = false; };
+  }, [isLoggedIn]);
+
+  const referralCode = personalCode || '••••••';
+  const shareLink = personalCode ? `${SITE}/?ref=${personalCode}` : SITE;
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(referralCode);
+    if (!personalCode) { openLogin?.(); return; }
+    navigator.clipboard.writeText(shareLink);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleShare = () => {
-    const text = `Join GAME Academy with my referral code ${referralCode} and we both get ${reward}! Enroll here: https://www.gameacademy.in/courses`;
+    if (!personalCode) { openLogin?.(); return; }
+    const text = `Join GAME Academy with my link and we both get ${reward}! Register here: ${shareLink}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -83,13 +116,13 @@ const ReferEarn: React.FC = () => {
                       {/* Code Box */}
                       <div className="flex-1 bg-slate-50 p-2 rounded-xl border border-slate-200 border-dashed flex items-center justify-between group hover:border-gameTeal hover:bg-teal-50/30 transition-colors">
                          <div className="px-3">
-                            <span className="text-[9px] uppercase font-black text-slate-400 block tracking-wider mb-0.5">Your Code</span>
+                            <span className="text-[9px] uppercase font-black text-slate-400 block tracking-wider mb-0.5">{personalCode ? 'Your Code' : 'Log in to get your code'}</span>
                             <span className="font-mono font-black text-lg text-slate-900 tracking-wider">{referralCode}</span>
                          </div>
-                         <button 
+                         <button
                             onClick={handleCopy}
                             className="bg-white w-9 h-9 rounded-lg shadow-sm border border-slate-200 flex items-center justify-center text-slate-600 hover:text-gameTeal hover:border-gameTeal transition-all active:scale-90"
-                            title="Copy Code"
+                            title={personalCode ? 'Copy your link' : 'Log in'}
                          >
                             {copied ? <Check size={16} className="text-green-600" /> : <Copy size={16} />}
                          </button>
