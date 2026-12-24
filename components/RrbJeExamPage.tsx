@@ -416,7 +416,7 @@ const RrbJeExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content
 
                   <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-[1.05] tracking-tighter text-left">
                      Accelerate Your <br/>
-                     <span className="text-gameTeal">Railway Career</span>
+                     <span className="text-gameGold">Railway Career</span>
                   </h1>
 
                   <p className="text-base md:text-lg text-slate-400 max-w-xl mb-6 leading-relaxed font-bold text-left">

@@ -1029,7 +1029,7 @@ const GateExamPage: React.FC<{ content?: ExamPageContent | null }> = ({ content 
 
                   <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-[1.05] tracking-tighter text-left">
                      Your Gateway to <br/>
-                     <span className="text-gameTeal">Big Opportunities</span>
+                     <span className="text-gameGold">Big Opportunities</span>
                   </h1>
 
                   <p className="text-base md:text-lg text-slate-400 max-w-xl mb-6 leading-relaxed font-bold text-left">

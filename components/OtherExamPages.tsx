@@ -114,7 +114,7 @@ export const StateAeJeExamPage: React.FC = () => {
 
                   <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-[1.05] tracking-tighter text-left">
                      Serve Your State <br/>
-                     <span className="text-gameTeal">as an Engineer</span>
+                     <span className="text-gameGold">as an Engineer</span>
                   </h1>
 
                   <p className="text-base md:text-lg text-slate-400 max-w-xl mb-6 leading-relaxed font-bold text-left">
