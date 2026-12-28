@@ -76,6 +76,7 @@ const MentorshipModal: React.FC<Props> = ({ isOpen, onClose }) => {
         amount: data.amount,
         currency: data.currency || 'INR',
         name: 'GAME Academy',
+        image: 'https://www.gameacademy.in/game-logo-square.png',
         description: '1:1 Mentorship with Gaurav Babu Sir',
         prefill: { name: data.name, email: data.email, contact: data.phone },
         theme: { color: '#075d63' },
