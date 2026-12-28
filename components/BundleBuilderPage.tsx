@@ -103,6 +103,7 @@ export default function BundleBuilderPage({ config }: { config: BundleConfig }) 
         amount: order.amount,
         currency: order.currency || 'INR',
         name: 'GAME Academy',
+        image: 'https://www.gameacademy.in/game-logo-square.png',
         description: `Bundle of ${order.count} PDFs`,
         order_id: order.orderId,
         prefill: {
