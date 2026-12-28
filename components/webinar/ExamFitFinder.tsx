@@ -72,6 +72,23 @@ export default function ExamFitFinder({
     setStep(next);
   };
 
+  // "What are you aiming for?" allows picking more than one exam.
+  const selectedExams = useMemo(
+    () => (ans.targetExam ? ans.targetExam.split(', ').filter(Boolean) : []),
+    [ans.targetExam]
+  );
+  const toggleExam = (value: string) => {
+    setAns((prev) => {
+      const cur = prev.targetExam ? prev.targetExam.split(', ').filter(Boolean) : [];
+      const next = cur.includes(value) ? cur.filter((x) => x !== value) : [...cur, value];
+      return { ...prev, targetExam: next.join(', ') };
+    });
+  };
+  const confirmExams = () => {
+    if (!selectedExams.length) return;
+    pick('targetExam', selectedExams.join(', '), 3, 'exam');
+  };
+
   const submit = async () => {
     setError('');
     const digits = whatsapp.replace(/\D/g, '');
@@ -135,11 +152,21 @@ export default function ExamFitFinder({
 
       {step === 2 && (
         <>
-          <h3 className="text-xl font-black text-slate-900 mb-3">{content.q3Question}</h3>
+          <h3 className="text-xl font-black text-slate-900 mb-1">{content.q3Question}</h3>
+          <p className="text-xs font-bold text-slate-400 mb-3">You can pick more than one.</p>
           <div className="grid grid-cols-2 gap-2.5">
-            {content.q3Chips.map((e) => <button key={e} className={chip(false)} onClick={() => pick('targetExam', e, 3, 'exam')}>{e}</button>)}
+            {content.q3Chips.map((e) => <button key={e} className={chip(selectedExams.includes(e))} onClick={() => toggleExam(e)}>{e}</button>)}
           </div>
-          <button onClick={() => setStep(1)} className="mt-3 text-sm font-bold text-[#075d63] underline">Back</button>
+          <div className="flex items-center gap-3 mt-4">
+            <button onClick={() => setStep(1)} className="text-sm font-bold text-[#075d63] underline">Back</button>
+            <button
+              onClick={confirmExams}
+              disabled={!selectedExams.length}
+              className="ml-auto bg-[#f2c537] text-[#054a4f] font-black text-sm py-2.5 px-6 rounded-xl hover:brightness-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+            >
+              Next <ChevronRight size={16} />
+            </button>
+          </div>
         </>
       )}
 
