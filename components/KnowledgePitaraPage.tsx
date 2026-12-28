@@ -5,11 +5,27 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useResources, Resource } from '@/hooks/useResources';
 import { usePaidPdfs } from '@/hooks/usePaidPdfs';
+import { useAuth } from '@/providers/AuthProvider';
+import { loadFirebase } from '@/lib/loadFirebase';
+import { computeBundlePricing, sortedTiers, DEFAULT_BUNDLE_CONFIG, type BundleConfig } from '@/lib/bundleConfig';
 import {
   BookOpen, FileText, Video, PenTool, Sparkles, Layout,
   ArrowRight, Download, Search, SlidersHorizontal,
-  X, ShoppingBag, Layers, PlayCircle, RotateCcw, Package
+  X, ShoppingBag, Layers, PlayCircle, RotateCcw, Package,
+  Check, Plus, Loader2, PartyPopper
 } from 'lucide-react';
+
+function loadRazorpay(): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined') return resolve(false);
+    if ((window as any).Razorpay) return resolve(true);
+    const s = document.createElement('script');
+    s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.body.appendChild(s);
+  });
+}
 
 // Canonical resource-type labels (approved design).
 const CANON_TYPES = ['Revision Notes', 'Lecture Notes', 'Formula Sheets', 'Question Banks', 'PYQ Booklets', 'Videos'] as const;
@@ -115,10 +131,94 @@ const ChevronDown = () => (
   </svg>
 );
 
-const KnowledgePitaraPage: React.FC = () => {
+const KnowledgePitaraPage: React.FC<{ bundleConfig?: BundleConfig }> = ({ bundleConfig = DEFAULT_BUNDLE_CONFIG }) => {
   const { resources, loading: freeLoading } = useResources();
   const { pdfs: paidPdfs, loading: paidLoading } = usePaidPdfs();
   const loading = freeLoading || paidLoading;
+
+  // ---- Bundle selection (same logic as the dedicated bundle builder) ----
+  const { isLoggedIn, user, openLogin } = useAuth();
+  const tiers = sortedTiers(bundleConfig.tiers);
+  const topTier = tiers[tiers.length - 1];
+  const [selected, setSelected] = useState<Set<string>>(new Set()); // real pdf ids
+  const [busy, setBusy] = useState(false);
+  const [bundleMsg, setBundleMsg] = useState<string | null>(null);
+  const [bundleDone, setBundleDone] = useState<number | null>(null);
+
+  const priceById = useMemo(() => {
+    const m = new Map<string, number>();
+    paidPdfs.forEach((p) => m.set(p.id, p.price || 0));
+    return m;
+  }, [paidPdfs]);
+  const pricing = useMemo(
+    () => computeBundlePricing(Array.from(selected).map((id) => priceById.get(id) || 0), tiers),
+    [selected, priceById, tiers]
+  );
+  const toggleSelect = (realId: string) =>
+    setSelected((prev) => { const n = new Set(prev); n.has(realId) ? n.delete(realId) : n.add(realId); return n; });
+  const clearBundle = () => setSelected(new Set());
+
+  async function buyBundle() {
+    setBundleMsg(null);
+    if (selected.size === 0) { setBundleMsg('Please add at least one PDF.'); return; }
+    if (!isLoggedIn || !user) { openLogin(); return; }
+    setBusy(true);
+    try {
+      const ok = await loadRazorpay();
+      if (!ok) throw new Error('Could not load the payment window. Check your connection.');
+      const idToken = await (user as any).getIdToken();
+      const orderRes = await fetch('/api/payments/create-bundle-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken, pdfIds: Array.from(selected) }),
+      });
+      const order = await orderRes.json();
+      if (!orderRes.ok) throw new Error(order?.error || 'Could not start the payment.');
+
+      const rzp = new (window as any).Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency || 'INR',
+        name: 'GAME Academy',
+        image: 'https://www.gameacademy.in/game-logo-square.png',
+        description: `Bundle of ${order.count} PDFs`,
+        order_id: order.orderId,
+        prefill: {
+          name: (user as any).displayName || '',
+          email: (user as any).email || '',
+          contact: ((user as any).phoneNumber || '').replace('+91', ''),
+        },
+        theme: { color: '#075d63' },
+        handler: async (resp: any) => {
+          try {
+            const vRes = await fetch('/api/payments/verify-bundle', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                idToken,
+                razorpay_order_id: resp.razorpay_order_id,
+                razorpay_payment_id: resp.razorpay_payment_id,
+                razorpay_signature: resp.razorpay_signature,
+              }),
+            });
+            const v = await vRes.json();
+            if (!vRes.ok || !v.success) throw new Error(v?.error || 'Payment verification failed.');
+            setBundleDone(order.count);
+            clearBundle();
+          } catch (e: any) {
+            setBundleMsg(e?.message || 'Payment verification failed. If money was deducted, contact support.');
+          } finally {
+            setBusy(false);
+          }
+        },
+        modal: { ondismiss: () => setBusy(false) },
+      });
+      rzp.open();
+    } catch (e: any) {
+      setBundleMsg(e?.message || 'Something went wrong. Please try again.');
+      setBusy(false);
+    }
+  }
 
   // ---- Filter state (persisted in the URL) ----
   const [q, setQ] = useState('');
@@ -330,7 +430,7 @@ const KnowledgePitaraPage: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#f3f7f5] font-sans text-slate-900">
+    <div className={`min-h-screen bg-[#f3f7f5] font-sans text-slate-900 ${selected.size > 0 ? 'pb-28' : ''}`}>
       {/* ===== Hero ===== */}
       <section className="relative pt-28 md:pt-36 pb-20 md:pb-24 overflow-hidden bg-gradient-to-br from-slate-900 via-[#0f172a] to-slate-900 text-white">
         <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-[#075d63]/15 rounded-full blur-[120px] pointer-events-none" />
@@ -553,8 +653,19 @@ const KnowledgePitaraPage: React.FC = () => {
                 </div>
               ) : (
                 <>
-                  <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                    {shown.map((item, i) => <Card key={item.id} item={item} index={i} />)}
+                  <div id="pick-pdfs" className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                    {shown.map((item, i) => {
+                      const realId = item.id.replace('pdf-', '');
+                      return (
+                        <Card
+                          key={item.id}
+                          item={item}
+                          index={i}
+                          isSelected={item.kind === 'paid' && selected.has(realId)}
+                          onToggleSelect={() => toggleSelect(realId)}
+                        />
+                      );
+                    })}
                   </div>
 
                   {visible < filtered.length && (
@@ -580,12 +691,12 @@ const KnowledgePitaraPage: React.FC = () => {
                 <div className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-[#f2c537] mb-2">
                   <Package size={14} /> Resource Bundles
                 </div>
-                <h3 className="text-2xl md:text-3xl font-black mb-2">One subject. A complete revision pack.</h3>
-                <p className="text-teal-100 max-w-lg">Group compatible notes, formulas and practice PDFs into a single bundle and save.</p>
+                <h3 className="text-2xl md:text-3xl font-black mb-2">Build your own bundle. Watch the price drop.</h3>
+                <p className="text-teal-100 max-w-lg">Tap “Add to bundle” on any PDFs below — the more you add, the bigger the discount on every PDF.</p>
               </div>
-              <Link href="/resources/bundle" className="shrink-0 inline-flex items-center gap-2 bg-[#f2c537] text-black font-black px-6 py-3.5 rounded-xl hover:brightness-105 transition-all">
-                <Layers size={18} /> Explore Bundles
-              </Link>
+              <a href="#pick-pdfs" className="shrink-0 inline-flex items-center gap-2 bg-[#f2c537] text-black font-black px-6 py-3.5 rounded-xl hover:brightness-105 transition-all">
+                <Layers size={18} /> Pick your PDFs
+              </a>
             </div>
           </div>
 
@@ -624,12 +735,55 @@ const KnowledgePitaraPage: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* ===== Sticky bundle bar (shows once at least one PDF is added) ===== */}
+      {selected.size > 0 && bundleDone === null && (
+        <div className="fixed bottom-0 inset-x-0 z-40 bg-[#06403f] text-white border-t border-white/10">
+          <div className="max-w-[1180px] mx-auto px-5 md:px-8 py-3 flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <div className="font-black text-sm">{pricing.count} PDF{pricing.count > 1 ? 's' : ''} in bundle{pricing.discountPct > 0 ? ` · ${pricing.discountPct}% off` : ''}</div>
+              {pricing.count > 0 && (
+                <div className="text-[11px] text-teal-200 truncate">
+                  ₹{pricing.perPdf} per PDF
+                  {pricing.nextTier ? ` · add ${pricing.nextTier.minPdfs - pricing.count} more for ${pricing.nextTier.discountPct}% off` : ''}
+                </div>
+              )}
+              {bundleMsg && <div className="text-[11px] text-red-300 mt-0.5">{bundleMsg}</div>}
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <button onClick={clearBundle} className="hidden sm:inline text-[11px] font-bold text-teal-200 hover:text-white underline">Clear</button>
+              <div className="text-right">
+                {pricing.discountAmount > 0 && <div className="text-[11px] text-teal-200"><span className="line-through">₹{pricing.subtotal.toLocaleString('en-IN')}</span> · save ₹{pricing.discountAmount.toLocaleString('en-IN')}</div>}
+                <div className="text-xl font-black leading-none">₹{pricing.total.toLocaleString('en-IN')}</div>
+              </div>
+              <button onClick={buyBundle} disabled={busy} className="bg-[#f2c537] text-[#06403f] font-black px-5 sm:px-6 py-3 rounded-full hover:brightness-105 disabled:opacity-50 flex items-center gap-2">
+                {busy ? <Loader2 className="animate-spin" size={16} /> : <ShoppingBag size={16} />} {isLoggedIn ? 'Buy bundle' : 'Login & buy'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ===== Bundle success ===== */}
+      {bundleDone !== null && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center px-5" onClick={() => setBundleDone(null)}>
+          <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center max-w-md" onClick={(e) => e.stopPropagation()}>
+            <div className="w-16 h-16 rounded-full bg-[#075d63]/10 text-[#075d63] flex items-center justify-center mx-auto mb-4"><PartyPopper size={30} /></div>
+            <h2 className="text-2xl font-black text-[#0f2a2b] mb-2">Bundle unlocked!</h2>
+            <p className="text-slate-500 mb-6">{bundleDone} PDFs have been added to your account. Open the portal to read them anytime.</p>
+            <div className="flex flex-col gap-3">
+              <a href="https://courses.gameacademy.in" target="_blank" rel="noopener noreferrer" className="bg-[#075d63] text-white font-black px-6 py-3.5 rounded-xl hover:bg-[#054a4f]">Go to my PDFs</a>
+              <button onClick={() => setBundleDone(null)} className="text-sm font-bold text-slate-500 hover:text-[#075d63]">Keep browsing</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
 
 // ---- Resource card ----
-function Card({ item, index }: { item: Item; index: number }) {
+function Card({ item, index, isSelected = false, onToggleSelect }: { item: Item; index: number; isSelected?: boolean; onToggleSelect?: () => void }) {
   const isPaid = item.kind === 'paid';
   const Icon = iconForType(item.rtype);
   const open = (url: string) => { if (url) window.open(url, '_blank', 'noopener,noreferrer'); };
@@ -639,7 +793,7 @@ function Card({ item, index }: { item: Item; index: number }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.3) }}
-      className="group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden"
+      className={`group bg-white rounded-2xl border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden ${isSelected ? 'border-[#f2c537] ring-2 ring-[#f2c537]' : 'border-slate-200'}`}
     >
       {/* Cover */}
       <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
@@ -681,11 +835,19 @@ function Card({ item, index }: { item: Item; index: number }) {
           </div>
         )}
 
-        <div className="mt-auto pt-4 border-t border-dashed border-slate-200">
+        <div className="mt-auto pt-4 border-t border-dashed border-slate-200 space-y-2">
           {isPaid ? (
-            <Link href={item.openLink} className="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 text-white text-sm font-black rounded-xl px-3 py-3 hover:bg-[#f2c537] hover:text-black transition-all">
-              <ShoppingBag size={15} /> View &amp; Buy PDF
-            </Link>
+            <>
+              <button
+                onClick={onToggleSelect}
+                className={`w-full inline-flex items-center justify-center gap-1.5 text-sm font-black rounded-xl px-3 py-3 transition-all ${isSelected ? 'bg-[#06403f] text-white' : 'bg-[#f2c537] text-black hover:brightness-105'}`}
+              >
+                {isSelected ? <><Check size={15} /> Added to bundle</> : <><Plus size={15} /> Add to bundle</>}
+              </button>
+              <Link href={item.openLink} className="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 text-white text-sm font-black rounded-xl px-3 py-3 hover:bg-slate-800 transition-all">
+                <ShoppingBag size={15} /> View &amp; Buy single
+              </Link>
+            </>
           ) : (
             <button onClick={() => open(item.openLink)} className="w-full inline-flex items-center justify-center gap-1.5 bg-[#075d63] text-white text-sm font-black rounded-xl px-3 py-3 hover:bg-[#f2c537] hover:text-black transition-all">
               <Download size={15} /> Download Free
