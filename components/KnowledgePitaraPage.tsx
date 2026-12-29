@@ -141,9 +141,36 @@ const KnowledgePitaraPage: React.FC<{ bundleConfig?: BundleConfig }> = ({ bundle
   const tiers = sortedTiers(bundleConfig.tiers);
   const topTier = tiers[tiers.length - 1];
   const [selected, setSelected] = useState<Set<string>>(new Set()); // real pdf ids
+  const [ownedIds, setOwnedIds] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [bundleMsg, setBundleMsg] = useState<string | null>(null);
   const [bundleDone, setBundleDone] = useState<number | null>(null);
+
+  // Which PDFs the student already owns — so we don't let them add (and charge
+  // for) a PDF they already have. Keeps the bar in step with what's charged.
+  useEffect(() => {
+    if (!isLoggedIn || !user) { setOwnedIds(new Set()); return; }
+    let active = true;
+    (async () => {
+      try {
+        const { auth } = await loadFirebase();
+        const current = auth.currentUser;
+        if (!current) return;
+        const idToken = await current.getIdToken();
+        const res = await fetch('/api/my-pdf-ids', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (active && Array.isArray(data?.ids)) {
+          setOwnedIds(new Set(data.ids));
+          setSelected((prev) => { const n = new Set(prev); data.ids.forEach((id: string) => n.delete(id)); return n; });
+        }
+      } catch (_) {}
+    })();
+    return () => { active = false; };
+  }, [isLoggedIn, user]);
 
   const priceById = useMemo(() => {
     const m = new Map<string, number>();
@@ -154,8 +181,10 @@ const KnowledgePitaraPage: React.FC<{ bundleConfig?: BundleConfig }> = ({ bundle
     () => computeBundlePricing(Array.from(selected).map((id) => priceById.get(id) || 0), tiers),
     [selected, priceById, tiers]
   );
-  const toggleSelect = (realId: string) =>
+  const toggleSelect = (realId: string) => {
+    if (ownedIds.has(realId)) return;
     setSelected((prev) => { const n = new Set(prev); n.has(realId) ? n.delete(realId) : n.add(realId); return n; });
+  };
   const clearBundle = () => setSelected(new Set());
 
   async function buyBundle() {
@@ -662,6 +691,7 @@ const KnowledgePitaraPage: React.FC<{ bundleConfig?: BundleConfig }> = ({ bundle
                           item={item}
                           index={i}
                           isSelected={item.kind === 'paid' && selected.has(realId)}
+                          isOwned={item.kind === 'paid' && ownedIds.has(realId)}
                           onToggleSelect={() => toggleSelect(realId)}
                         />
                       );
@@ -783,7 +813,7 @@ const KnowledgePitaraPage: React.FC<{ bundleConfig?: BundleConfig }> = ({ bundle
 };
 
 // ---- Resource card ----
-function Card({ item, index, isSelected = false, onToggleSelect }: { item: Item; index: number; isSelected?: boolean; onToggleSelect?: () => void }) {
+function Card({ item, index, isSelected = false, isOwned = false, onToggleSelect }: { item: Item; index: number; isSelected?: boolean; isOwned?: boolean; onToggleSelect?: () => void }) {
   const isPaid = item.kind === 'paid';
   const Icon = iconForType(item.rtype);
   const open = (url: string) => { if (url) window.open(url, '_blank', 'noopener,noreferrer'); };
@@ -837,6 +867,11 @@ function Card({ item, index, isSelected = false, onToggleSelect }: { item: Item;
 
         <div className="mt-auto pt-4 border-t border-dashed border-slate-200 space-y-2">
           {isPaid ? (
+            isOwned ? (
+              <div className="w-full inline-flex items-center justify-center gap-1.5 text-sm font-black rounded-xl px-3 py-3 bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <Check size={15} /> Already owned
+              </div>
+            ) : (
             <>
               <button
                 onClick={onToggleSelect}
@@ -848,6 +883,7 @@ function Card({ item, index, isSelected = false, onToggleSelect }: { item: Item;
                 <ShoppingBag size={15} /> View &amp; Buy single
               </Link>
             </>
+            )
           ) : (
             <button onClick={() => open(item.openLink)} className="w-full inline-flex items-center justify-center gap-1.5 bg-[#075d63] text-white text-sm font-black rounded-xl px-3 py-3 hover:bg-[#f2c537] hover:text-black transition-all">
               <Download size={15} /> Download Free
