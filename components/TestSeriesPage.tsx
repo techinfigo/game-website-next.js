@@ -210,9 +210,6 @@ export default function TestSeriesPage({ content }: { content?: TestSeriesConten
 
       {/* ===== Spotlight on our Results (shared AchieversSection, as on the home page) ===== */}
       <AchieversSection />
-      <section className="px-5 md:px-10 lg:px-12 pb-14">
-        <div className="max-w-[1280px] mx-auto flex justify-center"><PortalButton /></div>
-      </section>
 
       {/* ===== FAQ ===== */}
       <section className="px-5 md:px-10 lg:px-12 pb-14">
