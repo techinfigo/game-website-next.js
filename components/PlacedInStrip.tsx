@@ -65,7 +65,7 @@ const PlacedInStrip: React.FC = () => {
   };
 
   return (
-    <div className="py-12 bg-gameTeal border-y border-white/5 relative overflow-hidden">
+    <div className="py-12 bg-[#0f1115] border-y border-white/5 relative overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-8 md:px-10 lg:px-12 mb-8">
         <div className="flex items-center gap-4">
           <div className="h-px bg-white/10 flex-grow" />
@@ -99,8 +99,8 @@ const PlacedInStrip: React.FC = () => {
           ))}
         </div>
       </div>
-      <div className="absolute top-0 left-0 w-32 h-full bg-gradient-to-r from-gameTeal to-transparent z-10 pointer-events-none" />
-      <div className="absolute top-0 right-0 w-32 h-full bg-gradient-to-l from-gameTeal to-transparent z-10 pointer-events-none" />
+      <div className="absolute top-0 left-0 w-32 h-full bg-gradient-to-r from-[#0f1115] to-transparent z-10 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-32 h-full bg-gradient-to-l from-[#0f1115] to-transparent z-10 pointer-events-none" />
     </div>
   );
 };
