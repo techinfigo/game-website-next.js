@@ -130,10 +130,6 @@ export default function TestSeriesPage({ content }: { content?: TestSeriesConten
               </div>
             ))}
           </div>
-          <div className="bg-[#fff8e1] border border-[#f2c537]/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <span className="flex items-center gap-2 text-sm font-bold text-[#7a5b00]"><Lock size={15} /> {c.bannerText}</span>
-            <a href={c.portalUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-1.5 text-sm font-black text-[#075d63] hover:underline">{c.bannerCta} <ArrowUpRight size={15} /></a>
-          </div>
         </div>
       </section>
 
