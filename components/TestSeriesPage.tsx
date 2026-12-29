@@ -53,7 +53,6 @@ export default function TestSeriesPage({ content }: { content?: TestSeriesConten
               <p className="text-slate-200 text-lg max-w-xl mb-7 leading-relaxed">{c.heroSubtitle}</p>
               <div className="flex flex-wrap items-center gap-4">
                 <PortalButton />
-                <span className="text-sm text-teal-100">{c.heroEnrolledText} <a href={c.portalUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline hover:text-white">Sign in on the portal.</a></span>
               </div>
             </motion.div>
 
