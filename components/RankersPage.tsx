@@ -4,6 +4,7 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import PlacedInStrip from './PlacedInStrip';
 import { motion } from 'framer-motion';
 import {
   ArrowRight, ChevronLeft, ChevronRight
@@ -853,6 +854,9 @@ const RankersPage: React.FC = () => {
       </section>
 
       <TestimonialsText />
+
+      {/* Our Achievers Are Placed In — placement logos */}
+      <PlacedInStrip />
 
       <RankersCTA />
 
