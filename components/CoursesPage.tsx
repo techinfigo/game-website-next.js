@@ -11,6 +11,7 @@ import FacultyShowcase from './FacultyShowcase';
 import SpecialOffer from './SpecialOffer';
 import GBVideos from './GBVideos';
 import ReferEarn from './ReferEarn';
+import PlacedInStrip from './PlacedInStrip';
 import FAQCourse from './FAQCourse';
 import TestimonialsText from './TestimonialsText';
 import CourseHelpSection from './CourseHelpSection';
@@ -68,6 +69,9 @@ const CoursesPage: React.FC<{ banners?: CourseBanner[] }> = ({ banners = [] }) =
 
       {/* 13. FAQCourse (Course-specific FAQs) */}
       <FAQCourse />
+
+      {/* Our Achievers Are Placed In — placement logos */}
+      <PlacedInStrip />
 
       {/* 14. FinalCTA (Bottom "Start Your Journey" call to action) */}
       <FinalCTA />

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
+import PlacedInStrip from './PlacedInStrip';
 import { 
   ArrowRight, Bell, Sparkles, Send, Briefcase, 
   Clock, ClipboardList, BellRing, Settings2, Headphones,
@@ -1270,6 +1271,9 @@ const JobNotificationsPage: React.FC<JobNotificationsPageProps> = ({ isLoggedIn,
             </motion.div>
          </div>
       </section>
+
+      {/* Our Achievers Are Placed In — placement logos */}
+      <PlacedInStrip />
 
     </div>
   );
