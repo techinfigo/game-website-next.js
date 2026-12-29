@@ -80,7 +80,7 @@ const SpecialOffer: React.FC = () => {
                    {offer.badge}
                 </div>
 
-                <h2 className="text-4xl md:text-5xl font-black mb-3 leading-[1.1] tracking-tight relative z-10 [text-wrap:balance]">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-3 leading-[1.1] tracking-tight relative z-10 [text-wrap:balance] break-words [overflow-wrap:anywhere]">
                    {offer.title}
                 </h2>
 
