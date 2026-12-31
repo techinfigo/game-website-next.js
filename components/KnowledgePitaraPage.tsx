@@ -232,8 +232,17 @@ const KnowledgePitaraPage: React.FC<{ bundleConfig?: BundleConfig }> = ({ bundle
             });
             const v = await vRes.json();
             if (!vRes.ok || !v.success) throw new Error(v?.error || 'Payment verification failed.');
-            setBundleDone(order.count);
             clearBundle();
+            const qs = new URLSearchParams({
+              item: `Bundle of ${order.count} PDF${order.count > 1 ? 's' : ''}`,
+              label: 'PDF Bundle',
+              amount: String(order.total ?? ''),
+              order: order.orderId || '',
+              paid: 'Razorpay',
+              name: ((user as any)?.displayName || '').split(' ')[0] || '',
+            });
+            window.location.href = `/thank-you?${qs.toString()}`;
+            return;
           } catch (e: any) {
             setBundleMsg(e?.message || 'Payment verification failed. If money was deducted, contact support.');
           } finally {
