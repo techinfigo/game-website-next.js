@@ -21,7 +21,6 @@ const ThankYouPage: React.FC = () => {
   const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
   const waChat = settings.whatsappChat || 'https://wa.me/919027615394';
-  const waNumber = '+91 90276 15394';
   const appLink = settings.androidAppLink || '#';
 
   const Step = ({ n, text, done }: { n: number; text: string; done?: boolean }) => (
@@ -35,20 +34,9 @@ const ThankYouPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#f3efe4] font-sans text-slate-900">
-      {/* Header */}
-      <header className="bg-[#0f1115] text-white">
-        <div className="max-w-[1180px] mx-auto px-5 md:px-8 py-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-lg bg-[#f2c537] text-black font-black flex items-center justify-center text-sm">G</span>
-            <span className="font-black">GAME Academy</span>
-          </div>
-          <a href={waChat} target="_blank" rel="noopener noreferrer" className="text-xs md:text-sm text-slate-300 hover:text-white">Need help? WhatsApp {waNumber}</a>
-        </div>
-      </header>
-
-      <main className="max-w-[1180px] mx-auto px-4 md:px-8 pb-16">
+      <main className="max-w-[1180px] mx-auto px-4 md:px-8 pt-8 md:pt-10 pb-16">
         {/* Success card */}
-        <div className="bg-white rounded-3xl shadow-[0_20px_60px_-20px_rgba(0,0,0,0.25)] -mt-6 md:mt-8 p-6 md:p-10 relative">
+        <div className="bg-white rounded-3xl shadow-[0_20px_60px_-20px_rgba(0,0,0,0.25)] p-6 md:p-10 relative">
           {/* Steps */}
           <div className="flex items-center justify-center gap-3 md:gap-6 flex-wrap mb-8">
             <Step n={1} text="Order confirmed" done />
@@ -131,13 +119,6 @@ const ThankYouPage: React.FC = () => {
           </div>
         </div>
       </main>
-
-      <footer className="bg-[#0f1115] text-slate-400 text-xs">
-        <div className="max-w-[1180px] mx-auto px-5 md:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-2">
-          <span>GAME Academy · gameacademy.in · Enquiry {waNumber}</span>
-          <span>By Gaurav Babu Sir, 14+ years of teaching</span>
-        </div>
-      </footer>
     </div>
   );
 };
