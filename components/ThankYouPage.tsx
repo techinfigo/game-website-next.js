@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Check, FileText, Smartphone, ArrowRight, MessageCircle } from 'lucide-react';
 import { goToPortal } from '@/lib/portalHandoff';
@@ -89,7 +90,7 @@ const ThankYouPage: React.FC = () => {
               <h3 className="font-black text-lg">PDFs & free material</h3>
               <p className="text-sm text-slate-500 mt-1 mb-4">Your paid notes and question banks are in My Downloads, with free study material too.</p>
               <button onClick={() => goToPortal('/purchases')} className="w-full inline-flex items-center justify-center gap-2 bg-[#f2c537] text-black font-black py-3 rounded-xl hover:brightness-105 transition-all">Go to My Downloads <ArrowRight size={16} /></button>
-              <a href="/resources?access=free" className="block text-center text-sm font-bold text-slate-700 underline mt-3">Browse free study material</a>
+              <Link href="/resources?access=free" className="block text-center text-sm font-bold text-slate-700 underline mt-3">Browse free study material</Link>
             </div>
             {/* Secondary: GAMELive App */}
             <div className="rounded-2xl border border-slate-200 p-5 bg-white">
@@ -115,10 +116,10 @@ const ThankYouPage: React.FC = () => {
           <h2 className="text-2xl font-black">Free for every student</h2>
           <p className="text-slate-500 mb-5">No payment needed. Use them while you settle in.</p>
           <div className="grid sm:grid-cols-3 gap-4">
-            <a href="/test-series" className="bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md transition-all">
+            <Link href="/test-series" className="bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md transition-all">
               <h3 className="font-black">Free mock test</h3>
               <p className="text-sm text-slate-500 mt-1">Check your level before you start.</p>
-            </a>
+            </Link>
             <a href={appLink} target="_blank" rel="noopener noreferrer" className="bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md transition-all">
               <h3 className="font-black">Free demo lectures</h3>
               <p className="text-sm text-slate-500 mt-1">Watch Gaurav Sir teach, in the app.</p>
